@@ -32,10 +32,10 @@
 
 随包提供的设计系统可作为起点：
 
-- `industrial-circular-economy-blue-twin`：蓝色工业指挥中心风格，适合中心厂区场景、侧边面板、顶部导航和底部 Dock。
-- `ai-structure-dark-mining-control`：深色矿山/工业管控风格，适合重工业、安全监测、设备态势、告警列表和沉浸式主场景。
-- `urban-low-altitude-operations-green-map`：绿色地图运营风格，适合低空经济、地图态势、告警和标签弹窗。
-- `tunnel-boring-dark-command`：深色沉浸式指挥风格，适合隧道、矿山、设备、右侧控制组和底部信息带。
+- `industrial-circular-economy-blue-twin`：蓝色数据中枢风格，适合运营总览、资源调度、侧边面板、顶部导航和底部 Dock。
+- `ai-structure-dark-mining-control`：深色指挥管控风格，适合安全监测、设备态势、风险告警列表和沉浸式主场景。
+- `urban-low-altitude-operations-green-map`：绿色地图运营风格，适合地图态势、区域运营、事件分布和标签弹窗。
+- `tunnel-boring-dark-command`：深色沉浸式作业态势风格，适合进度监控、设备控制、右侧控制组和底部信息带。
 
 `assets/examples/` 里的案例只用来理解效果质量，不作为必须照抄的布局。
 

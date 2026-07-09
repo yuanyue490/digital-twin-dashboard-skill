@@ -2,7 +2,7 @@
 
 一个面向 Agent 的数字孪生大屏 Skill。把行业场景、页面需求、参考图或设计稿交给 AI Agent，它可以按固定流程生成**设计系统、页面规划、静态 HTML 大屏、资产清单、模拟数据和质量检查报告**。
 
-- **4 套内置设计系统**：覆盖深色矿山管控、工业循环经济、隧道掘进指挥、绿色地图运营等大屏风格
+- **4 套内置设计系统**：覆盖深色指挥管控、蓝色数据中枢、沉浸式作业态势、地图运营分析等常见大屏风格
 - **标准 1920×1080 大屏示例**：内置上海浦东智慧城市数字孪生标准示例，包含菜单切页、楼宇能耗、告警事件和动态数据
 - **生成前后都有检查**：先产出 `screen-plan.json`，再生成页面，并用脚本检查溢出、文字裁切、SVG 图标和关键字段
 - **不是一次性贴图**：产物是 HTML、JSON、Markdown 等可继续修改的文件，适合 Agent 二次迭代
@@ -50,10 +50,10 @@ npm.cmd run check:screen -- --plan assets\examples\standard-shanghai-pudong-smar
 
 | 设计系统 | 适合场景 | 特点 |
 |---|---|---|
-| `ai-structure-dark-mining-control` | 矿山、重工业、安全监测、设备态势 | 深色管控台、黑玻璃面板、告警列表、沉浸式主场景 |
-| `industrial-circular-economy-blue-twin` | 工业园区、循环经济、能源仓储 | 蓝色工业指挥中心、侧边面板、顶部导航、底部 Dock |
-| `tunnel-boring-dark-command` | 隧道掘进、设备管控、地下空间 | 深色沉浸式主场景、工具栏、底部信息带、右侧控制组 |
-| `urban-low-altitude-operations-green-map` | 智慧城市、低空经济、地图态势、城市运营 | 绿色地图风格、场景标签、告警、图表面板 |
+| `ai-structure-dark-mining-control` | 安全监测、设备态势、风险告警、集中管控 | 深色管控台、黑玻璃面板、告警列表、沉浸式主场景 |
+| `industrial-circular-economy-blue-twin` | 运营总览、资源调度、能耗管理、区域态势 | 蓝色数据中枢、侧边面板、顶部导航、底部 Dock |
+| `tunnel-boring-dark-command` | 作业进度、设备控制、流程监控、现场协同 | 深色沉浸式主场景、工具栏、底部信息带、右侧控制组 |
+| `urban-low-altitude-operations-green-map` | 地图态势、区域运营、事件分布、空间分析 | 绿色地图风格、场景标签、告警、图表面板 |
 
 ## 内置示例
 
