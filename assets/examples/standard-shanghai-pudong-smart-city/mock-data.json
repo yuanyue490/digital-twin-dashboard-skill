@@ -1,0 +1,29 @@
+{
+  "title": "上海浦东智慧城市数字孪生大屏",
+  "timestamp": "2026-07-09 14:30",
+  "buildingEnergy": {
+    "todayConsumptionMwh": 128.6,
+    "peakLoadMw": 18.4,
+    "savingRate": 12.8,
+    "carbonIndex": 74
+  },
+  "energyTrend": [
+    { "hour": "08:00", "value": 62 },
+    { "hour": "10:00", "value": 78 },
+    { "hour": "12:00", "value": 91 },
+    { "hour": "14:00", "value": 84 },
+    { "hour": "16:00", "value": 73 }
+  ],
+  "alerts": [
+    { "level": "高", "name": "核心商办区空调负载异常", "time": "14:18", "status": "处理中" },
+    { "level": "中", "name": "滨江楼宇电梯能耗波动", "time": "13:52", "status": "待复核" },
+    { "level": "低", "name": "地下空间照明策略偏离", "time": "13:21", "status": "已派单" }
+  ],
+  "dynamicMetrics": {
+    "onlineBuildings": 286,
+    "runningDevices": 18426,
+    "activeWorkOrders": 37,
+    "trafficHeat": "平稳",
+    "gridLoad": "可控"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "name": "ai-structure-dark-mining-control-layout",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "source": {
+    "type": "figma",
+    "fileKey": "e6m6PL1NzNKMqokPOC1OUb",
+    "nodeId": "156:456",
+    "nodeName": "Container",
+    "screenshot": "assets/figma-node-156-456.png"
+  },
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "safeMargin": 0
+  },
+  "layoutPattern": {
+    "id": "center-empty-stage-with-topbar-left-toolbar-right-panel-bottom-strip",
+    "sourceFamily": "scene-plus-panel",
+    "figmaStructureQuality": "usable",
+    "reason": "Figma 节点有清晰根画布、TopBar、LeftPanel、RightPanel、BottomPanel 和蒙层；中心区域为空背景，需要后续补场景资产。"
+  },
+  "regions": {
+    "edgeOverlay": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "role": "页面边缘压暗蒙层",
+      "roleType": "overlay"
+    },
+    "topBar": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 84,
+      "role": "标题、预留信息槽、日期时间",
+      "roleType": "system-shell"
+    },
+    "leftToolRail": {
+      "x": 0,
+      "y": 84,
+      "w": 94,
+      "h": 740,
+      "role": "竖向工具导航",
+      "roleType": "navigation"
+    },
+    "rightInfoPanel": {
+      "x": 1535,
+      "y": 119,
+      "w": 370,
+      "h": 646,
+      "role": "右侧指标、状态、事件流",
+      "roleType": "content-panel"
+    },
+    "bottomAnalysisStrip": {
+      "x": 15,
+      "y": 824,
+      "w": 1890,
+      "h": 256,
+      "role": "底部图表、表格、分析模块组",
+      "roleType": "bottom-strip"
+    },
+    "centerStage": {
+      "x": 94,
+      "y": 84,
+      "w": 1441,
+      "h": 740,
+      "role": "中心场景或监控区域，本稿当前为空背景",
+      "roleType": "scene-viewport"
+    }
+  },
+  "bottomStripModules": [
+    { "id": "donutLegendPanel", "x": 25, "y": 834, "w": 414, "h": 236 },
+    { "id": "barChartPanel", "x": 449, "y": 834, "w": 414, "h": 236 },
+    { "id": "wideEmptyPanel", "x": 873, "y": 834, "w": 552, "h": 236 },
+    { "id": "tablePanel", "x": 1435, "y": 834, "w": 460, "h": 236 }
+  ],
+  "rightPanelModules": [
+    { "id": "metricGridPanel", "x": 1545, "y": 129, "w": 350, "h": 196 },
+    { "id": "emptyStatusPanel", "x": 1545, "y": 337, "w": 350, "h": 170 },
+    { "id": "eventFeedPanel", "x": 1545, "y": 519, "w": 350, "h": 236 }
+  ],
+  "layering": {
+    "background": 0,
+    "edgeOverlay": 1,
+    "leftToolRail": 10,
+    "rightInfoPanel": 20,
+    "bottomAnalysisStrip": 20,
+    "topBar": 30,
+    "popover": 40
+  },
+  "rules": [
+    "TopBar、LeftToolRail、RightInfoPanel、BottomAnalysisStrip 互不重叠。",
+    "CenterStage 当前只记录为空场景能力，不视为最终主场景资产。",
+    "BottomAnalysisStrip 是整体结构，内部四块模块按固定高度和横向间距组织。",
+    "RightInfoPanel 内部模块纵向堆叠，间距约 12px。",
+    "EdgeOverlay 独立于所有内容面板。"
+  ]
+}

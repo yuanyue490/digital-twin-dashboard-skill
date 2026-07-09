@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 307.7 1.97019" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="axis-tick-container">
+<path id="axis-tick" d="M0.25 0V1.97019" stroke="var(--stroke-0, #EBEBEB)" stroke-opacity="0.2" stroke-width="0.5"/>
+<path id="axis-tick_2" d="M51.4501 0V1.97019" stroke="var(--stroke-0, #EBEBEB)" stroke-opacity="0.2" stroke-width="0.5"/>
+<path id="axis-tick_3" d="M102.65 0V1.97019" stroke="var(--stroke-0, #EBEBEB)" stroke-opacity="0.2" stroke-width="0.5"/>
+<path id="axis-tick_4" d="M153.85 0V1.97019" stroke="var(--stroke-0, #EBEBEB)" stroke-opacity="0.2" stroke-width="0.5"/>
+<path id="axis-tick_5" d="M205.05 0V1.97019" stroke="var(--stroke-0, #EBEBEB)" stroke-opacity="0.2" stroke-width="0.5"/>
+<path id="axis-tick_6" d="M256.25 0V1.97019" stroke="var(--stroke-0, #EBEBEB)" stroke-opacity="0.2" stroke-width="0.5"/>
+<path id="axis-tick_7" d="M307.45 0V1.97019" stroke="var(--stroke-0, #EBEBEB)" stroke-opacity="0.2" stroke-width="0.5"/>
+</g>
+</svg>

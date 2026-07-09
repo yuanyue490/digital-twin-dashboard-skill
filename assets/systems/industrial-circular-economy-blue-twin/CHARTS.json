@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "name": "industrial-circular-economy-blue-twin-charts",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "chartStyle": {
+    "background": "transparent",
+    "gridLine": "rgba(120, 180, 220, 0.16)",
+    "axisText": "rgba(210, 232, 246, 0.68)",
+    "legendText": "#EAF7FF",
+    "barFill": "rgba(24, 172, 255, 0.45)",
+    "linePrimary": "#2AE64B",
+    "lineSecondary": "#2AA7FF",
+    "lineWarning": "#FFE066"
+  },
+  "supportedCharts": {
+    "barLineCombo": {
+      "usage": "生产达标、月度产量、完成率趋势。",
+      "maxBars": 8,
+      "maxLines": 2,
+      "rules": [
+        "柱体使用半透明蓝色。",
+        "折线可使用绿色或亮蓝。",
+        "避免密集坐标轴和过多标签。"
+      ]
+    },
+    "donutCategory": {
+      "usage": "产品分类、材料分类、库存构成。",
+      "rules": [
+        "环形图不超过 4 个主要分段。",
+        "中心可放置业务图标。",
+        "图例和数值列表要保持清晰。"
+      ]
+    },
+    "lineTrend": {
+      "usage": "能源、仓储、库存或消耗趋势。",
+      "maxSeries": 3,
+      "rules": [
+        "趋势线使用黄、蓝、绿区分。",
+        "网格线弱化。",
+        "峰值可以高亮，但不强制每个点显示标签。"
+      ]
+    },
+    "videoGrid": {
+      "usage": "监控画面网格，不属于传统图表。",
+      "rules": [
+        "视频画面比例优先 16:9。",
+        "每个画面保留底部名称条。",
+        "真实截图需要作为页面资产提供。"
+      ]
+    }
+  },
+  "densityRules": {
+    "maxVisibleXAxisLabels": 8,
+    "maxLegendItems": 4,
+    "avoidDenseLabels": true,
+    "preferReadableLargeScreen": true
+  }
+}
+
+

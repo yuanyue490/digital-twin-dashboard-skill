@@ -1,0 +1,431 @@
+{
+  "meta": {
+    "name": "industrial-circular-economy-blue-twin-components",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "components": {
+    "TopNavigationShell": {
+      "classification": "asset-dependent",
+      "usage": "顶部中性标识、主标题、梯形导航和时间状态外壳。",
+      "fields": ["neutralMark", "leftNavItems", "title", "rightNavItems", "date", "time", "statusIcon"],
+      "rules": [
+        "主标题居中，字号明显大于导航项。",
+        "导航项使用梯形或斜切外壳，当前项高亮。",
+        "顶部外壳建议由 SVG 或 Figma 切片提供。"
+      ]
+    },
+    "PanelShell": {
+      "classification": "core-component",
+      "usage": "侧栏/侧边面板数据可视化 UI 的外层面板结构，先决定标题和背板关系，再决定内部布局；适用于双侧、单边、浮动面板和详情抽屉。",
+      "fields": ["title", "titleIcon", "shellVariant", "contentLayout", "contentUnits", "content"],
+      "variants": {
+        "detached-title": {
+          "description": "标题栏和内容背板拆分，标题独立在上方，内容区从标题下方开始。",
+          "usage": "适合大标题、强装饰面板、图表型模块。",
+          "rules": [
+            "标题区不应被内容背板淹没。",
+            "内容背板可以比标题区域更宽或更高。",
+            "标题图标、橙色角标、发光线属于标题结构。",
+            "标题栏即使没有内容区也能被识别为独立视觉结构。"
+          ]
+        },
+        "embedded-title": {
+          "description": "标题直接放在同一个背板内部，标题和内容共用一个容器。",
+          "usage": "适合紧凑指标组、列表、事件流、小型表格。",
+          "rules": [
+            "标题和内容之间用间距或细分割线区分。",
+            "不额外叠加第二层完整面板。",
+            "适合高度较小或信息密度较高的模块。",
+            "标题装饰弱于 detached-title，不形成独立标题壳。"
+          ]
+        },
+        "decorated-embedded-title": {
+          "description": "标题仍在同一个背板内部，但有强装饰和独立视觉权重。",
+          "usage": "适合标题没有完全独立，但左侧图标、角标、发光线或局部异形较强的面板。",
+          "status": "stable",
+          "rules": [
+            "标题和内容仍共用整体背板。",
+            "标题装饰接近独立标题栏。",
+            "属于稳定外壳类型。"
+          ]
+        },
+        "titleless-block": {
+          "description": "无独立标题，只作为某个面板内部的内容块。",
+          "usage": "适合 KPI 小块、表格行、事件卡片、图例组。",
+          "rules": [
+            "不能误升级为完整面板。",
+            "需要依附在 PanelShell 或 AngledPanel 内。",
+            "没有完整面板标题、边框和背板关系。"
+          ]
+        }
+      },
+      "rules": [
+        "Screen Builder 生成面板前必须先选择 shellVariant。",
+        "不能把标题栏、内容背板、内部小块混成同一个组件层级。",
+        "判断外壳时先看标题、边框和背板关系，不先看业务名称。",
+        "同一侧面板栈中可以混用 detached-title 和 embedded-title，但必须保持视觉节奏一致。"
+      ]
+    },
+    "PanelContentLayout": {
+      "classification": "core-component",
+      "usage": "面板内部内容布局模式。它不是穷举模板库，应同时支持基础排布语言、已沉淀命名模式和候选布局。",
+      "fields": ["layoutId", "layoutPrimitive", "patternStatus", "slots", "density", "contentTypes"],
+      "layoutPrimitives": {
+        "single": "单一区域。",
+        "row": "横向排列。",
+        "column": "纵向排列。",
+        "grid": "网格排列。",
+        "split": "主次分区。",
+        "stack": "堆叠排列。",
+        "overlay": "叠加排列。",
+        "list": "列表排列。",
+        "table": "表格排列。",
+        "chart-with-summary": "图表和摘要指标组合。",
+        "media-grid": "图片或视频网格。"
+      },
+      "patternStatus": {
+        "namedPattern": "已经在参考图或多个页面中沉淀的命名模式。",
+        "candidatePattern": "新页面临时记录、待验证的候选模式。"
+      },
+      "layouts": {
+        "hero-plus-three": {
+          "description": "上方一个横向主区域，下方三列内容块。",
+          "usage": "适合主图表 + 三个指标、主摘要 + 三个分类。",
+          "layoutPrimitive": "chart-with-summary",
+          "patternStatus": "namedPattern",
+          "slots": ["hero", "bottomA", "bottomB", "bottomC"]
+        },
+        "left-large-right-stack": {
+          "description": "左侧大区域，右侧上下两个小区域。",
+          "usage": "适合主图 + 两个辅助指标、主图表 + 两个摘要。",
+          "layoutPrimitive": "split",
+          "patternStatus": "namedPattern",
+          "slots": ["leftHero", "rightTop", "rightBottom"]
+        },
+        "single-wide": {
+          "description": "一个完整横向内容区。",
+          "usage": "适合单图表、单地图、单趋势模块。",
+          "layoutPrimitive": "single",
+          "patternStatus": "namedPattern",
+          "slots": ["main"]
+        },
+        "three-column": {
+          "description": "三个等宽竖向内容块。",
+          "usage": "适合三项指标、三组状态、三联环形图。",
+          "layoutPrimitive": "row",
+          "patternStatus": "namedPattern",
+          "slots": ["colA", "colB", "colC"]
+        },
+        "two-by-three-grid": {
+          "description": "两列三行网格。",
+          "usage": "适合 6 个同类指标或小状态块。",
+          "layoutPrimitive": "grid",
+          "patternStatus": "namedPattern",
+          "slots": ["cell1", "cell2", "cell3", "cell4", "cell5", "cell6"]
+        },
+        "two-by-two-grid": {
+          "description": "两列两行网格。",
+          "usage": "适合 4 个核心 KPI 卡。",
+          "layoutPrimitive": "grid",
+          "patternStatus": "namedPattern",
+          "slots": ["cell1", "cell2", "cell3", "cell4"]
+        },
+        "table-list": {
+          "description": "表头加多行数据。",
+          "usage": "适合质量、实绩、设备状态等小型表格。",
+          "layoutPrimitive": "table",
+          "patternStatus": "namedPattern",
+          "slots": ["header", "rows"]
+        },
+        "event-feed": {
+          "description": "纵向事件流或任务流。",
+          "usage": "适合入库任务、告警记录、处理日志。",
+          "layoutPrimitive": "list",
+          "patternStatus": "namedPattern",
+          "slots": ["event1", "event2", "event3"]
+        }
+      },
+      "rules": [
+        "内部布局模式必须服务当前数据形态，不能为了填满空间随意套网格。",
+        "不能把已沉淀命名模式当成穷举清单。",
+        "无法匹配已有命名模式时，应使用 layoutPrimitive 和 slots 记录为 candidatePattern。",
+        "candidatePattern 只有在多个页面重复出现，或明显代表稳定业务结构时，才升级为 namedPattern。",
+        "指标类优先使用 two-by-two-grid、three-column 或 hero-plus-three。",
+        "表格类优先使用 table-list。",
+        "任务和告警类优先使用 event-feed。",
+        "图表类优先使用 single-wide 或 hero-plus-three。"
+      ]
+    },
+    "PanelContentUnit": {
+      "classification": "core-component",
+      "usage": "侧栏/侧边面板内最小复用内容单元。内容单元不能因为有底色或分隔线就升级成完整面板。",
+      "fields": ["unitId", "unitType", "fields", "visualRules"],
+      "unitTypes": {
+        "metric-icon": {
+          "description": "图标、指标名、数字和单位。",
+          "usage": "适合产量、库存、能耗、完成率等核心指标。",
+          "variants": {
+            "horizontal": "图标左、文字和数字右。",
+            "vertical": "图标上、数字下。",
+            "compact": "小图标或弱图标，适合密集指标。",
+            "compare": "带同比、环比或趋势箭头。"
+          }
+        },
+        "compact-metric": {
+          "description": "小标题、数值、同比/环比和趋势状态。",
+          "usage": "适合同一面板内的密集指标组。"
+        },
+        "status-cell": {
+          "description": "状态名称、状态值和状态颜色。",
+          "usage": "适合设备、质量、仓储、任务状态。"
+        },
+        "table-row": {
+          "description": "表格中的一行。",
+          "usage": "适合质量、实绩、设备列表。"
+        },
+        "event-item": {
+          "description": "事件或任务流中的单条记录。",
+          "usage": "适合告警、日志、任务进度。"
+        },
+        "legend-item": {
+          "description": "图例项。",
+          "usage": "适合图表、环图、趋势线说明。"
+        },
+        "chart-slot": {
+          "description": "图表承载区域。",
+          "usage": "适合折线图、柱状图、环形图、趋势图。"
+        },
+        "media-thumbnail": {
+          "description": "图片或监控缩略图。",
+          "usage": "适合监控画面、设备照片、场景截图。"
+        }
+      },
+      "rules": [
+        "内容单元必须依附于面板外壳或内容布局。",
+        "单个 KPI、表格行、图例、事件项或状态块不能升级成完整面板。",
+        "内容单元应继承面板透明度、字体、数字样式、图标规则和间距。"
+      ]
+    },
+    "SemanticRole": {
+      "classification": "metadata",
+      "usage": "试用语义说明字段，用自然语言短语说明模块表达什么；不是固定枚举，不作为组件名称。",
+      "examples": [
+        "生产指标概览",
+        "质量检测指标概览",
+        "废品返回率与产量对比",
+        "炉前取样合格率趋势",
+        "泵站设备运行状态",
+        "隧道掘进进度概览"
+      ],
+      "rules": [
+        "结构决定怎么画，semanticRole 只说明模块语义。",
+        "业务名不直接升级为组件名。",
+        "semanticRole 只辅助字段理解、图标语义和组件缺口判断。",
+        "semanticRole 不是必填项，不应成为行业枚举表。"
+      ]
+    },
+    "AngledPanel": {
+      "classification": "core-component",
+      "usage": "侧栏/侧边主信息面板容器，可用于左右双侧或单边布局。",
+      "fields": ["title", "icon", "content"],
+      "sizing": {
+        "width": [360, 400],
+        "titleHeight": [42, 54],
+        "padding": [14, 18],
+        "minHeight": 150
+      },
+      "rules": [
+        "面板使用深蓝半透明底色。",
+        "标题栏左侧使用发光菱形标识和橙色小角标。",
+        "边框为亮蓝折线结构，右上或左上可有斜切装饰。",
+        "不在面板内部再嵌套完整卡片。"
+      ]
+    },
+    "MetricIconCard": {
+      "classification": "variant-component",
+      "usage": "带图标的主要指标卡，例如年度完成量、完成率、月度完成量。",
+      "fields": ["icon", "iconSource", "iconName", "label", "value", "unit", "variant"],
+      "variants": {
+        "horizontal": "图标左、文字和数字右，适合原图年度产能目标类指标。",
+        "vertical": "图标上、数字下，适合窄列或三列指标。",
+        "compact": "小图标或弱图标，适合密集指标组。",
+        "compare": "带同比、环比或趋势箭头。"
+      },
+      "sizing": {
+        "height": [70, 96],
+        "columns": [2],
+        "iconSize": [42, 48],
+        "iconBaseHeight": [10, 16]
+      },
+      "typography": {
+        "labelSize": [13, 15],
+        "valueSize": [24, 30],
+        "unitSize": [11, 13],
+        "valueWeight": 700,
+        "avoidExtraBold": true
+      },
+      "style": {
+        "layout": "open-horizontal",
+        "iconPlacement": "left",
+        "textPlacement": "right",
+        "valueFill": "linear-gradient(180deg, #FFFFFF 0%, #FFF47A 72%)",
+        "valueGlow": "0 0 10px rgba(255, 244, 122, 0.22)",
+        "iconGlow": "0 0 14px rgba(24, 216, 255, 0.38)"
+      },
+      "iconMappingExamples": {
+        "年度累计完成量": {
+          "iconMeaning": "累计产量统计",
+          "preferredIconSource": "Lucide",
+          "iconName": "bar-chart-3",
+          "fallback": "Tabler chart-bar"
+        },
+        "年度完成率": {
+          "iconMeaning": "完成率占比",
+          "preferredIconSource": "Lucide",
+          "iconName": "pie-chart",
+          "fallback": "Tabler chart-pie"
+        },
+        "月度完成量": {
+          "iconMeaning": "月度报表",
+          "preferredIconSource": "Lucide",
+          "iconName": "calendar-check",
+          "fallback": "Tabler calendar-stats"
+        },
+        "当日完成量": {
+          "iconMeaning": "当日任务完成",
+          "preferredIconSource": "Lucide",
+          "iconName": "clipboard-check",
+          "fallback": "Tabler clipboard-check"
+        }
+      },
+      "rules": [
+        "图标在左，文字和数字在右。",
+        "不要给每个 KPI 单独增加完整卡片边框；原图语义是开放式横向指标块。",
+        "图标必须有明确业务语义，优先从开源图标库映射，不能用抽象几何块替代。",
+        "图标下方可以有青蓝发光底座。",
+        "数字使用白到淡黄的渐变高亮，不能使用笨重的纯色超粗字体。",
+        "单位字号明显小于数值，并贴近数字右侧。"
+      ]
+    },
+    "CompactMetricTile": {
+      "classification": "core-component",
+      "usage": "小型累计指标块，包含同比、环比和趋势状态。",
+      "fields": ["label", "value", "compareYear", "compareMonth", "trendIcon"],
+      "sizing": {
+        "height": [110, 140],
+        "columns": [3]
+      },
+      "rules": [
+        "适合在同一行展示 3 个小指标。",
+        "趋势图标保持小尺寸，不抢主数字。",
+        "数值和趋势必须保持紧凑。"
+      ]
+    },
+    "QualityDataTable": {
+      "classification": "core-component",
+      "usage": "质量、实绩、设备等页面中的小型数据表格。",
+      "fields": ["columns", "rows", "statusField", "highlightRows"],
+      "sizing": {
+        "rowHeight": [30, 36],
+        "headerHeight": [32, 38],
+        "maxRows": 5,
+        "minColumnWidth": 72
+      },
+      "style": {
+        "background": "transparent",
+        "headerFill": "rgba(8, 50, 86, 0.56)",
+        "rowFill": "rgba(5, 28, 50, 0.34)",
+        "borderColor": "rgba(116, 196, 255, 0.22)",
+        "textColor": "colors.text.secondary",
+        "statusNormal": "colors.accent.green",
+        "statusWarning": "colors.accent.orange"
+      },
+      "rules": [
+        "表格必须放在 AngledPanel 内，不作为独立白底表格出现。",
+        "表头弱化，不能使用传统后台灰色表格样式。",
+        "每个面板内最多展示 5 行，超过部分应分页、滚动或聚合。",
+        "状态列使用文字加颜色，不使用大面积色块。",
+        "表格线要轻，不能压过面板边框和主数字。"
+      ]
+    },
+    "TabbedChartPanel": {
+      "classification": "core-component",
+      "usage": "带切换标签的柱线混合图面板。",
+      "fields": ["tabs", "activeTab", "series", "xAxis", "yAxis", "legend"],
+      "rules": [
+        "标签位于图表上方，当前标签有蓝色边框和发光。",
+        "柱线混合图使用低噪声网格。",
+        "图例保持在图表右上或顶部，不遮挡数据。"
+      ]
+    },
+    "VideoGridPanel": {
+      "classification": "asset-dependent",
+      "usage": "重点监控画面网格。",
+      "fields": ["title", "items"],
+      "sizing": {
+        "columns": 2,
+        "rows": [2, 3],
+        "thumbnailRatio": "16:9"
+      },
+      "rules": [
+        "每个监控画面有亮蓝边框和底部标题遮罩。",
+        "监控截图属于页面资产，不应沉淀为通用组件内容。",
+        "当没有真实监控截图时，必须在资产清单中说明。"
+      ]
+    },
+    "EnergyMetricGroup": {
+      "classification": "core-component",
+      "usage": "三列能源消耗指标。",
+      "fields": ["label", "ratio", "compareText", "value", "unit", "status"],
+      "sizing": {
+        "columns": 3,
+        "height": [130, 170]
+      },
+      "rules": [
+        "三列之间使用细分隔线。",
+        "主数值靠下突出，状态箭头靠近百分比。",
+        "中间列允许显示持平状态。"
+      ]
+    },
+    "InventorySummaryChart": {
+      "classification": "composed-component",
+      "usage": "仓储统计模块，上方库存摘要，下方双线趋势图。",
+      "fields": ["summaryItems", "legend", "series"],
+      "rules": [
+        "摘要指标可由图标指标块组成。",
+        "趋势图使用黄色和蓝色两条线。",
+        "上下区域应保持清晰分隔。"
+      ]
+    },
+    "CategoryDonutPanel": {
+      "classification": "core-component",
+      "usage": "产品分类环形图和分类列表。",
+      "fields": ["centerIcon", "segments", "items"],
+      "rules": [
+        "环形图在左，分类列表在右。",
+        "环形图使用青蓝到亮蓝渐变。",
+        "中心图标可以替换，但需要保持发光底座。"
+      ]
+    },
+    "BottomArcDock": {
+      "classification": "asset-dependent",
+      "usage": "底部弧形当前页导航底座。",
+      "fields": ["currentPage", "icon"],
+      "rules": [
+        "底部 Dock 是系统外壳，不是普通面板。",
+        "弧形外轮廓建议使用 SVG 或 Figma 切片。",
+        "当前页文字居中，图标位于文字上方。"
+      ]
+    }
+  },
+  "candidateComponents": {
+    "NeutralMark": {
+      "reason": "参考图有中性占位标识，但中性占位标识 应由用户提供，不从截图反推。"
+    },
+    "DecorativeCornerGlyph": {
+      "reason": "面板左侧发光菱形和蓝色装饰可能需要 SVG 补充。"
+    }
+  }
+}
+

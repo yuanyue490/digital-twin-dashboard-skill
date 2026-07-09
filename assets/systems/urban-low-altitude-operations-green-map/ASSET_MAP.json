@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "name": "urban-low-altitude-operations-green-map-assets",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "assets": [
+    {
+      "assetName": "top-left-arc-neutral-shell",
+      "assetType": "svg",
+      "purpose": "顶部左侧中性标识占位和绿色弧形装饰",
+      "source": "missing",
+      "required": true,
+      "recommendedSize": {
+        "width": 210,
+        "height": 116,
+        "tolerance": "允许 5% 尺寸误差，外观需保持弧形结构"
+      },
+      "fallback": "使用 CSS 渐变弧形和中性标识临时替代"
+    },
+    {
+      "assetName": "city-map-base",
+      "assetType": "image-or-3d-scene",
+      "purpose": "中心城市地图或三维地图底图",
+      "source": "missing",
+      "required": true,
+      "recommendedSize": {
+        "width": 2200,
+        "height": 820,
+        "tolerance": "允许按比例缩放，必须保留透明或深色背景适配能力"
+      },
+      "fallback": "用抽象发光地图占位，但不能作为最终高保真交付"
+    },
+    {
+      "assetName": "leaf-title-glyph",
+      "assetType": "svg",
+      "purpose": "面板标题左侧绿色叶片/火焰装饰图标",
+      "source": "missing",
+      "required": false,
+      "recommendedSize": {
+        "width": 42,
+        "height": 42,
+        "tolerance": "允许 10% 尺寸误差，需保持绿色发光效果"
+      },
+      "fallback": "用开源 flame 或 leaf 图标加发光样式替代"
+    },
+    {
+      "assetName": "map-marker-pillar",
+      "assetType": "svg-or-3d",
+      "purpose": "地图上的绿色垂直柱体和底座",
+      "source": "missing",
+      "required": true,
+      "recommendedSize": {
+        "width": 48,
+        "height": 180,
+        "tolerance": "高度应允许根据数值动态变化"
+      },
+      "fallback": "用 CSS 透视柱体临时替代"
+    },
+    {
+      "assetName": "selected-map-popup-frame",
+      "assetType": "svg-or-css",
+      "purpose": "地图选中区域弹窗外框",
+      "source": "code-renderable",
+      "required": false,
+      "recommendedSize": {
+        "width": 210,
+        "height": 92,
+        "tolerance": "允许内容自适应"
+      },
+      "fallback": "用深绿色半透明矩形和细边框实现"
+    }
+  ]
+}
+

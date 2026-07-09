@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>城市低空经济运营平台 - 页面测试</title>
+  <style>
+    :root {
+      --bg: #05080d;
+      --panel: rgba(5, 13, 16, 0.72);
+      --panel-soft: rgba(13, 35, 36, 0.44);
+      --text: #f4fbf8;
+      --muted: #c8d8d2;
+      --faint: rgba(190, 207, 201, 0.42);
+      --green: #19f18a;
+      --green-2: #20c98c;
+      --cyan: #43f6e8;
+      --blue: #4db8ff;
+      --yellow: #ffcf4a;
+      --red: #e73d52;
+      --line: rgba(33, 222, 156, 0.56);
+      --line-weak: rgba(33, 222, 156, 0.24);
+      --grid: rgba(151, 191, 181, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: #03060b;
+      color: var(--text);
+      font-family: "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+    }
+
+    .dashboard {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 51% 54%, rgba(20, 108, 92, 0.16), transparent 34%),
+        radial-gradient(circle at 52% 56%, transparent 0 40%, rgba(67, 246, 232, 0.04) 41%, transparent 42%),
+        repeating-linear-gradient(115deg, transparent 0 95px, rgba(255,255,255,0.016) 96px, transparent 100px),
+        linear-gradient(180deg, #081018 0%, #04070d 100%);
+    }
+
+    .topbar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      height: 78px;
+      background: linear-gradient(90deg, rgba(5, 30, 24, 0.96), rgba(7, 14, 21, 0.86), rgba(5, 8, 13, 0.94));
+      border-bottom: 1px solid rgba(33, 222, 156, 0.3);
+    }
+
+    .neutral-arc {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 145px;
+      height: 78px;
+      border-bottom-right-radius: 70px;
+      border-right: 1px solid rgba(70, 240, 183, 0.62);
+      background: radial-gradient(circle at 35% 35%, rgba(25, 241, 138, 0.22), transparent 42%);
+    }
+
+    .neutral-mark {
+      position: absolute;
+      left: 28px;
+      top: 23px;
+      width: 34px;
+      height: 34px;
+      color: var(--green);
+      filter: drop-shadow(0 0 10px rgba(25, 241, 138, 0.5));
+    }
+
+    .system-title {
+      position: absolute;
+      left: 94px;
+      top: 21px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-shadow: 0 0 13px rgba(141, 255, 213, 0.2);
+    }
+
+    .statusbar {
+      position: absolute;
+      right: 34px;
+      top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: rgba(244, 251, 248, 0.92);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .statusbar span {
+      padding-left: 18px;
+      border-left: 1px solid rgba(200, 216, 210, 0.32);
+    }
+
+    .side {
+      position: absolute;
+      top: 104px;
+      width: 430px;
+      bottom: 42px;
+    }
+
+    .side.left { left: 40px; }
+    .side.right { right: 40px; }
+
+    .panel {
+      position: relative;
+      margin-bottom: 22px;
+      background:
+        linear-gradient(180deg, rgba(7, 18, 21, 0.78), rgba(5, 13, 16, 0.46)),
+        radial-gradient(circle at 42% 100%, rgba(20, 108, 92, 0.16), transparent 34%);
+      border-left: 1px solid rgba(33, 222, 156, 0.16);
+      border-right: 1px solid rgba(33, 222, 156, 0.16);
+      border-bottom: 1px solid rgba(33, 222, 156, 0.16);
+      box-shadow: inset 0 0 24px rgba(25, 241, 138, 0.035);
+    }
+
+    .panel.chart { height: 282px; }
+    .panel.alerts { height: 258px; }
+    .panel.metrics { height: 318px; }
+
+    .panel-header {
+      position: relative;
+      height: 66px;
+    }
+
+    .title-icon {
+      position: absolute;
+      left: 24px;
+      top: 17px;
+      width: 32px;
+      height: 32px;
+      color: var(--green);
+      filter: drop-shadow(0 0 8px rgba(25, 241, 138, 0.55));
+    }
+
+    .panel-title {
+      position: absolute;
+      left: 68px;
+      top: 21px;
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 800;
+      text-shadow: 0 0 12px rgba(67, 246, 232, 0.2);
+    }
+
+    .panel-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 8px;
+      bottom: -7px;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, rgba(25, 241, 138, 0.62), transparent);
+      filter: blur(4px);
+    }
+
+    .panel-code {
+      position: absolute;
+      right: 22px;
+      top: 23px;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--faint);
+    }
+
+    .header-line {
+      position: absolute;
+      left: 215px;
+      right: 22px;
+      top: 46px;
+      height: 18px;
+    }
+
+    .chart-body {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      top: 66px;
+      bottom: 18px;
+      border-top: 1px solid rgba(33, 222, 156, 0.18);
+    }
+
+    .chart-tools {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 11px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(200, 216, 210, 0.62);
+    }
+
+    .legend {
+      display: flex;
+      gap: 12px;
+      color: rgba(244, 251, 248, 0.74);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .dot.green { background: var(--green); color: var(--green); }
+    .dot.blue { background: var(--blue); color: var(--blue); }
+
+    .plot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 42px;
+      bottom: 0;
+    }
+
+    .plot svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .axis-label {
+      fill: rgba(200, 216, 210, 0.58);
+      font-size: 11px;
+    }
+
+    .alert-list {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      top: 70px;
+      bottom: 18px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .alert-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 40px 1fr 52px;
+      align-items: center;
+      min-height: 50px;
+      padding: 8px 10px;
+      background:
+        linear-gradient(90deg, rgba(13, 30, 43, 0.74), rgba(13, 28, 39, 0.42)),
+        radial-gradient(circle at 4% 50%, rgba(25, 241, 138, 0.16), transparent 30%);
+      border: 1px solid rgba(33, 222, 156, 0.13);
+    }
+
+    .alert-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .alert-item.warn::before { background: var(--yellow); box-shadow: 0 0 8px var(--yellow); }
+    .alert-item.danger::before { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+    .alert-icon {
+      width: 29px;
+      height: 29px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      background: radial-gradient(circle, rgba(25, 241, 138, 0.4), rgba(25, 241, 138, 0.05) 62%, transparent 63%);
+      border: 1px solid rgba(141, 255, 213, 0.28);
+      box-shadow: 0 0 12px rgba(25, 241, 138, 0.24), inset 0 0 12px rgba(25, 241, 138, 0.18);
+    }
+
+    .alert-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .alert-main {
+      min-width: 0;
+    }
+
+    .alert-text {
+      font-size: 14px;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .alert-meta {
+      margin-top: 4px;
+      font-size: 11px;
+      color: rgba(200, 216, 210, 0.58);
+    }
+
+    .alert-state {
+      justify-self: end;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .alert-item.warn .alert-state { color: var(--yellow); }
+    .alert-item.danger .alert-state { color: var(--red); }
+
+    .metrics-body {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      top: 72px;
+      bottom: 20px;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .metric-section-title {
+      position: relative;
+      height: 30px;
+      text-align: center;
+      font-size: 16px;
+      line-height: 30px;
+      font-weight: 800;
+    }
+
+    .metric-section-title::after {
+      content: "";
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(25, 241, 138, 0.5), transparent);
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 11px;
+    }
+
+    .metric-item {
+      position: relative;
+      min-width: 0;
+      padding-left: 42px;
+    }
+
+    .metric-icon {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      border: 1px solid rgba(141, 255, 213, 0.34);
+      background: radial-gradient(circle, rgba(25, 241, 138, 0.44), rgba(25, 241, 138, 0.06) 62%, transparent 63%);
+      box-shadow: 0 0 13px rgba(25, 241, 138, 0.28);
+    }
+
+    .metric-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .metric-value {
+      margin-top: 4px;
+      font-size: 21px;
+      line-height: 1;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .metric-value small {
+      margin-left: 3px;
+      color: rgba(244, 251, 248, 0.76);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .scene {
+      position: absolute;
+      left: 495px;
+      right: 495px;
+      top: 108px;
+      bottom: 58px;
+      overflow: hidden;
+    }
+
+    .scene-frame {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(33, 222, 156, 0.12);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(67, 246, 232, 0.11), transparent 38%),
+        radial-gradient(circle at 50% 50%, transparent 0 47%, rgba(67, 246, 232, 0.065) 48%, transparent 49%);
+    }
+
+    .scene-placeholder-label {
+      position: absolute;
+      left: 28px;
+      top: 26px;
+      color: rgba(200, 216, 210, 0.55);
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .map-placeholder {
+      position: absolute;
+      left: 115px;
+      top: 150px;
+      width: 700px;
+      height: 470px;
+      filter: drop-shadow(0 0 25px rgba(67, 246, 232, 0.26));
+    }
+
+    .scene-tag {
+      position: absolute;
+      min-width: 98px;
+      padding: 7px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      background: linear-gradient(180deg, rgba(24, 54, 63, 0.88), rgba(8, 24, 31, 0.8));
+      border: 1px solid rgba(141, 255, 213, 0.28);
+      box-shadow: 0 0 14px rgba(25, 241, 138, 0.16), inset 0 0 18px rgba(25, 241, 138, 0.08);
+    }
+
+    .scene-tag::before {
+      content: "";
+      position: absolute;
+      left: -15px;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      transform: translateY(-50%) rotate(45deg);
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .scene-tag small {
+      margin-left: 5px;
+      color: rgba(244, 251, 248, 0.7);
+      font-size: 11px;
+    }
+
+    .tag-a { left: 286px; top: 258px; }
+    .tag-b { left: 584px; top: 348px; }
+    .tag-c { left: 412px; top: 486px; }
+
+    .scene-popup {
+      position: absolute;
+      right: 82px;
+      bottom: 120px;
+      width: 220px;
+      padding: 14px 16px;
+      background: linear-gradient(180deg, rgba(12, 50, 43, 0.95), rgba(7, 25, 27, 0.88));
+      border: 1px solid rgba(141, 255, 213, 0.26);
+      box-shadow: 0 0 20px rgba(25, 241, 138, 0.17), inset 0 0 22px rgba(25, 241, 138, 0.08);
+    }
+
+    .popup-title {
+      margin-bottom: 10px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .popup-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      row-gap: 8px;
+      color: rgba(200, 216, 210, 0.78);
+      font-size: 13px;
+    }
+
+    .popup-grid b {
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .svg-symbols {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <svg class="svg-symbols" aria-hidden="true">
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+    <symbol id="icon-leaf" viewBox="0 0 64 64"><path d="M29 5c5 12-9 15-6 29 1 7 7 10 14 10-5 6-13 8-21 4-9-5-10-14-4-22 6-7 15-9 17-21z" fill="currentColor" /><path d="M20 46c13 0 22-11 23-25" fill="none" stroke="#d8fff7" stroke-width="2" opacity=".52" /></symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M12 3l9 16H3L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="M12 8v5M12 16.5v.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="icon-tool" viewBox="0 0 24 24"><path d="M14.5 5.5l4 4-9 9H5.5v-4l9-9zM13 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="icon-drone" viewBox="0 0 24 24"><path d="M9 12h6M12 9v6M6 6l3 3M18 6l-3 3M6 18l3-3M18 18l-3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /><circle cx="5" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="19" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="5" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="19" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="1.6" /></symbol>
+    <symbol id="icon-route" viewBox="0 0 24 24"><path d="M5 6h5c3 0 3 4 0 4H9c-4 0-4 8 0 8h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /><circle cx="5" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="19" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.6" /></symbol>
+  </svg>
+
+  <main class="dashboard">
+    <header class="topbar">
+      <div class="neutral-arc"></div>
+      <svg class="neutral-mark"><use href="#icon-menu" /></svg>
+      <div class="system-title">城市低空经济运营平台</div>
+      <div class="statusbar">
+        <strong>16:56</strong>
+        <span>2026/05/26</span>
+        <span>17-28°C</span>
+        <span>示例城市</span>
+      </div>
+    </header>
+
+    <aside class="side left">
+      <section class="panel chart">
+        <header class="panel-header">
+          <svg class="title-icon"><use href="#icon-leaf" /></svg>
+          <div class="panel-title">飞行流量趋势</div>
+          <div class="panel-code">FEIXINGLIULIANG</div>
+          <svg class="header-line" viewBox="0 0 180 18" preserveAspectRatio="none"><path d="M0 13h78c11 0 14-9 27-9h55" fill="none" stroke="rgba(33,222,156,.56)" stroke-width="1.2" /><path d="M160 4h20" stroke="rgba(255,255,255,.85)" stroke-width="1.2" /></svg>
+        </header>
+        <div class="chart-body">
+          <div class="chart-tools"><span>单位：架次</span><div class="legend"><span><i class="dot green"></i>起飞</span><span><i class="dot blue"></i>降落</span></div></div>
+          <div class="plot">
+            <svg viewBox="0 0 386 150">
+              <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#19f18a" /><stop offset=".55" stop-color="#43f6e8" /><stop offset="1" stop-color="#20c98c" /></linearGradient><linearGradient id="b1" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4db8ff" /><stop offset=".55" stop-color="#43f6e8" /><stop offset="1" stop-color="#4db8ff" /></linearGradient></defs>
+              <g stroke="rgba(151,191,181,.14)"><path d="M35 12H372M35 45H372M35 78H372M35 111H372M35 12V111M119 12V111M203 12V111M287 12V111M372 12V111" /></g>
+              <g class="axis-label"><text x="4" y="16">300</text><text x="4" y="49">220</text><text x="4" y="82">140</text><text x="11" y="115">60</text><text x="25" y="140">0时</text><text x="110" y="140">6时</text><text x="194" y="140">12时</text><text x="278" y="140">18时</text></g>
+              <path d="M35 83 C88 63 97 72 119 68 S172 100 203 58 264 24 287 43 336 52 372 22" fill="none" stroke="url(#g1)" stroke-width="3" />
+              <path d="M35 42 C76 50 90 92 119 88 S172 72 203 80 257 44 287 29 331 66 372 61" fill="none" stroke="url(#b1)" stroke-width="2.5" opacity=".9" />
+              <circle cx="203" cy="58" r="4" fill="#19f18a" /><circle cx="287" cy="29" r="4" fill="#4db8ff" /><circle cx="372" cy="22" r="4" fill="#19f18a" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel alerts">
+        <header class="panel-header">
+          <svg class="title-icon"><use href="#icon-leaf" /></svg>
+          <div class="panel-title">异常告警信息</div>
+          <div class="panel-code">YICHANGGAOJING</div>
+          <svg class="header-line" viewBox="0 0 180 18" preserveAspectRatio="none"><path d="M0 13h78c11 0 14-9 27-9h55" fill="none" stroke="rgba(33,222,156,.56)" stroke-width="1.2" /><path d="M160 4h20" stroke="rgba(255,255,255,.85)" stroke-width="1.2" /></svg>
+        </header>
+        <div class="alert-list">
+          <article class="alert-item danger"><div class="alert-icon"><svg><use href="#icon-alert" /></svg></div><div class="alert-main"><div class="alert-text">航线 L-07 临时管制提醒</div><div class="alert-meta">[16:28] 空域 / L-07</div></div><div class="alert-state">高</div></article>
+          <article class="alert-item warn"><div class="alert-icon"><svg><use href="#icon-tool" /></svg></div><div class="alert-main"><div class="alert-text">机巢 B 电量低于阈值</div><div class="alert-meta">[16:19] 设备 / NEST-B</div></div><div class="alert-state">中</div></article>
+          <article class="alert-item"><div class="alert-icon"><svg><use href="#icon-check" /></svg></div><div class="alert-main"><div class="alert-text">巡检任务等待复核</div><div class="alert-meta">[16:12] 任务 / INS-26</div></div><div class="alert-state">低</div></article>
+        </div>
+      </section>
+    </aside>
+
+    <section class="scene">
+      <div class="scene-frame"></div>
+      <div class="scene-placeholder-label">SCENEBASE PLACEHOLDER / NEED MAP ASSET</div>
+      <svg class="map-placeholder" viewBox="0 0 720 470" aria-hidden="true">
+        <defs><linearGradient id="mapFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="rgba(80,255,218,.82)" /><stop offset=".6" stop-color="rgba(46,190,162,.55)" /><stop offset="1" stop-color="rgba(24,105,98,.4)" /></linearGradient><filter id="mapGlow"><feGaussianBlur stdDeviation="5" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter></defs>
+        <path d="M145 92l132-40 99 56 132-12 108 88-38 116 42 78-120 48-126-24-104 34-80-76-120 9-50-118 58-72z" fill="url(#mapFill)" stroke="rgba(165,255,236,.72)" stroke-width="2" filter="url(#mapGlow)" />
+        <path d="M205 167l116 57 118-47 94 67M270 350l83-126 38 168M150 263l230-39" fill="none" stroke="rgba(222,255,248,.24)" stroke-width="1.2" />
+      </svg>
+      <div class="scene-tag tag-a">区域 A <small>12架</small></div>
+      <div class="scene-tag tag-b">航线区 <small>86%</small></div>
+      <div class="scene-tag tag-c">机巢点 <small>236</small></div>
+      <aside class="scene-popup">
+        <div class="popup-title">航线区实时状态</div>
+        <div class="popup-grid"><span>运行设备</span><b>42台</b><span>待执行</span><b>17单</b><span>状态</span><b>繁忙</b></div>
+      </aside>
+    </section>
+
+    <aside class="side right">
+      <section class="panel metrics">
+        <header class="panel-header">
+          <svg class="title-icon"><use href="#icon-leaf" /></svg>
+          <div class="panel-title">低空任务统计</div>
+          <div class="panel-code">RENWUTONGJI</div>
+          <svg class="header-line" viewBox="0 0 180 18" preserveAspectRatio="none"><path d="M0 13h78c11 0 14-9 27-9h55" fill="none" stroke="rgba(33,222,156,.56)" stroke-width="1.2" /><path d="M160 4h20" stroke="rgba(255,255,255,.85)" stroke-width="1.2" /></svg>
+        </header>
+        <div class="metrics-body">
+          <div>
+            <div class="metric-section-title">飞行服务</div>
+            <div class="metric-row">
+              <div class="metric-item"><div class="metric-icon"><svg><use href="#icon-drone" /></svg></div><div class="metric-label">巡检架次</div><div class="metric-value">1,356<small>次</small></div></div>
+              <div class="metric-item"><div class="metric-icon"><svg><use href="#icon-route" /></svg></div><div class="metric-label">配送任务</div><div class="metric-value">830<small>次</small></div></div>
+              <div class="metric-item"><div class="metric-icon"><svg><use href="#icon-check" /></svg></div><div class="metric-label">完成率</div><div class="metric-value">92<small>%</small></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="metric-section-title">设备安全</div>
+            <div class="metric-row">
+              <div class="metric-item"><div class="metric-icon"><svg><use href="#icon-tool" /></svg></div><div class="metric-label">安检次数</div><div class="metric-value">87<small>次</small></div></div>
+              <div class="metric-item"><div class="metric-icon"><svg><use href="#icon-alert" /></svg></div><div class="metric-label">隐患处置</div><div class="metric-value">38<small>起</small></div></div>
+              <div class="metric-item"><div class="metric-icon"><svg><use href="#icon-check" /></svg></div><div class="metric-label">报修处理</div><div class="metric-value">1<small>架</small></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel chart">
+        <header class="panel-header">
+          <svg class="title-icon"><use href="#icon-leaf" /></svg>
+          <div class="panel-title">机巢运行趋势</div>
+          <div class="panel-code">JICHAOYUNXING</div>
+          <svg class="header-line" viewBox="0 0 180 18" preserveAspectRatio="none"><path d="M0 13h78c11 0 14-9 27-9h55" fill="none" stroke="rgba(33,222,156,.56)" stroke-width="1.2" /><path d="M160 4h20" stroke="rgba(255,255,255,.85)" stroke-width="1.2" /></svg>
+        </header>
+        <div class="chart-body">
+          <div class="chart-tools"><span>单位：台</span><div class="legend"><span><i class="dot green"></i>在线</span><span><i class="dot blue"></i>维护</span></div></div>
+          <div class="plot">
+            <svg viewBox="0 0 386 150">
+              <g stroke="rgba(151,191,181,.14)"><path d="M35 12H372M35 45H372M35 78H372M35 111H372M35 12V111M119 12V111M203 12V111M287 12V111M372 12V111" /></g>
+              <g class="axis-label"><text x="4" y="16">80</text><text x="4" y="49">60</text><text x="4" y="82">40</text><text x="11" y="115">20</text><text x="25" y="140">1月</text><text x="110" y="140">2月</text><text x="194" y="140">3月</text><text x="278" y="140">4月</text></g>
+              <path d="M35 88 C90 62 101 76 119 58 S173 56 203 48 257 42 287 34 334 44 372 28" fill="none" stroke="#19f18a" stroke-width="3" />
+              <path d="M35 70 C82 88 98 98 119 92 S174 87 203 79 260 84 287 76 335 70 372 66" fill="none" stroke="#4db8ff" stroke-width="2.4" opacity=".9" />
+              <circle cx="287" cy="34" r="4" fill="#19f18a" /><circle cx="372" cy="66" r="4" fill="#4db8ff" />
+            </svg>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>

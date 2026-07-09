@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 结构测试深色矿厂监控组件展示</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #11151d;
+      color: #fff;
+      font-family: "Source Han Sans CN", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+    .showcase {
+      width: 1920px;
+      min-height: 1080px;
+      padding: 28px;
+      background: linear-gradient(180deg, #505f77 0%, #222631 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .overlay-top, .overlay-bottom, .overlay-left, .overlay-right { position: absolute; pointer-events: none; }
+    .overlay-top { left: 0; top: 0; width: 1920px; height: 244px; background: linear-gradient(180deg, rgba(0,0,0,.7), rgba(35,37,46,0)); }
+    .overlay-bottom { left: 0; bottom: 0; width: 1920px; height: 315px; background: linear-gradient(0deg, rgba(0,0,0,.7), rgba(34,36,47,0)); }
+    .overlay-left { left: 0; top: 0; width: 197px; height: 1080px; background: linear-gradient(90deg, rgba(0,0,0,.7), rgba(48,53,82,0)); }
+    .overlay-right { right: 0; top: 0; width: 425px; height: 1080px; background: linear-gradient(270deg, rgba(0,0,0,.7), rgba(35,37,48,0)); }
+    .content { position: relative; z-index: 2; display: grid; grid-template-columns: 460px 1fr 420px; gap: 24px; }
+    .topbar {
+      grid-column: 1 / -1;
+      height: 84px;
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      background: rgba(7,8,10,.8);
+    }
+    .top-title, .top-slot {
+      height: 64px;
+      background: rgba(86,86,88,.2);
+      border-radius: 4px;
+    }
+    .top-title {
+      width: 434px;
+      background: #292f36;
+      display: flex;
+      align-items: center;
+      padding-left: 14px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: #f6f4e6;
+    }
+    .top-slot.small { width: 170px; }
+    .top-slot.wide { flex: 1; }
+    .time-slot {
+      width: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding-right: 20px;
+      color: rgba(255,255,255,.8);
+      font-family: DINPro, Arial, sans-serif;
+      font-size: 20px;
+    }
+    .time-icon { width: 49px; height: 49px; object-fit: contain; }
+    .rail {
+      width: 94px;
+      height: 740px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .guide {
+      width: 18px;
+      height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .guide img { width: 18px; height: 145px; object-fit: contain; }
+    .button-stack {
+      width: 74px;
+      height: 450px;
+      background: rgba(15,17,21,.5);
+      border-top: 2px solid #4a4a4a;
+      border-bottom: 2px solid #4a4a4a;
+      padding: 30px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .tool-button {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid #8b8b8b;
+      background: linear-gradient(180deg, #191919, #4f4f56);
+      box-shadow: 0 3px 4px rgba(0,0,0,.68);
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,.42);
+      font-size: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .tool-button.active {
+      color: #e7e5d0;
+      background: linear-gradient(180deg, #2d2d2b, #4f4f56);
+      box-shadow: 0 1px 2px rgba(0,0,0,.68);
+      border-color: #e7e5d0;
+    }
+    .tool-button .button-inner {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      inset: 2px;
+      object-fit: contain;
+    }
+    .tool-button .button-icon {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      inset: 7px;
+      object-fit: contain;
+    }
+    .main {
+      grid-column: 2;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      align-content: start;
+      padding-top: 10px;
+    }
+    .side {
+      grid-column: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 10px;
+      background: rgba(7,8,10,.8);
+      border: 1px solid rgba(255,255,255,.26);
+      border-radius: 8px;
+    }
+    .panel {
+      background: rgba(86,86,88,.2);
+      border-radius: 4px;
+      padding: 10px 15px;
+      min-height: 196px;
+    }
+    .panel.wide { grid-column: span 2; }
+    .title-row {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .title-icon {
+      width: 24px;
+      height: 24px;
+      position: relative;
+      flex: 0 0 auto;
+    }
+    .title-icon img { position: absolute; object-fit: contain; }
+    .title-icon .icon-base { left: 1px; top: 1px; width: 18.35px; height: 22px; }
+    .title-icon .icon-vector { left: 8px; top: 8px; width: 15px; height: 8px; }
+    .field {
+      margin-top: 10px;
+      height: 146px;
+      background: rgba(47,55,64,.6);
+      padding: 12px;
+    }
+    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; height: 146px; margin-top: 10px; }
+    .metric {
+      background: rgba(109,130,158,.2);
+      border-radius: 2px;
+      display: flex;
+      gap: 5px;
+      padding: 5px 0;
+    }
+    .divider { width: 4px; height: 18px; border-radius: 0 2px 2px 0; background: #12c0f0; margin-top: 5px; }
+    .divider.teal { background: #12f0c3; }
+    .metric-label { height: 18px; padding-left: 4px; font-size: 14px; color: rgba(255,255,255,.8); background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.15)); }
+    .metric-value { padding-left: 4px; font-family: DINPro, Arial, sans-serif; font-size: 20px; line-height: 26px; }
+    .donut-wrap { height: 146px; display: flex; align-items: center; gap: 22px; }
+    .donut {
+      width: 120px;
+      height: 120px;
+      position: relative;
+    }
+    .donut img { position: absolute; object-fit: contain; }
+    .donut .ring { left: 5px; top: 5px; width: 110px; height: 110px; }
+    .donut .overlay { left: -1px; top: 0; width: 122px; height: 122px; }
+    .legend { display: grid; gap: 9px; font-size: 14px; }
+    .legend div { display: grid; grid-template-columns: 12px 72px 54px; gap: 5px; align-items: center; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: #dbf4ff; }
+    .bar-chart {
+      height: 146px;
+      margin-top: 10px;
+      background: rgba(47,55,64,.6);
+      display: flex;
+      align-items: end;
+      gap: 8px;
+      padding: 18px 24px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-chart .chart-grid {
+      position: absolute;
+      left: 0;
+      top: 15px;
+      width: 100%;
+      height: 125px;
+      object-fit: fill;
+      opacity: .95;
+    }
+    .bar-chart .chart-axis {
+      position: absolute;
+      left: 38px;
+      bottom: 25px;
+      width: 307px;
+      height: 2px;
+      object-fit: fill;
+    }
+    .bar-chart .chart-axis-line {
+      position: absolute;
+      left: 0;
+      bottom: 25px;
+      width: 100%;
+      height: 1px;
+      object-fit: fill;
+    }
+    .bar { width: 12px; background: #12c0f0; border-radius: 2px 2px 0 0; }
+    .bar.teal { background: #12f0c3; }
+    .table { margin-top: 10px; height: 146px; display: grid; grid-template-rows: 22px repeat(4, 1fr); gap: 5px; font-size: 12px; font-weight: 700; letter-spacing: .6px; }
+    .tr { display: grid; grid-template-columns: 138px 1fr 42px; align-items: center; padding: 0 10px; background: rgba(255,255,255,.05); }
+    .tr:nth-child(odd) { background: rgba(255,255,255,.1); }
+    .th { background: #384459; }
+    .status { height: 22px; display: grid; place-items: center; color: #75f679; background: rgba(10,132,108,.3); border-radius: 4px; }
+    .event { height: 80px; display: flex; gap: 5px; padding: 8px 5px; background: rgba(109,130,158,.2); border-radius: 4px; margin-top: 5px; }
+    .event-mark { width: 28px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .event-icon { width: 22px; height: 22px; border: 1px solid #12f0c3; color: #12f0c3; display: grid; place-items: center; font-size: 12px; }
+    .event-icon img { width: 22px; height: 22px; object-fit: contain; }
+    .event-line { width: 1px; height: 39px; display: flex; justify-content: center; }
+    .event-line img { width: 1px; height: 39px; object-fit: fill; }
+    .event-time { height: 24px; font-size: 14px; color: rgba(255,255,255,.8); }
+    .event-text { font-size: 12px; line-height: 1.4; letter-spacing: .6px; }
+  </style>
+</head>
+<body>
+  <main class="showcase">
+    <div class="overlay-top"></div>
+    <div class="overlay-bottom"></div>
+    <div class="overlay-left"></div>
+    <div class="overlay-right"></div>
+    <section class="content">
+      <div class="topbar">
+        <div class="top-title">某某矿厂年度综合监控大屏</div>
+        <div class="top-slot small"></div>
+        <div class="top-slot wide"></div>
+        <div class="top-slot time-slot"><img class="time-icon" src="assets/figma-mcp-assets/topbar-time-icon.svg" alt="" /><span>2025/10/10<br>15:00:00</span></div>
+      </div>
+      <aside class="rail">
+        <div class="guide"><img src="assets/figma-mcp-assets/tool-rail-guide.svg" alt="" /></div>
+        <div class="button-stack">
+          <div class="tool-button active"><img class="button-inner" src="assets/figma-mcp-assets/tool-button-selected-ellipse.svg" alt="" /><img class="button-icon" src="assets/figma-mcp-assets/tool-button-selected-icon.svg" alt="" /></div>
+          <div class="tool-button"><img class="button-inner" src="assets/figma-mcp-assets/tool-button-inner-ellipse.svg" alt="" /><img class="button-icon" src="assets/figma-mcp-assets/tool-button-icon-frame.svg" alt="" /></div>
+          <div class="tool-button"><img class="button-inner" src="assets/figma-mcp-assets/tool-button-inner-ellipse.svg" alt="" /><img class="button-icon" src="assets/figma-mcp-assets/tool-button-icon-frame.svg" alt="" /></div>
+          <div class="tool-button"><img class="button-inner" src="assets/figma-mcp-assets/tool-button-inner-ellipse.svg" alt="" /><img class="button-icon" src="assets/figma-mcp-assets/tool-button-icon-frame.svg" alt="" /></div>
+          <div class="tool-button"><img class="button-inner" src="assets/figma-mcp-assets/tool-button-inner-ellipse.svg" alt="" /><img class="button-icon" src="assets/figma-mcp-assets/tool-button-icon-frame.svg" alt="" /></div>
+        </div>
+        <div class="guide"><img src="assets/figma-mcp-assets/tool-rail-guide.svg" alt="" /></div>
+      </aside>
+      <section class="main">
+        <div class="panel">
+          <div class="title-row"><span class="title-icon"><img class="icon-base" src="assets/figma-mcp-assets/ellipse-4696.svg" alt="" /><img class="icon-vector" src="assets/figma-mcp-assets/title-icon-vector.svg" alt="" /></span>标题录入</div>
+          <div class="field donut-wrap">
+            <div class="donut"><img class="ring" src="assets/figma-mcp-assets/donut-ring-frame.svg" alt="" /><img class="overlay" src="assets/figma-mcp-assets/donut-overlay-image.png" alt="" /></div>
+            <div class="legend">
+              <div><span class="dot"></span><span>文字内容</span><span>200</span></div>
+              <div><span class="dot" style="background:#67e4ff"></span><span>文字内容</span><span>120</span></div>
+              <div><span class="dot" style="background:#c9ffae"></span><span>文字内容</span><span>120</span></div>
+              <div><span class="dot" style="background:#868c96"></span><span>文字内容</span><span>120</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="title-row"><span class="title-icon"><img class="icon-base" src="assets/figma-mcp-assets/ellipse-4696.svg" alt="" /><img class="icon-vector" src="assets/figma-mcp-assets/title-icon-vector.svg" alt="" /></span>标题录入</div>
+          <div class="bar-chart">
+            <img class="chart-grid" src="assets/figma-mcp-assets/bar-chart-grid-group.svg" alt="" />
+            <img class="chart-axis-line" src="assets/figma-mcp-assets/bar-chart-axis-line.svg" alt="" />
+            <img class="chart-axis" src="assets/figma-mcp-assets/bar-chart-axis-ticks.svg" alt="" />
+            <div class="bar" style="height:82px"></div><div class="bar teal" style="height:72px"></div>
+            <div class="bar" style="height:86px"></div><div class="bar teal" style="height:55px"></div>
+            <div class="bar" style="height:80px"></div><div class="bar teal" style="height:92px"></div>
+            <div class="bar" style="height:74px"></div><div class="bar teal" style="height:60px"></div>
+            <div class="bar" style="height:70px"></div><div class="bar teal" style="height:48px"></div>
+            <div class="bar" style="height:66px"></div><div class="bar teal" style="height:104px"></div>
+          </div>
+        </div>
+        <div class="panel wide">
+          <div class="title-row"><span class="title-icon"><img class="icon-base" src="assets/figma-mcp-assets/ellipse-4696.svg" alt="" /><img class="icon-vector" src="assets/figma-mcp-assets/title-icon-vector.svg" alt="" /></span>标题录入</div>
+          <div class="field"></div>
+        </div>
+        <div class="panel wide">
+          <div class="title-row"><span class="title-icon"><img class="icon-base" src="assets/figma-mcp-assets/ellipse-4696.svg" alt="" /><img class="icon-vector" src="assets/figma-mcp-assets/title-icon-vector.svg" alt="" /></span>标题录入</div>
+          <div class="table">
+            <div class="tr th"><span>设备名称</span><span>设备编号</span><span>运行状态</span></div>
+            <div class="tr"><span>XXXXXXXXXXX</span><span>XXX-XX</span><span class="status">正常</span></div>
+            <div class="tr"><span>XXXXXXXXXXX</span><span>XXX-XX</span><span class="status">正常</span></div>
+            <div class="tr"><span>XXXXXXXXXXX</span><span>XXX-XX</span><span class="status">正常</span></div>
+            <div class="tr"><span>XXXXXXXXXXX</span><span>XXX-XX</span><span class="status">正常</span></div>
+          </div>
+        </div>
+      </section>
+      <aside class="side">
+        <div class="panel">
+          <div class="title-row"><span class="title-icon"><img class="icon-base" src="assets/figma-mcp-assets/ellipse-4696.svg" alt="" /><img class="icon-vector" src="assets/figma-mcp-assets/title-icon-vector.svg" alt="" /></span>标题录入</div>
+          <div class="metric-grid">
+            <div class="metric"><span class="divider"></span><span><div class="metric-label">天车平均利用率</div><div class="metric-value">50%</div></span></div>
+            <div class="metric"><span class="divider"></span><span><div class="metric-label">天车平均利用率</div><div class="metric-value">50%</div></span></div>
+            <div class="metric"><span class="divider teal"></span><span><div class="metric-label">天车平均利用率</div><div class="metric-value">50%</div></span></div>
+            <div class="metric"><span class="divider teal"></span><span><div class="metric-label">天车平均利用率</div><div class="metric-value">50%</div></span></div>
+          </div>
+        </div>
+        <div class="panel" style="min-height:170px">
+          <div class="title-row"><span class="title-icon"><img class="icon-base" src="assets/figma-mcp-assets/ellipse-4696.svg" alt="" /><img class="icon-vector" src="assets/figma-mcp-assets/title-icon-vector.svg" alt="" /></span>标题录入</div>
+          <div class="field" style="height:100px"></div>
+        </div>
+        <div class="panel" style="min-height:236px">
+          <div class="title-row"><span class="title-icon"><img class="icon-base" src="assets/figma-mcp-assets/ellipse-4696.svg" alt="" /><img class="icon-vector" src="assets/figma-mcp-assets/title-icon-vector.svg" alt="" /></span>标题录入</div>
+          <div class="event"><div class="event-mark"><div class="event-icon"><img src="assets/figma-mcp-assets/event-icon-a.svg" alt="" /></div><div class="event-line"><img src="assets/figma-mcp-assets/event-connector-line.svg" alt="" /></div></div><div><div class="event-time">[00:00:16]</div><div class="event-text">入库任务 [T20250820-001]开始，目标储位[SLA-01-01]</div></div></div>
+          <div class="event"><div class="event-mark"><div class="event-icon"><img src="assets/figma-mcp-assets/event-icon-b.svg" alt="" /></div><div class="event-line"><img src="assets/figma-mcp-assets/event-connector-line.svg" alt="" /></div></div><div><div class="event-time">[00:00:16]</div><div class="event-text">入库任务 [T20250820-001]开始，目标储位[SLA-01-01]</div></div></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

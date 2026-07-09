@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "name": "ai-structure-dark-mining-control-assets",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "figma": {
+    "fileKey": "e6m6PL1NzNKMqokPOC1OUb",
+    "nodeId": "156:456",
+    "nodeName": "Container",
+    "screenshot": "assets/figma-node-156-456.png"
+  },
+  "assets": {
+    "referenceScreenshot": {
+      "path": "assets/figma-node-156-456.png",
+      "source": "figma-mcp-screenshot",
+      "status": "provided",
+      "usage": "设计系统提取留档和组件校准参考。"
+    },
+    "componentShowcase": {
+      "path": "COMPONENT_SHOWCASE.html",
+      "source": "local-html",
+      "status": "provided",
+      "usage": "关键组件展示页。COMPONENT_SHOWCASE.png 暂未生成，原因是本地 Playwright 浏览器缺失且下载请求被拦截。"
+    },
+    "sceneBase": {
+      "source": "missing",
+      "status": "missing",
+      "usage": "中心矿厂、仓储或设备场景底图。",
+      "note": "当前 Figma 节点只有深灰蓝背景，不包含真实中心场景。"
+    },
+    "leftToolRail": {
+      "source": "figma",
+      "status": "downloaded",
+      "usage": "左侧导轨和圆形工具按钮。",
+      "figmaNodes": ["156:487", "169:445", "169:462", "169:453"],
+      "files": [
+        "assets/figma-mcp-assets/tool-rail-guide.svg",
+        "assets/figma-mcp-assets/tool-button-inner-ellipse.svg",
+        "assets/figma-mcp-assets/tool-button-icon-frame.svg",
+        "assets/figma-mcp-assets/tool-button-selected-ellipse.svg",
+        "assets/figma-mcp-assets/tool-button-selected-icon.svg"
+      ]
+    },
+    "sectionTitleIcon": {
+      "source": "figma",
+      "status": "downloaded",
+      "usage": "面板标题行 24px 图标。",
+      "figmaNodes": ["522:291", "522:287", "522:283", "522:279", "389:804", "438:261", "388:610"],
+      "files": [
+        "assets/figma-mcp-assets/ellipse-4696.svg",
+        "assets/figma-mcp-assets/title-icon-vector.svg"
+      ]
+    },
+    "donutDecoration": {
+      "source": "figma",
+      "status": "downloaded",
+      "usage": "底部环形图装饰和中心图标。",
+      "figmaNodes": ["430:276", "430:319", "430:337"],
+      "files": [
+        "assets/figma-mcp-assets/donut-ring-frame.svg",
+        "assets/figma-mcp-assets/donut-overlay-image.png"
+      ]
+    },
+    "eventIcons": {
+      "source": "figma",
+      "status": "downloaded",
+      "usage": "事件流左侧小图标和竖向连接线。",
+      "figmaNodes": ["388:616", "388:618", "388:626", "388:628"],
+      "files": [
+        "assets/figma-mcp-assets/event-icon-a.svg",
+        "assets/figma-mcp-assets/event-icon-b.svg",
+        "assets/figma-mcp-assets/event-connector-line.svg"
+      ]
+    },
+    "timeIcon": {
+      "source": "figma",
+      "status": "downloaded",
+      "usage": "顶部时间槽图标。",
+      "figmaNodes": ["156:536"],
+      "files": ["assets/figma-mcp-assets/topbar-time-icon.svg"]
+    },
+    "barChartParts": {
+      "source": "figma",
+      "status": "downloaded",
+      "usage": "柱图网格、坐标轴线和刻度。",
+      "figmaNodes": ["668:546", "668:553", "668:555"],
+      "files": [
+        "assets/figma-mcp-assets/bar-chart-grid-group.svg",
+        "assets/figma-mcp-assets/bar-chart-axis-line.svg",
+        "assets/figma-mcp-assets/bar-chart-axis-ticks.svg"
+      ]
+    }
+  }
+}

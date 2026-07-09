@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "name": "urban-low-altitude-operations-green-map-layout",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "pageType": "wide-map-command-center-with-side-panels",
+  "canvas": {
+    "width": 3840,
+    "height": 1080,
+    "ratio": "32:9"
+  },
+  "regions": {
+    "topShell": {
+      "x": 0,
+      "y": 0,
+      "width": 3840,
+      "height": 118,
+      "role": "system-header"
+    },
+    "leftPanelStack": {
+      "x": 74,
+      "y": 186,
+      "width": 720,
+      "height": 860,
+      "role": "content-panel-stack",
+      "panelWidthRange": [650, 760]
+    },
+    "centerMapScene": {
+      "x": 790,
+      "y": 120,
+      "width": 2250,
+      "height": 920,
+      "role": "main-map-scene"
+    },
+    "rightPanelStack": {
+      "x": 3040,
+      "y": 186,
+      "width": 720,
+      "height": 860,
+      "role": "content-panel-stack",
+      "panelWidthRange": [650, 760]
+    },
+    "mapLayerControl": {
+      "x": 2720,
+      "y": 250,
+      "width": 240,
+      "height": 120,
+      "role": "map-control"
+    }
+  },
+  "rules": [
+    "中心地图是主视觉，左右面板不得遮挡地图核心区域。",
+    "超宽屏下左右面板可以比 1920 大屏更宽，但仍应保持面板栈和地图主体的明显分离。",
+    "1920×1080 适配时，左右内容面板建议压缩到 320 到 400px，并减少面板内指标数量。",
+    "地图层级切换控件跟随地图，不归入右侧面板栈。",
+    "顶部状态信息固定在右上，不作为业务面板处理。"
+  ],
+  "responsiveNotes": {
+    "to1920": "按比例缩放后，需要优先保证中心地图可读，侧边面板可减少行数或折叠次级指标。",
+    "singleSide": "如果业务只需要一侧面板，保留同样的 decorated-line-title 结构，不强行补齐另一侧。"
+  }
+}
+

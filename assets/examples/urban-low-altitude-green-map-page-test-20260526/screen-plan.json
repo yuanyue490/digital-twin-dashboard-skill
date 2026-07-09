@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "name": "urban-low-altitude-green-map-page-test",
+    "date": "2026-05-26",
+    "status": "needs-revision",
+    "reason": "当前缺少真实城市地图或三维 SceneBase，本测试仅验证设计系统组件组合。"
+  },
+  "designSystem": "systems/urban-low-altitude-operations-green-map",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "layout": {
+    "type": "wide-map-command-center-with-side-panels",
+    "regions": [
+      {
+        "id": "top",
+        "role": "wide-top-header",
+        "height": 78
+      },
+      {
+        "id": "left",
+        "role": "content-panel-stack",
+        "width": 430
+      },
+      {
+        "id": "center",
+        "role": "scene-viewport",
+        "status": "placeholder-scenebase"
+      },
+      {
+        "id": "right",
+        "role": "content-panel-stack",
+        "width": 430
+      }
+    ]
+  },
+  "generationGate": {
+    "status": "Needs revision",
+    "blockingReason": "缺少真实地图或三维 SceneBase 资产。",
+    "allowedOutput": "静态页面验证组件组合，不作为最终页面。"
+  },
+  "componentsUsed": [
+    "WideTopHeaderShell",
+    "MapSceneViewport",
+    "DecoratedLinePanel",
+    "ChartPanelShell",
+    "AlertListPanel",
+    "SectionedIconMetricGrid",
+    "SceneLabelPopup"
+  ],
+  "assetGaps": [
+    {
+      "asset": "city-map-base",
+      "required": true,
+      "currentHandling": "placeholder",
+      "note": "正式页面需要用户提供地图、Figma 导出或允许生成干净 SceneBase。"
+    }
+  ]
+}

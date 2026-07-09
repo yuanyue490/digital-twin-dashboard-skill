@@ -1,0 +1,247 @@
+{
+  "meta": {
+    "name": "ai-structure-dark-mining-control-components",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "components": {
+    "EdgeOverlay": {
+      "classification": "core-structure",
+      "usage": "页面四边渐变压暗蒙层。",
+      "structure": ["topGradient", "bottomGradient", "leftGradient", "rightGradient"],
+      "slots": [],
+      "variants": {
+        "default": "顶部 244px、底部 315px、左侧 197px、右侧 425px 的非对称压暗。"
+      },
+      "signatureFeatures": [
+        "蒙层单独成层",
+        "右侧压暗宽度明显大于左侧",
+        "顶部和底部渐变强化控制台氛围"
+      ],
+      "restorationStatus": "restored",
+      "assetNeeds": []
+    },
+    "TopBar": {
+      "classification": "core-structure",
+      "usage": "顶部全局信息栏。",
+      "structure": ["titleSlot", "shortOptionSlot", "wideOptionSlot", "timeSlot"],
+      "slots": ["title", "leftStatus", "centerStatus", "date", "time", "timeIcon"],
+      "assets": {
+        "timeIcon": "assets/figma-mcp-assets/topbar-time-icon.svg"
+      },
+      "variants": {
+        "four-block": "左标题块 + 小槽 + 大槽 + 时间槽。"
+      },
+      "signatureFeatures": [
+        "84px 低矮高度",
+        "黑灰块状分区",
+        "标题左对齐",
+        "右侧小型时间状态槽"
+      ],
+      "restorationStatus": "restored",
+      "assetNeeds": []
+    },
+    "LeftToolRail": {
+      "classification": "asset-dependent",
+      "usage": "左侧竖向工具导航。",
+      "structure": ["topGuide", "buttonStack", "bottomGuide"],
+      "slots": ["buttons", "selectedButton"],
+      "assets": {
+        "railGuide": "assets/figma-mcp-assets/tool-rail-guide.svg",
+        "defaultButtonInner": "assets/figma-mcp-assets/tool-button-inner-ellipse.svg",
+        "defaultButtonIcon": "assets/figma-mcp-assets/tool-button-icon-frame.svg",
+        "selectedButtonInner": "assets/figma-mcp-assets/tool-button-selected-ellipse.svg",
+        "selectedButtonIcon": "assets/figma-mcp-assets/tool-button-selected-icon.svg"
+      },
+      "variants": {
+        "default": "5 个圆形按钮，首个为选中态。",
+        "compact": "按钮数量少于 5 个时保持 30px 间距。"
+      },
+      "signatureFeatures": [
+        "圆形金属渐变按钮",
+        "选中态暖色描边",
+        "上下细长导轨",
+        "中部黑色半透明竖条"
+      ],
+      "restorationStatus": "restored",
+      "assetNeeds": []
+    },
+    "GlassPanelContainer": {
+      "classification": "core-component",
+      "usage": "右侧面板和底部数据带的外层容器。",
+      "structure": ["outerSurface", "border", "innerGap"],
+      "slots": ["sections"],
+      "variants": {
+        "rightStack": "右侧 370px 宽纵向堆叠。",
+        "bottomStrip": "底部 1890px 宽横向堆叠。"
+      },
+      "signatureFeatures": [
+        "rgba(7,8,10,0.8) 黑色玻璃底",
+        "1px 半透明白边",
+        "8px 圆角",
+        "10px 内边距"
+      ],
+      "restorationStatus": "restored",
+      "assetNeeds": []
+    },
+    "InputSection": {
+      "classification": "core-component",
+      "usage": "面板内通用模块容器。",
+      "structure": ["sectionSurface", "titleRow", "contentContainer"],
+      "slots": ["titleIcon", "title", "content"],
+      "assets": {
+        "titleIconBase": "assets/figma-mcp-assets/ellipse-4696.svg",
+        "titleIconVector": "assets/figma-mcp-assets/title-icon-vector.svg"
+      },
+      "variants": {
+        "bottomSmall": "414×236，用于环图和柱图。",
+        "bottomWide": "552×236，用于宽图表或状态。",
+        "bottomTable": "460×236，用于表格。",
+        "rightMetric": "350×196，用于 2×2 指标。",
+        "rightEvent": "350×236，用于事件流。"
+      },
+      "signatureFeatures": [
+        "内部模块为 rgba(86,86,88,0.2)",
+        "标题行高度约 30px",
+        "24px 标题图标槽",
+        "内容区顶部预留 10px"
+      ],
+      "restorationStatus": "restored",
+      "assetNeeds": []
+    },
+    "MetricTileGrid": {
+      "classification": "core-component",
+      "usage": "2×2 小指标网格。",
+      "structure": ["grid", "metricTile"],
+      "slots": ["label", "value", "divider"],
+      "variants": {
+        "twoByTwo": "两列两行，每个单元约 155×58。"
+      },
+      "signatureFeatures": [
+        "左侧 4px 青蓝或青绿竖条",
+        "标签背景为从透明到白色 15% 的横向渐变",
+        "数值使用 DINPro 20px"
+      ],
+      "restorationStatus": "restored",
+      "assetNeeds": []
+    },
+    "DonutLegendPanel": {
+      "classification": "composed-component",
+      "usage": "环形图加图例列表。",
+      "structure": ["donutChart", "legendList"],
+      "slots": ["segments", "centerIcon", "legendItems", "values"],
+      "assets": {
+        "ringFrame": "assets/figma-mcp-assets/donut-ring-frame.svg",
+        "overlayImage": "assets/figma-mcp-assets/donut-overlay-image.png"
+      },
+      "variants": {
+        "fourSegment": "四个分段，右侧四行图例。"
+      },
+      "signatureFeatures": [
+        "左侧 120px 环图",
+        "右侧圆点图例",
+        "数值右对齐",
+        "分段色为浅蓝、青蓝、浅绿、灰"
+      ],
+      "restorationStatus": "restored",
+      "assetNeeds": []
+    },
+    "BarChartPanel": {
+      "classification": "core-component",
+      "usage": "双系列柱状图。",
+      "structure": ["chartContainer", "grid", "axis", "barSeriesA", "barSeriesB", "axisLabels"],
+      "slots": ["series", "xAxis"],
+      "assets": {
+        "grid": "assets/figma-mcp-assets/bar-chart-grid-group.svg",
+        "axisLine": "assets/figma-mcp-assets/bar-chart-axis-line.svg",
+        "axisTicks": "assets/figma-mcp-assets/bar-chart-axis-ticks.svg"
+      },
+      "variants": {
+        "dualSeriesSevenDays": "7 个横轴标签，双柱系列。"
+      },
+      "signatureFeatures": [
+        "弱网格线",
+        "青蓝和青绿色双系列",
+        "10px 左右坐标轴文字",
+        "柱体圆角约 2px"
+      ],
+      "restorationStatus": "restored",
+      "assetNeeds": []
+    },
+    "StatusTable": {
+      "classification": "core-component",
+      "usage": "设备状态表格。",
+      "structure": ["header", "rows", "statusPill"],
+      "slots": ["deviceName", "deviceId", "status"],
+      "variants": {
+        "fourRows": "表头 + 4 行数据。",
+        "compactRows": "行高约 31px。"
+      },
+      "signatureFeatures": [
+        "表头深灰蓝底",
+        "行背景 5% 和 10% 白色透明交替",
+        "状态胶囊为绿色透明底和绿色文字"
+      ],
+      "restorationStatus": "restored",
+      "assetNeeds": []
+    },
+    "EventFeed": {
+      "classification": "core-component",
+      "usage": "任务或事件流。",
+      "structure": ["eventItem", "eventIcon", "verticalConnector", "timestamp", "description"],
+      "slots": ["icon", "timestamp", "description"],
+      "assets": {
+        "eventIconA": "assets/figma-mcp-assets/event-icon-a.svg",
+        "eventIconB": "assets/figma-mcp-assets/event-icon-b.svg",
+        "connectorLine": "assets/figma-mcp-assets/event-connector-line.svg"
+      },
+      "variants": {
+        "twoItems": "两条事件，每条约 80.5px 高。"
+      },
+      "signatureFeatures": [
+        "左侧 22px 事件图标",
+        "图标下方竖向连接线",
+        "时间在上，描述在下",
+        "事件项使用浅灰蓝透明底"
+      ],
+      "restorationStatus": "restored",
+      "assetNeeds": []
+    },
+    "EmptyFieldPanel": {
+      "classification": "placeholder-component",
+      "usage": "保留图表或内容位置的空状态容器。",
+      "structure": ["fieldSurface"],
+      "slots": ["futureContent"],
+      "variants": {
+        "rightSmall": "320×100。",
+        "bottomWide": "522×166。"
+      },
+      "signatureFeatures": [
+        "只作为内容槽位，不升级为独立视觉组件",
+        "使用 fieldFill 或 fieldFillSoft 背景"
+      ],
+      "restorationStatus": "restored",
+      "assetNeeds": []
+    }
+  },
+  "namingMap": {
+    "Container": "RootFrame",
+    "蒙层": "EdgeOverlay",
+    "TopBar": "TopBar",
+    "LeftPanel": "LeftToolRail",
+    "RightPanel": "RightInfoPanel",
+    "BottomPanel": "BottomAnalysisStrip",
+    "Input section": "InputSection",
+    "Input fields container": "ContentContainer",
+    "Input field": "FieldSlot",
+    "table Input field": "StatusTable",
+    "Pie | 环状图": "DonutLegendPanel",
+    "root": "ChartRoot"
+  },
+  "rules": [
+    "业务名不能直接升级为组件名。",
+    "Input section 是通用模块外壳，具体内容由内部结构决定。",
+    "空白 Input field 只能记录为内容槽位或缺口，不视为完整组件。",
+    "LeftToolRail、TopBar、EdgeOverlay、BottomAnalysisStrip 是当前系统关键设计指纹。"
+  ]
+}

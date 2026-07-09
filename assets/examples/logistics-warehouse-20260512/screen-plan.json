@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "name": "logistics-warehouse-operations-screen-plan",
+    "date": "2026-05-12",
+    "status": "manual-screen-builder-output"
+  },
+  "designSystem": {
+    "name": "tunnel-boring-dark-command",
+    "version": "0.1.0"
+  },
+  "page": {
+    "title": "智慧物流仓库可视化管控平台",
+    "scenario": "logistics-warehouse-operations",
+    "canvas": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "layout": {
+    "family": "single-side",
+    "pattern": "immersive-scene-bottom-belt",
+    "reason": "物流仓库场景需要大面积展示仓储空间、货架、车辆路径和装卸月台，适合沿用新设计系统的沉浸式主场景加底部信息带结构。"
+  },
+  "regions": {
+    "topCommandBar": {
+      "modules": ["仓储总览", "入库监控", "出库监控", "设备调度", "安全告警"]
+    },
+    "sceneViewport": {
+      "mode": "image-scene",
+      "sceneBase": "./assets/logistics-warehouse-scene.png",
+      "objects": ["货架", "AGV小车", "叉车", "输送线", "装卸月台", "托盘", "目标货位"],
+      "highlight": "当前拣选任务所在货位与AGV行驶路径"
+    },
+    "leftToolRail": {
+      "modules": ["总览", "货位", "AGV", "叉车", "输送线", "月台", "告警", "设置"]
+    },
+    "rightControlStack": {
+      "modules": ["AGV集群", "输送线启停", "月台门状态", "充电区状态", "异常处理"]
+    },
+    "bottomInfoBelt": {
+      "modules": ["库区视频", "库存定位", "出入库进度", "设备监控", "任务明细"]
+    }
+  },
+  "overlayAnchors": [
+    {
+      "id": "target-slot",
+      "label": "目标货位 A-08-17",
+      "x": 0.52,
+      "y": 0.42,
+      "status": "active"
+    },
+    {
+      "id": "agv-route",
+      "label": "AGV-027 路径",
+      "x": 0.38,
+      "y": 0.62,
+      "status": "normal"
+    },
+    {
+      "id": "dock-03",
+      "label": "3号月台",
+      "x": 0.83,
+      "y": 0.70,
+      "status": "busy"
+    },
+    {
+      "id": "conveyor",
+      "label": "主输送线",
+      "x": 0.67,
+      "y": 0.58,
+      "status": "normal"
+    }
+  ],
+  "popup": {
+    "type": "material-location-detail",
+    "anchor": "target-slot",
+    "fields": ["物料编号", "批次", "目标货位", "库存数量", "承运AGV", "预计到达", "路径状态"]
+  },
+  "requiredAssets": [
+    {
+      "type": "scene-image",
+      "path": "./assets/logistics-warehouse-scene.png",
+      "note": "clean SceneBase with no baked UI"
+    }
+  ],
+  "assumptions": [
+    "本次是静态验证页，不接真实仓储系统数据。",
+    "场景底图由AI生成，UI覆盖层由代码生成。",
+    "沿用新设计系统的单边沉浸式布局语言。"
+  ]
+}
+

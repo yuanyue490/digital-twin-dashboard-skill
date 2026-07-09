@@ -1,0 +1,128 @@
+{
+  "designSystem": {
+    "name": "urban-low-altitude-operations-green-map",
+    "source": "assets/systems/urban-low-altitude-operations-green-map"
+  },
+  "page": {
+    "title": "上海浦东智慧城市数字孪生大屏",
+    "canvas": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "layout": {
+    "pattern": "center-dominant-with-side-panels",
+    "reason": "智慧城市页面需要以中央城区数字孪生态势为主，两侧展示楼宇能耗、告警事件和动态运行数据。"
+  },
+  "regions": {
+    "topBar": {
+      "role": "标题、菜单切页、时间、全局运行状态",
+      "components": ["top-title-frame", "top-menu-button", "status-pill", "icon-button"]
+    },
+    "centerScene": {
+      "role": "城市数字孪生主场景",
+      "sceneSource": "code-rendered neutral Pudong skyline and map grid",
+      "components": ["SceneViewport", "scene-label-popup", "map-marker-node"]
+    },
+    "leftPanel": {
+      "role": "楼宇能耗与碳排监测",
+      "components": ["metric-card", "chart-panel", "progress-metric-group"]
+    },
+    "rightPanel": {
+      "role": "告警事件与动态数据",
+      "components": ["alert-list-panel", "status-list", "trend-metric"]
+    },
+    "bottomStrip": {
+      "role": "城市运行动态摘要",
+      "components": ["compact-metric", "event-ticker"]
+    }
+  },
+  "modules": [
+    {
+      "region": "topBar",
+      "name": "菜单切页",
+      "type": "control"
+    },
+    {
+      "region": "leftPanel",
+      "name": "楼宇能耗总览",
+      "type": "metric"
+    },
+    {
+      "region": "leftPanel",
+      "name": "重点楼宇能耗趋势",
+      "type": "trend"
+    },
+    {
+      "region": "leftPanel",
+      "name": "低碳运行指数",
+      "type": "progress"
+    },
+    {
+      "region": "rightPanel",
+      "name": "告警事件",
+      "type": "list"
+    },
+    {
+      "region": "rightPanel",
+      "name": "动态运行数据",
+      "type": "status"
+    },
+    {
+      "region": "bottomStrip",
+      "name": "实时态势摘要",
+      "type": "metric"
+    }
+  ],
+  "requiredDesignFingerprints": [
+    "top-title-frame",
+    "green-map-boundary-glow",
+    "scene-label-popup",
+    "panel-title-decoration",
+    "compact-metric",
+    "semantic-icon"
+  ],
+  "componentMatches": [
+    {
+      "module": "楼宇能耗总览",
+      "match": "metric-card"
+    },
+    {
+      "module": "重点楼宇能耗趋势",
+      "match": "chart-panel"
+    },
+    {
+      "module": "告警事件",
+      "match": "alert-list-panel"
+    },
+    {
+      "module": "动态运行数据",
+      "match": "status-list"
+    }
+  ],
+  "componentGaps": [],
+  "assetGaps": [
+    {
+      "id": "pudong-accurate-scene-base",
+      "reason": "本标准示例使用代码绘制的中性城市主场景，不包含真实 GIS、真实楼宇模型或真实三维资产。",
+      "neededForFinal": true,
+      "currentTreatment": "code-rendered structure preview"
+    }
+  ],
+  "qualityFocus": [
+    "页面不出现 1920x1080 视口溢出",
+    "楼宇能耗数值和单位保持同一行",
+    "告警事件列表不被裁切",
+    "场景标签留在中央主场景内",
+    "图标按钮具备 viewBox 并保持视觉居中"
+    ,
+    "顶部菜单可在总览、能耗、告警、动态四个页面状态之间切换"
+  ],
+  "generationGate": {
+    "status": "Needs revision",
+    "notes": [
+      "示例用于验证新版检查脚本和生成流程。",
+      "正式项目需要替换为真实授权的城市地图、BIM/GIS 或三维场景资产。"
+    ]
+  }
+}

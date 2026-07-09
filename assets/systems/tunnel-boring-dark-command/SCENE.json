@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "name": "tunnel-boring-dark-command-scene",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "sceneViewport": {
+    "defaultMode": "image-scene",
+    "camera": "oblique-top-down-linear-perspective",
+    "style": "realistic underground tunnel boring digital twin",
+    "lighting": "dark underground environment with blue work lights and green active-zone glow",
+    "highlightColor": "#20F28A"
+  },
+  "sceneModes": {
+    "imageScene": {
+      "usage": "AI image generation, Figma export, static demo",
+      "implementation": "SceneBase image with code-rendered progress ruler, labels, status dots, and controls"
+    },
+    "placeholder3D": {
+      "usage": "Frontend layout testing",
+      "implementation": "Simple tunnel tube, boring machine primitive, rails, and marker points in Three.js"
+    },
+    "runtime3D": {
+      "usage": "Production underground digital twin",
+      "implementation": "Three.js, Cesium underground extension, Unity WebGL, Unreal pixel streaming, or project-specific tunneling engine"
+    }
+  },
+  "layers": [
+    "SceneBase",
+    "ProgressRulerLayer",
+    "EquipmentAnchorLayer",
+    "LabelLayer",
+    "ControlOverlayLayer",
+    "PopupLayer"
+  ],
+  "overlayCoordinateSystem": {
+    "type": "normalized-scene-base",
+    "range": [0, 1],
+    "origin": "top-left",
+    "rules": [
+      "All equipment anchors use x/y values from 0 to 1.",
+      "Progress ruler ticks use normalized positions along the tunnel direction.",
+      "3D modes must project world coordinates into normalized viewport coordinates before rendering overlays."
+    ]
+  },
+  "sceneObjects": {
+    "required": ["tunnel-section", "boring-machine-or-face", "linear-track-or-pipe", "progress-ruler"],
+    "optional": ["ventilation-duct", "rail", "conveyor", "sensor-point", "worker-position", "camera-point"]
+  },
+  "rules": [
+    "The tunnel or excavation line should define the main visual direction.",
+    "Use green glow for active working or safe online zones.",
+    "Use blue/cyan for technical depth, ruler, and anchor labels.",
+    "Avoid unrelated futuristic city or generic abstract sci-fi backgrounds.",
+    "Keep labels sparse and tied to real tunnel equipment or control points."
+  ]
+}
+

@@ -1,0 +1,98 @@
+[
+    {
+        "name":  "ellipse-4696",
+        "file":  "assets/figma-mcp-assets/ellipse-4696.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/f7ca81be-b553-4468-8d5e-8058b767fcbc",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "title-icon-vector",
+        "file":  "assets/figma-mcp-assets/title-icon-vector.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/3d1aa31a-21f1-41f4-97af-f39805340b1e",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "tool-button-inner-ellipse",
+        "file":  "assets/figma-mcp-assets/tool-button-inner-ellipse.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/66e52362-724e-47eb-9e4b-47fe603a7429",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "tool-button-icon-frame",
+        "file":  "assets/figma-mcp-assets/tool-button-icon-frame.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/92473e78-ed4f-4fcc-bc31-b9e112adca4e",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "donut-overlay-image",
+        "file":  "assets/figma-mcp-assets/donut-overlay-image.png",
+        "source":  "https://www.figma.com/api/mcp/asset/57a8b086-b997-441c-8247-c5d15e7fec22",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "donut-ring-frame",
+        "file":  "assets/figma-mcp-assets/donut-ring-frame.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/545c4d3e-d1f0-4d54-bc95-0c1f12b6c212",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "bar-chart-grid-group",
+        "file":  "assets/figma-mcp-assets/bar-chart-grid-group.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/b4f6ef90-8955-40b9-a3cf-b7e3832df012",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "bar-chart-axis-line",
+        "file":  "assets/figma-mcp-assets/bar-chart-axis-line.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/b6c9b9bd-ae0b-4aed-aabb-eb9e11d39a0e",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "bar-chart-axis-ticks",
+        "file":  "assets/figma-mcp-assets/bar-chart-axis-ticks.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/57968faf-2a9e-40fa-a581-43ac3ecb4710",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "tool-rail-guide",
+        "file":  "assets/figma-mcp-assets/tool-rail-guide.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/fdc591d9-7598-4890-bd49-028a9ba83a8d",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "tool-button-selected-ellipse",
+        "file":  "assets/figma-mcp-assets/tool-button-selected-ellipse.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/6ff0d40c-384f-4252-8104-05c4694782ae",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "tool-button-selected-icon",
+        "file":  "assets/figma-mcp-assets/tool-button-selected-icon.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/ef576aa6-41a6-4259-9842-dc3944ea1f66",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "event-icon-a",
+        "file":  "assets/figma-mcp-assets/event-icon-a.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/53f6532e-e0b7-43e0-b228-879a5e237e9e",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "event-connector-line",
+        "file":  "assets/figma-mcp-assets/event-connector-line.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/bf499155-c217-4119-b81b-e4ed7acd6907",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "event-icon-b",
+        "file":  "assets/figma-mcp-assets/event-icon-b.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/3d84c433-1e1a-4696-8716-97f8d2c9d06e",
+        "status":  "downloaded"
+    },
+    {
+        "name":  "topbar-time-icon",
+        "file":  "assets/figma-mcp-assets/topbar-time-icon.svg",
+        "source":  "https://www.figma.com/api/mcp/asset/8b520465-55aa-41c9-8446-c3da4182229e",
+        "status":  "downloaded"
+    }
+]

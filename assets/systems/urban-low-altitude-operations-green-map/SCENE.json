@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "name": "urban-low-altitude-operations-green-map-scene",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "sceneType": "glowing-city-map",
+  "primarySubject": "城市行政区地图与低空业务态势",
+  "visualRules": [
+    "地图主体使用青绿色纹理和发光边界。",
+    "背景为深黑蓝绿色空间，带轻微粒子、环形轨道和网格暗纹。",
+    "地图标签、柱体和弹窗必须跟随地图位置，而不是作为普通面板摆放。",
+    "地图标签和弹窗必须被约束在 SceneViewport 内，不得漂到侧边面板或其它区域。",
+    "地图主色亮度高于背景，但不能亮到压过侧边面板标题。",
+    "地图中心可以叠加选中区域弹窗，弹窗使用深绿色半透明背板。",
+    "弹窗字段必须匹配被选中对象，例如区域、航线、设备、任务或告警。"
+  ],
+  "overlays": {
+    "regionLabel": {
+      "fields": ["name", "position"],
+      "style": "small-light-text"
+    },
+    "pillarMarker": {
+      "fields": ["value", "unit", "height", "status"],
+      "style": "neon-green-vertical-pillar"
+    },
+    "selectedPopup": {
+      "fields": ["title", "value", "status", "details"],
+      "style": "dark-green-floating-card",
+      "rules": [
+        "必须锚定到地图对象或选中点位。",
+        "不能遮挡地图主体的关键判断区域。",
+        "不能漂移到侧边面板上。"
+      ]
+    }
+  },
+  "assetNeeds": [
+    "city-map-base",
+    "map-region-boundary",
+    "pillar-marker-3d-or-svg",
+    "selected-popup-frame"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "name": "tunnel-boring-dark-command-layout",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "safeMargin": 24
+  },
+  "layoutFamily": {
+    "sourceFamily": "single-side",
+    "chineseName": "单边布局",
+    "reason": "The reference uses a dominant immersive scene, a bottom information belt, a slim left tool rail, and a right floating control stack instead of symmetric side panels."
+  },
+  "defaultPattern": "immersive-scene-bottom-belt",
+  "layoutPatterns": {
+    "immersive-scene-bottom-belt": {
+      "usage": "Tunnel, underground construction, or long linear asset control screens where the scene dominates.",
+      "regions": ["topCommandBar", "sceneViewport", "leftToolRail", "rightControlStack", "bottomInfoBelt"]
+    },
+    "linear-progress-command": {
+      "usage": "Screens where progress depth, distance ruler, and linear process status are the main content.",
+      "regions": ["topCommandBar", "progressHeader", "linearSceneViewport", "bottomInfoBelt"]
+    },
+    "safety-monitoring-focus": {
+      "usage": "Screens focused on safety, personnel, gas, ventilation, and alarms.",
+      "regions": ["topCommandBar", "sceneViewport", "leftToolRail", "rightControlStack", "safetyInfoGrid"]
+    }
+  },
+  "regions": {
+    "topCommandBar": {
+      "x": 24,
+      "y": 16,
+      "w": 1872,
+      "h": 58,
+      "role": "title, navigation, time, weather, network, user status"
+    },
+    "sceneViewport": {
+      "x": 0,
+      "y": 70,
+      "w": 1920,
+      "h": 800,
+      "role": "main tunnel boring scene, progress ruler, equipment labels, and scene controls"
+    },
+    "leftToolRail": {
+      "x": 8,
+      "y": 280,
+      "w": 58,
+      "h": 440,
+      "role": "scene mode tools and quick actions"
+    },
+    "rightControlStack": {
+      "x": 1680,
+      "y": 170,
+      "w": 210,
+      "h": 620,
+      "role": "equipment status dial, on/off controls, and subsystem states"
+    },
+    "bottomInfoBelt": {
+      "x": 24,
+      "y": 836,
+      "w": 1872,
+      "h": 222,
+      "role": "video, personnel, progress, safety, and equipment monitoring panels"
+    }
+  },
+  "density": {
+    "maxBottomPanels": 5,
+    "maxRightControlGroups": 5,
+    "maxToolRailItems": 9,
+    "maxVisiblePersonnelRows": 4,
+    "maxSafetyMetricRows": 4
+  },
+  "rules": [
+    "SceneViewport must remain the dominant visual surface.",
+    "Bottom panels may cover the lower scene but must stay translucent.",
+    "Right controls should float over the scene rather than sit in a heavy panel.",
+    "Left tool rail should be icon-first and narrow.",
+    "Progress distance ruler should align with the tunnel or boring direction.",
+    "Do not turn this layout into a symmetrical left-right dashboard unless explicitly requested."
+  ]
+}
+

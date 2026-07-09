@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "name": "tunnel-boring-dark-command-charts",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "chartStyle": {
+    "background": "transparent",
+    "grid": {
+      "color": "rgba(122, 160, 220, 0.12)",
+      "lineWidth": 1
+    },
+    "axis": {
+      "color": "rgba(168, 184, 209, 0.70)",
+      "fontSize": 10
+    },
+    "palette": ["#70D8FF", "#4F83FF", "#7B7CFF", "#20F28A", "#F4A93B", "#FF5A6A"]
+  },
+  "allowedTypes": [
+    "progress-ruler",
+    "segmented-progress",
+    "sparkline",
+    "line",
+    "bar",
+    "gauge",
+    "status-dot-row",
+    "compact-table"
+  ],
+  "rules": [
+    "Charts should support engineering scanning rather than decoration.",
+    "Progress and distance visuals are more important than decorative statistical charts.",
+    "Use segmented progress bars for plan-vs-actual data.",
+    "Use status rows for safety monitoring values.",
+    "Avoid 3D chart effects and heavy chart legends.",
+    "Keep labels sparse and readable."
+  ],
+  "density": {
+    "maxSeriesPerChart": 3,
+    "maxProgressRows": 3,
+    "maxSafetyRows": 4,
+    "maxTableRows": 4,
+    "maxLinePointsVisible": 10
+  }
+}
+

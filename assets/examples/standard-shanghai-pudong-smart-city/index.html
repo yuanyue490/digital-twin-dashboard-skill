@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上海浦东智慧城市数字孪生大屏</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #04120f;
+      color: #dffef3;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    }
+
+    .dashboard {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(15, 190, 136, 0.22), transparent 30%),
+        linear-gradient(180deg, #06211c 0%, #020907 100%);
+    }
+
+    .dashboard::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(74, 255, 197, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74, 255, 197, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.36;
+      pointer-events: none;
+    }
+
+    .topbar {
+      position: absolute;
+      left: 42px;
+      right: 42px;
+      top: 24px;
+      height: 78px;
+      display: grid;
+      grid-template-columns: 560px 1fr 560px;
+      align-items: center;
+      border-bottom: 1px solid rgba(104, 255, 204, 0.34);
+    }
+
+    .status-left,
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #9deed5;
+      font-size: 17px;
+    }
+
+    .status-right {
+      justify-content: flex-end;
+    }
+
+    .title-frame {
+      justify-self: center;
+      width: 620px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      color: #effff9;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0;
+      border: 1px solid rgba(117, 255, 208, 0.58);
+      background:
+        linear-gradient(90deg, rgba(7, 59, 45, 0.3), rgba(23, 139, 101, 0.46), rgba(7, 59, 45, 0.3));
+      box-shadow: 0 0 28px rgba(85, 255, 198, 0.18) inset, 0 0 18px rgba(85, 255, 198, 0.12);
+      clip-path: polygon(4% 0, 96% 0, 100% 50%, 96% 100%, 4% 100%, 0 50%);
+    }
+
+    .icon-button {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(111, 255, 207, 0.44);
+      background: rgba(8, 52, 43, 0.62);
+      color: #a6ffe1;
+    }
+
+    .icon-button svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+    }
+
+    .menu-button {
+      width: 112px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid rgba(111, 255, 207, 0.28);
+      background: rgba(7, 44, 36, 0.54);
+      color: #9ee8d2;
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .menu-button svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+      stroke: currentColor;
+    }
+
+    .menu-button.active {
+      color: #effff9;
+      border-color: rgba(128, 255, 213, 0.7);
+      background: linear-gradient(180deg, rgba(22, 119, 88, 0.68), rgba(8, 62, 48, 0.72));
+      box-shadow: 0 0 18px rgba(90, 255, 199, 0.16) inset;
+    }
+
+    .menu-button[data-view="energy"].active {
+      border-color: rgba(115, 220, 255, 0.72);
+      box-shadow: 0 0 18px rgba(90, 190, 255, 0.18) inset;
+      color: #d9f7ff;
+    }
+
+    .menu-button[data-view="alerts"].active {
+      border-color: rgba(255, 184, 92, 0.78);
+      box-shadow: 0 0 18px rgba(255, 139, 74, 0.2) inset;
+      color: #fff4dc;
+    }
+
+    .menu-button[data-view="dynamic"].active {
+      border-color: rgba(132, 188, 255, 0.72);
+      box-shadow: 0 0 18px rgba(89, 152, 255, 0.18) inset;
+      color: #e1efff;
+    }
+
+    .pill {
+      padding: 7px 12px;
+      border: 1px solid rgba(108, 255, 208, 0.3);
+      background: rgba(11, 69, 54, 0.5);
+      color: #bfffea;
+      white-space: nowrap;
+    }
+
+    .scene {
+      position: absolute;
+      left: 458px;
+      top: 132px;
+      width: 1004px;
+      height: 780px;
+      border: 1px solid rgba(110, 255, 205, 0.22);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(87, 255, 197, 0.22), transparent 32%),
+        linear-gradient(180deg, rgba(8, 51, 43, 0.72), rgba(4, 18, 16, 0.82));
+      box-shadow: 0 0 48px rgba(69, 255, 196, 0.08) inset;
+    }
+
+    .river {
+      position: absolute;
+      left: 80px;
+      right: 80px;
+      top: 360px;
+      height: 86px;
+      border: 1px solid rgba(111, 242, 255, 0.24);
+      background: linear-gradient(90deg, rgba(45, 151, 145, 0.2), rgba(65, 214, 192, 0.35), rgba(45, 151, 145, 0.2));
+      transform: skewY(-8deg);
+    }
+
+    .district-grid {
+      position: absolute;
+      left: 134px;
+      top: 126px;
+      width: 736px;
+      height: 520px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-auto-rows: 64px;
+      gap: 14px;
+      transform: perspective(900px) rotateX(56deg) rotateZ(-14deg);
+      transform-origin: center;
+    }
+
+    .block {
+      position: relative;
+      border: 1px solid rgba(91, 255, 196, 0.28);
+      background: rgba(18, 102, 78, 0.34);
+      box-shadow: 0 0 18px rgba(64, 255, 192, 0.1) inset;
+    }
+
+    .block.high::after,
+    .block.mid::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 50%;
+      width: 18px;
+      height: var(--h);
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(159, 255, 222, 0.95), rgba(31, 199, 142, 0.28));
+      box-shadow: 0 0 18px rgba(116, 255, 207, 0.36);
+    }
+
+    .block.high { --h: 96px; }
+    .block.mid { --h: 58px; }
+
+    .scene-label {
+      position: absolute;
+      width: 190px;
+      min-height: 66px;
+      padding: 10px 13px;
+      border: 1px solid rgba(129, 255, 217, 0.46);
+      background: rgba(3, 31, 25, 0.86);
+      color: #dffef4;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .scene-label strong {
+      display: block;
+      color: #86ffd4;
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .label-a {
+      left: 568px;
+      top: 232px;
+    }
+
+    .label-b {
+      left: 266px;
+      top: 524px;
+    }
+
+    .panel {
+      position: absolute;
+      width: 374px;
+      padding: 22px 22px 24px;
+      border: 1px solid rgba(104, 255, 205, 0.24);
+      background: linear-gradient(180deg, rgba(6, 44, 36, 0.86), rgba(3, 21, 17, 0.9));
+      box-shadow: 0 0 26px rgba(58, 255, 190, 0.08) inset;
+    }
+
+    .panel.left-1 { left: 42px; top: 132px; height: 294px; }
+    .panel.left-2 { left: 42px; top: 438px; height: 228px; }
+    .panel.left-3 { left: 42px; top: 694px; height: 218px; }
+    .panel.right-1 { right: 42px; top: 132px; height: 352px; }
+    .panel.right-2 { right: 42px; top: 512px; height: 400px; }
+
+    .panel-title {
+      margin: 0 0 18px;
+      padding-bottom: 11px;
+      color: #ecfff8;
+      font-size: 20px;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(107, 255, 205, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-title svg,
+    .metric-icon,
+    .event-icon,
+    .status-icon,
+    .bottom-icon {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      stroke: currentColor;
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #90d8c4;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .metric-icon {
+      width: 16px;
+      height: 16px;
+      color: #7fffd1;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .metric {
+      min-height: 74px;
+      padding: 10px;
+      border: 1px solid rgba(104, 255, 205, 0.14);
+      background: rgba(17, 84, 65, 0.32);
+    }
+
+    .metric.energy {
+      border-color: rgba(99, 210, 255, 0.28);
+      background: rgba(14, 69, 82, 0.34);
+    }
+
+    .metric.energy .metric-icon,
+    .metric.energy b {
+      color: #78dcff;
+    }
+
+    .metric.saving {
+      border-color: rgba(123, 255, 194, 0.24);
+    }
+
+    .metric.carbon {
+      border-color: rgba(194, 230, 125, 0.24);
+    }
+
+    .metric span {
+      display: block;
+      color: #90d8c4;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .metric b {
+      display: block;
+      margin-top: 8px;
+      color: #85ffd4;
+      font-size: 24px;
+      line-height: 30px;
+      white-space: nowrap;
+    }
+
+    .bars {
+      display: grid;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 54px 1fr 42px;
+      align-items: center;
+      gap: 10px;
+      color: #aeeed9;
+      font-size: 14px;
+    }
+
+    .bar {
+      height: 12px;
+      background: rgba(92, 181, 151, 0.18);
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      background: linear-gradient(90deg, #39d7f5, #93ffe1);
+    }
+
+    .progress-wrap {
+      display: grid;
+      grid-template-columns: 106px 1fr;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .ring {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #e7fff7;
+      font-size: 23px;
+      font-weight: 700;
+      background:
+        radial-gradient(circle at center, #06241d 0 52%, transparent 53%),
+        conic-gradient(#76ffd0 0 74%, rgba(58, 142, 113, 0.28) 74% 100%);
+    }
+
+    .progress-list {
+      display: grid;
+      gap: 10px;
+      color: #aeeed9;
+      font-size: 15px;
+    }
+
+    .event-list,
+    .status-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .event {
+      min-height: 70px;
+      padding: 12px;
+      border-left: 3px solid #7effd2;
+      background: rgba(16, 73, 58, 0.36);
+    }
+
+    .event-head span,
+    .status-row span,
+    .bottom-card span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .event-icon,
+    .status-icon,
+    .bottom-icon {
+      width: 17px;
+      height: 17px;
+      color: #82ffd4;
+    }
+
+    .event-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #ebfff8;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .event-meta {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      color: #91d7c3;
+      font-size: 14px;
+    }
+
+    .tag {
+      padding: 3px 8px;
+      color: #032018;
+      background: #8fffd8;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag.high {
+      background: #ff6f5f;
+      color: #fff5ee;
+    }
+
+    .tag.medium {
+      background: #ffc15c;
+      color: #241604;
+    }
+
+    .tag.low {
+      background: #83d8ff;
+      color: #041b2a;
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 40px;
+      border-bottom: 1px solid rgba(115, 255, 209, 0.13);
+      color: #a9ead5;
+      font-size: 16px;
+    }
+
+    .status-row b {
+      color: #d9f0ff;
+      font-size: 19px;
+    }
+
+    .bottom-strip {
+      position: absolute;
+      left: 458px;
+      right: 458px;
+      bottom: 38px;
+      height: 104px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .bottom-card {
+      padding: 18px 20px;
+      border: 1px solid rgba(104, 255, 205, 0.22);
+      background: rgba(6, 44, 36, 0.78);
+    }
+
+    .bottom-card.energy {
+      border-color: rgba(95, 205, 255, 0.28);
+      background: rgba(8, 48, 64, 0.76);
+    }
+
+    .bottom-card.alert {
+      border-color: rgba(255, 184, 92, 0.28);
+      background: rgba(62, 40, 18, 0.54);
+    }
+
+    .bottom-card.dynamic {
+      border-color: rgba(123, 170, 255, 0.3);
+      background: rgba(8, 36, 66, 0.68);
+    }
+
+    .bottom-card span {
+      display: block;
+      color: #91d7c3;
+      font-size: 15px;
+    }
+
+    .bottom-card b {
+      display: block;
+      margin-top: 9px;
+      color: #91ffd8;
+      font-size: 27px;
+      white-space: nowrap;
+    }
+
+    .bottom-card.energy b {
+      color: #79dcff;
+    }
+
+    .bottom-card.alert b {
+      color: #ffc15c;
+    }
+
+    .bottom-card.dynamic b {
+      color: #9bc2ff;
+    }
+  </style>
+</head>
+<body>
+  <main class="dashboard" aria-label="上海浦东智慧城市数字孪生大屏">
+    <header class="topbar">
+      <div class="status-left">
+        <button class="icon-button" data-icon-check aria-label="刷新">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6v5h-5"></path>
+            <path d="M4 18v-5h5"></path>
+            <path d="M19 11a7 7 0 0 0-12-4l-3 3"></path>
+            <path d="M5 13a7 7 0 0 0 12 4l3-3"></path>
+          </svg>
+        </button>
+        <button class="menu-button active" data-view="overview" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+          </svg>
+          <span>总览</span>
+        </button>
+        <button class="menu-button" data-view="energy" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 2 4 14h7l-1 8 10-13h-7l0-7Z"></path>
+          </svg>
+          <span>能耗</span>
+        </button>
+        <button class="menu-button" data-view="alerts" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"></path>
+            <path d="M12 8v5"></path>
+            <path d="M12 17h.01"></path>
+          </svg>
+          <span>告警</span>
+        </button>
+        <button class="menu-button" data-view="dynamic" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12h4l3-8 4 16 3-8h4"></path>
+          </svg>
+          <span>动态</span>
+        </button>
+      </div>
+      <div class="title-frame">上海浦东智慧城市数字孪生大屏</div>
+      <div class="status-right">
+        <span>2026-07-09 14:30</span>
+        <span class="pill" id="mode-status">城市运行状态：平稳</span>
+      </div>
+    </header>
+
+    <section class="scene" aria-label="城市数字孪生主场景">
+      <div class="river"></div>
+      <div class="district-grid" aria-hidden="true">
+        <div class="block high"></div><div class="block mid"></div><div class="block"></div><div class="block high"></div><div class="block"></div><div class="block mid"></div><div class="block"></div>
+        <div class="block"></div><div class="block high"></div><div class="block"></div><div class="block mid"></div><div class="block"></div><div class="block high"></div><div class="block"></div>
+        <div class="block mid"></div><div class="block"></div><div class="block high"></div><div class="block"></div><div class="block mid"></div><div class="block"></div><div class="block high"></div>
+        <div class="block"></div><div class="block mid"></div><div class="block"></div><div class="block high"></div><div class="block"></div><div class="block"></div><div class="block mid"></div>
+        <div class="block high"></div><div class="block"></div><div class="block mid"></div><div class="block"></div><div class="block high"></div><div class="block"></div><div class="block"></div>
+      </div>
+      <div class="scene-label label-a"><strong id="label-a-title">陆家嘴核心区</strong><span id="label-a-text">综合负载 82%<br>能耗策略已优化</span></div>
+      <div class="scene-label label-b"><strong id="label-b-title">张江片区</strong><span id="label-b-text">设备在线 98.7%<br>告警 3 项处理中</span></div>
+    </section>
+
+    <section class="panel left-1">
+      <h2 class="panel-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 21V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16"></path>
+          <path d="M9 21v-6h4v6"></path>
+          <path d="M8 7h1"></path><path d="M12 7h1"></path><path d="M8 11h1"></path><path d="M12 11h1"></path>
+        </svg>
+        <span id="panel-title-metrics">楼宇能耗总览</span>
+      </h2>
+      <div class="metric-grid">
+        <div class="metric energy"><span class="metric-head"><svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7l0-7Z"></path></svg><span id="metric-1-name">今日用电</span></span><b id="metric-1-value">128.6MWh</b></div>
+        <div class="metric energy"><span class="metric-head"><svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0"></path><path d="M12 14l4-4"></path><path d="M5 19h14"></path></svg><span id="metric-2-name">峰值负载</span></span><b id="metric-2-value">18.4MW</b></div>
+        <div class="metric saving"><span class="metric-head"><svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13c4-8 10-8 14-8-1 7-4 13-12 14"></path><path d="M5 21c2-5 6-8 11-10"></path></svg><span id="metric-3-name">节能率</span></span><b id="metric-3-value">12.8%</b></div>
+        <div class="metric carbon"><span class="metric-head"><svg class="metric-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M6 8h12"></path><path d="M7 16h10"></path></svg><span id="metric-4-name">碳排指数</span></span><b id="metric-4-value">74</b></div>
+      </div>
+    </section>
+
+    <section class="panel left-2">
+      <h2 class="panel-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18"></path>
+          <path d="m7 15 4-4 3 3 5-7"></path>
+        </svg>
+        <span id="panel-title-trend">重点楼宇能耗趋势</span>
+      </h2>
+      <div class="bars">
+        <div class="bar-row"><span>08:00</span><div class="bar"><i style="--w:62%"></i></div><b>62</b></div>
+        <div class="bar-row"><span>10:00</span><div class="bar"><i style="--w:78%"></i></div><b>78</b></div>
+        <div class="bar-row"><span>12:00</span><div class="bar"><i style="--w:91%"></i></div><b>91</b></div>
+        <div class="bar-row"><span>14:00</span><div class="bar"><i style="--w:84%"></i></div><b>84</b></div>
+        <div class="bar-row"><span>16:00</span><div class="bar"><i style="--w:73%"></i></div><b>73</b></div>
+      </div>
+    </section>
+
+    <section class="panel left-3">
+      <h2 class="panel-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22a8 8 0 0 0 8-8c0-5-8-12-8-12S4 9 4 14a8 8 0 0 0 8 8Z"></path>
+          <path d="M12 14v4"></path>
+        </svg>
+        <span id="panel-title-index">低碳运行指数</span>
+      </h2>
+      <div class="progress-wrap">
+        <div class="ring">74</div>
+        <div class="progress-list">
+          <span>商业楼宇节能策略：已启用</span>
+          <span>公共照明联动：92%</span>
+          <span>储能调度响应：平稳</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel right-1">
+      <h2 class="panel-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"></path>
+          <path d="M12 8v5"></path><path d="M12 17h.01"></path>
+        </svg>
+        <span id="panel-title-alerts">告警事件</span>
+      </h2>
+      <div class="event-list">
+        <div class="event">
+          <div class="event-head"><span><svg class="event-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"></path><path d="M10 21h4"></path></svg><span id="event-1-name">核心商办区空调负载异常</span></span><b class="tag high" id="event-1-level">高</b></div>
+          <div class="event-meta"><span>14:18</span><span>处理中</span></div>
+        </div>
+        <div class="event">
+          <div class="event-head"><span><svg class="event-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"></path><path d="M6 19V5h12v14"></path><path d="M9 9h6"></path><path d="M9 13h6"></path></svg><span id="event-2-name">滨江楼宇电梯能耗波动</span></span><b class="tag medium" id="event-2-level">中</b></div>
+          <div class="event-meta"><span>13:52</span><span>待复核</span></div>
+        </div>
+        <div class="event">
+          <div class="event-head"><span><svg class="event-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12c1 1 1 2 1 2h6s0-1 1-2a7 7 0 0 0-4-12Z"></path></svg><span id="event-3-name">地下空间照明策略偏离</span></span><b class="tag low" id="event-3-level">低</b></div>
+          <div class="event-meta"><span>13:21</span><span>已派单</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel right-2">
+      <h2 class="panel-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12h4l3-8 4 16 3-8h4"></path>
+        </svg>
+        <span id="panel-title-dynamic">动态运行数据</span>
+      </h2>
+      <div class="status-list">
+        <div class="status-row"><span><svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16"></path><path d="M9 21v-6h4v6"></path></svg>接入楼宇</span><b id="status-1">286</b></div>
+        <div class="status-row"><span><svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M5 17h14"></path></svg>在线设备</span><b id="status-2">18426</b></div>
+        <div class="status-row"><span><svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"></path><path d="M8 12h13"></path><path d="M8 18h13"></path><path d="M3 6h.01"></path><path d="M3 12h.01"></path><path d="M3 18h.01"></path></svg>活跃工单</span><b id="status-3">37</b></div>
+        <div class="status-row"><span><svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"></path><path d="M7 8l-4 4 4 4"></path><path d="M17 8l4 4-4 4"></path></svg>交通热度</span><b id="status-4">平稳</b></div>
+        <div class="status-row"><span><svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7l0-7Z"></path></svg>电网负荷</span><b id="status-5">可控</b></div>
+        <div class="status-row"><span><svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 3v6h-6"></path></svg>数据刷新</span><b id="status-6">5s</b></div>
+      </div>
+    </section>
+
+    <section class="bottom-strip" aria-label="实时态势摘要">
+      <div class="bottom-card"><span><svg class="bottom-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>楼宇运行健康度</span><b id="bottom-1">96.4%</b></div>
+      <div class="bottom-card energy"><span><svg class="bottom-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"></path><path d="M14 7h7v7"></path></svg>能耗优化收益</span><b id="bottom-2">+12.8%</b></div>
+      <div class="bottom-card alert"><span><svg class="bottom-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0-7-17"></path><path d="M12 8v5l3 3"></path></svg>事件闭环率</span><b id="bottom-3">91.2%</b></div>
+      <div class="bottom-card dynamic"><span><svg class="bottom-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>动态数据点位</span><b id="bottom-4">42.6万</b></div>
+    </section>
+  </main>
+  <script>
+    const views = {
+      overview: {
+        status: "城市运行状态：平稳",
+        labels: ["陆家嘴核心区", "综合负载 82%<br>能耗策略已优化", "张江片区", "设备在线 98.7%<br>告警 3 项处理中"],
+        metricsTitle: "楼宇能耗总览",
+        metrics: [["今日用电", "128.6MWh"], ["峰值负载", "18.4MW"], ["节能率", "12.8%"], ["碳排指数", "74"]],
+        alertsTitle: "告警事件",
+        events: [["核心商办区空调负载异常", "高"], ["滨江楼宇电梯能耗波动", "中"], ["地下空间照明策略偏离", "低"]],
+        dynamicTitle: "动态运行数据",
+        statusValues: ["286", "18426", "37", "平稳", "可控", "5s"],
+        bottom: ["96.4%", "+12.8%", "91.2%", "42.6万"]
+      },
+      energy: {
+        status: "能耗调度：优化中",
+        labels: ["核心商办区", "峰值负载 18.4MW<br>削峰策略运行中", "公共建筑群", "照明联动 92%<br>空调策略已启用"],
+        metricsTitle: "能耗专题",
+        metrics: [["今日用电", "128.6MWh"], ["峰谷差", "6.8MW"], ["节能收益", "+12.8%"], ["碳减排", "8.7t"]],
+        alertsTitle: "能耗异常",
+        events: [["商业楼宇冷站负载偏高", "高"], ["办公楼层照明超时运行", "中"], ["储能响应延迟", "低"]],
+        dynamicTitle: "能耗动态",
+        statusValues: ["286", "1247", "18", "下降", "可控", "5s"],
+        bottom: ["128.6MWh", "18.4MW", "8.7t", "+12.8%"]
+      },
+      alerts: {
+        status: "告警联动：处理中",
+        labels: ["告警热区", "3 项事件处理中<br>平均响应 4.2 分钟", "联动片区", "工单派发 37<br>闭环率 91.2%"],
+        metricsTitle: "告警概览",
+        metrics: [["今日告警", "42"], ["高等级", "3"], ["处理中", "11"], ["闭环率", "91.2%"]],
+        alertsTitle: "联动告警",
+        events: [["消防通道占用风险", "高"], ["电梯机房温度异常", "中"], ["地下空间照明偏离", "低"]],
+        dynamicTitle: "处置进度",
+        statusValues: ["42", "3", "37", "联动", "正常", "5s"],
+        bottom: ["4.2分", "37", "91.2%", "3项"]
+      },
+      dynamic: {
+        status: "动态数据：实时接入",
+        labels: ["数据汇聚区", "42.6 万点位<br>5 秒刷新", "交通监测区", "热度平稳<br>负荷可控"],
+        metricsTitle: "动态数据总览",
+        metrics: [["数据点位", "42.6万"], ["在线设备", "18426"], ["接入楼宇", "286"], ["刷新周期", "5s"]],
+        alertsTitle: "实时事件流",
+        events: [["楼宇能耗刷新完成", "低"], ["交通热度维持平稳", "低"], ["设备状态批量同步", "低"]],
+        dynamicTitle: "运行状态",
+        statusValues: ["286", "18426", "37", "平稳", "可控", "5s"],
+        bottom: ["42.6万", "18426", "286", "5s"]
+      }
+    };
+
+    function setView(name) {
+      const view = views[name];
+      if (!view) return;
+      document.querySelectorAll(".menu-button").forEach((button) => {
+        button.classList.toggle("active", button.dataset.view === name);
+      });
+      document.getElementById("mode-status").textContent = view.status;
+      document.getElementById("label-a-title").textContent = view.labels[0];
+      document.getElementById("label-a-text").innerHTML = view.labels[1];
+      document.getElementById("label-b-title").textContent = view.labels[2];
+      document.getElementById("label-b-text").innerHTML = view.labels[3];
+      document.getElementById("panel-title-metrics").textContent = view.metricsTitle;
+      view.metrics.forEach((item, index) => {
+        document.getElementById(`metric-${index + 1}-name`).textContent = item[0];
+        document.getElementById(`metric-${index + 1}-value`).textContent = item[1];
+      });
+      document.getElementById("panel-title-alerts").textContent = view.alertsTitle;
+      view.events.forEach((item, index) => {
+        document.getElementById(`event-${index + 1}-name`).textContent = item[0];
+        document.getElementById(`event-${index + 1}-level`).textContent = item[1];
+      });
+      document.getElementById("panel-title-dynamic").textContent = view.dynamicTitle;
+      view.statusValues.forEach((value, index) => {
+        document.getElementById(`status-${index + 1}`).textContent = value;
+      });
+      view.bottom.forEach((value, index) => {
+        document.getElementById(`bottom-${index + 1}`).textContent = value;
+      });
+    }
+
+    document.querySelectorAll(".menu-button").forEach((button) => {
+      button.addEventListener("click", () => setView(button.dataset.view));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "name": "industrial-circular-economy-blue-twin-scene",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "sceneViewport": {
+    "mode": "image-scene",
+    "description": "中心主视觉为大型工业制造厂区鸟瞰场景，包含厂房群、道路、停车区、水池、绿化和远处山林。",
+    "composition": {
+      "camera": "high-angle oblique aerial view",
+      "primaryObject": "large industrial factory complex",
+      "background": "forested mountain environment",
+      "lighting": "clear daylight with cool digital overlay"
+    }
+  },
+  "layers": {
+    "SceneBase": {
+      "required": true,
+      "assetType": "factory aerial image or rendered digital twin scene"
+    },
+    "SceneMask": {
+      "required": true,
+      "purpose": "降低场景亮度，保证左右面板和顶部文字可读。"
+    },
+    "PanelOverlay": {
+      "required": true,
+      "purpose": "左右面板、顶部外壳、底部 Dock。"
+    },
+    "LabelLayer": {
+      "required": false,
+      "purpose": "后续页面可添加厂房、产线、仓库、能源站等标签。"
+    },
+    "PopupLayer": {
+      "required": false,
+      "purpose": "后续页面可添加对象详情弹窗。"
+    }
+  },
+  "sceneObjects": [
+    "大型生产厂房",
+    "办公楼",
+    "仓储建筑",
+    "罐区或筒仓区",
+    "厂区道路",
+    "停车区",
+    "水池或景观水体",
+    "周边山林"
+  ],
+  "rules": [
+    "中心场景不是普通背景图，必须作为 SceneViewport 处理。",
+    "场景应保留足够清晰度，不能被面板完全压暗。",
+    "UI 覆盖层应使用半透明暗蓝遮罩与场景分离。",
+    "如果换成运行时 3D，仍应保留相同的区域和覆盖层规则。"
+  ]
+}
+
+

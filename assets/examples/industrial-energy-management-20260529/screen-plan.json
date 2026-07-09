@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "name": "southwest-aluminum-energy-management",
+    "date": "2026-05-29",
+    "status": "needs-assets",
+    "designSystem": "systems/ai-structure-dark-mining-control",
+    "prototypeSource": "user-provided-image"
+  },
+  "pageGoal": "将原型中的能耗管理页面转化为深色矿厂监控风格大屏，表达今日能耗、月度趋势、能耗异常告警和辅助能耗统计。",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "prototypeRole": "structure-only",
+  "layoutType": "left-center-right-energy-dashboard-with-top-nav",
+  "layoutReason": "原型是顶部导航、左侧能耗分析、右侧告警统计，并在中间保留大面积空白场景区。页面采用左信息栏 + 中心工业场景 + 右信息栏三段式结构。",
+  "regions": {
+    "edgeOverlay": {
+      "role": "深色边缘蒙层",
+      "component": "EdgeOverlay"
+    },
+    "topBar": {
+      "role": "平台标题和六个导航入口",
+      "component": "TopBar",
+      "adaptation": "保留黑色低矮控制台栏；原型导航按钮转换为暗色玻璃导航块，能耗管理为选中态。"
+    },
+    "leftColumn": {
+      "role": "今日能耗指标和月能耗统计趋势",
+      "components": ["GlassPanelContainer", "InputSection", "BarChartPanel"]
+    },
+    "centerStage": {
+      "role": "工业循环经济场景图",
+      "components": ["SceneViewport"],
+      "asset": "assets/center-industrial-scene.png"
+    },
+    "rightColumn": {
+      "role": "异常告警表和辅助能耗统计",
+      "components": ["GlassPanelContainer", "InputSection", "StatusTable", "MetricTileGrid"]
+    }
+  },
+  "mainScene": {
+    "source": "ai-generated",
+    "path": "assets/center-industrial-scene.png",
+    "reason": "原型中间区域留空，适合承载数字孪生主场景；用户明确指出可生成场景图，因此补充无文字、无 UI 的工业场景底图。",
+    "status": "provided"
+  },
+  "modules": [
+    {
+      "id": "today-energy",
+      "title": "今日能耗指标情况",
+      "sourceFromPrototype": "左上四个指标：电力、天然气、生产水、压缩空气",
+      "componentMatch": "InputSection + four energy metric tiles",
+      "contentFit": "模块高 300px，标题 30px，指标网格 2×2，每格 104px，底部留白 16px。"
+    },
+    {
+      "id": "monthly-energy-trend",
+      "title": "月能耗统计情况",
+      "sourceFromPrototype": "左下筛选按钮、下拉选择、双折线趋势图",
+      "componentMatch": "InputSection + control row + line chart",
+      "contentFit": "模块高 520px，控件 72px，图表 360px，坐标轴底部预留 36px。"
+    },
+    {
+      "id": "energy-alerts",
+      "title": "能耗异常告警信息",
+      "sourceFromPrototype": "右上告警表格",
+      "componentMatch": "InputSection + StatusTable",
+      "contentFit": "模块高 392px，表头 34px，5 行数据每行 44px，底部留白 18px。"
+    },
+    {
+      "id": "auxiliary-energy",
+      "title": "辅助耗能统计情况",
+      "sourceFromPrototype": "右下四个辅助耗能统计框",
+      "componentMatch": "InputSection + 2×2 summary grid",
+      "contentFit": "模块高 428px，2×2 网格每格 140px，文字两行，底部留白 20px。"
+    }
+  ],
+  "controls": [
+    {
+      "name": "energyTypeTabs",
+      "source": "原型中的 电 / 天然气 / 水 / 压缩空气",
+      "visualTreatment": "暗色玻璃分段按钮，当前选中项使用青蓝描边。"
+    },
+    {
+      "name": "meterSelector",
+      "source": "原型中的下拉选择",
+      "visualTreatment": "深色选择器，保留文本，不新增额外选项。"
+    }
+  ],
+  "fingerprintsToKeep": [
+    "EdgeOverlay",
+    "TopBar",
+    "GlassPanelContainer",
+    "InputSection title icon",
+    "MetricTileGrid divider",
+    "StatusTable compact rows"
+  ],
+  "notApplicableFingerprints": [
+    {
+      "name": "LeftToolRail",
+      "reason": "原型使用顶部导航，不使用左侧工具栏。"
+    },
+    {
+      "name": "BottomAnalysisStrip",
+      "reason": "原型是左右两列信息结构，不是底部分析带布局。"
+    }
+  ],
+  "componentGaps": [
+    {
+      "name": "LineChartPanel",
+      "resolution": "页面专用临时组合，继承 BarChartPanel 的图表容器、弱网格和坐标轴规则。"
+    },
+    {
+      "name": "EnergyMetricTile",
+      "resolution": "页面专用临时组合，继承 InputSection 与 MetricTileGrid 的暗色小块语言。"
+    }
+  ],
+  "assetGaps": [
+    {
+      "name": "真实生产场景图",
+      "status": "ai-generated",
+      "path": "assets/center-industrial-scene.png",
+      "reason": "当前使用 AI 生成图作为可用场景底图；如需真实项目精确还原，后续可替换为用户资产。"
+    }
+  ],
+  "desensitization": {
+    "title": "工业循环经济数字孪生",
+    "status": "kept-from-user-prototype",
+    "note": "用户原型明确给出标题，本次作为页面业务标题使用。告警编号和车间号沿用模拟数据。"
+  },
+  "screenGenerationGate": {
+    "result": "Pass",
+    "notes": [
+      "已读取 Builder Contract 和 Screen Builder。",
+      "已选择明确设计系统。",
+      "原型只作为结构和业务信息参考。",
+      "主场景不适用，未添加额外场景。",
+      "关键组件均完成匹配或临时组合说明。",
+      "固定高度面板已规划内容适配。"
+    ]
+  }
+}

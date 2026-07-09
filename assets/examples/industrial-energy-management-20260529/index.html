@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>工业循环经济数字孪生 - 能耗管理</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; min-height: 100%; background: #11151d; color: #fff; }
+    body { font-family: "Source Han Sans CN", "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif; }
+    .screen {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(96, 114, 142, .45), rgba(34, 38, 49, .38) 48%, rgba(34, 38, 49, 0) 72%),
+        linear-gradient(180deg, #505f77 0%, #222631 100%);
+    }
+    .overlay-top, .overlay-bottom, .overlay-left, .overlay-right { position: absolute; pointer-events: none; z-index: 1; }
+    .overlay-top { left: 0; top: 0; width: 1920px; height: 244px; background: linear-gradient(180deg, rgba(0,0,0,.7), rgba(35,37,46,0)); }
+    .overlay-bottom { left: 0; bottom: 0; width: 1920px; height: 315px; background: linear-gradient(0deg, rgba(0,0,0,.72), rgba(34,36,47,0)); }
+    .overlay-left { left: 0; top: 0; width: 197px; height: 1080px; background: linear-gradient(90deg, rgba(0,0,0,.68), rgba(48,53,82,0)); }
+    .overlay-right { right: 0; top: 0; width: 425px; height: 1080px; background: linear-gradient(270deg, rgba(0,0,0,.7), rgba(35,37,48,0)); }
+    .topbar {
+      position: absolute;
+      z-index: 5;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 84px;
+      display: grid;
+      grid-template-columns: 152px 152px 152px 1fr 152px 152px 152px 190px;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      background: rgba(7,8,10,.8);
+    }
+    .nav-btn, .time-slot, .title-slot {
+      height: 64px;
+      border-radius: 4px;
+      background: rgba(86,86,88,.2);
+      border: 1px solid rgba(255,255,255,.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-btn {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,.82);
+      gap: 8px;
+    }
+    .nav-btn .icon { width: 22px; height: 22px; }
+    .nav-btn.active {
+      color: #fff;
+      border-color: rgba(18,192,240,.75);
+      background: linear-gradient(180deg, rgba(18,192,240,.48), rgba(18,192,240,.18));
+      box-shadow: inset 0 0 18px rgba(18,192,240,.22);
+    }
+    .title-slot {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: #f4f3e8;
+      background: #292f36;
+      text-shadow: 0 2px 10px rgba(0,0,0,.45);
+    }
+    .time-slot {
+      justify-content: flex-start;
+      gap: 8px;
+      padding-left: 10px;
+      font-family: DINPro, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.18;
+      color: rgba(255,255,255,.82);
+    }
+    .time-slot img { width: 42px; height: 42px; object-fit: contain; }
+    .page {
+      position: absolute;
+      z-index: 3;
+      left: 22px;
+      top: 104px;
+      width: 1876px;
+      height: 946px;
+      display: grid;
+      grid-template-columns: 520px 780px 540px;
+      gap: 18px;
+    }
+    .column {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .center-stage {
+      min-width: 0;
+      height: 946px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(7,8,10,.38);
+      box-shadow: inset 0 0 90px rgba(0,0,0,.56), 0 14px 34px rgba(0,0,0,.24);
+    }
+    .center-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: .9;
+    }
+    .center-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,0) 24%, rgba(0,0,0,0) 70%, rgba(0,0,0,.56)),
+        linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 22%, rgba(0,0,0,.62));
+      pointer-events: none;
+    }
+    .scene-label {
+      position: absolute;
+      left: 28px;
+      top: 24px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      border-radius: 4px;
+      background: rgba(7,8,10,.72);
+      border: 1px solid rgba(18,192,240,.44);
+      color: rgba(255,255,255,.86);
+      font-size: 14px;
+      letter-spacing: .6px;
+    }
+    .scene-status {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 390px;
+    }
+    .scene-status div {
+      height: 58px;
+      padding: 8px 10px;
+      border-radius: 4px;
+      background: rgba(7,8,10,.68);
+      border: 1px solid rgba(255,255,255,.16);
+      color: rgba(255,255,255,.78);
+      font-size: 12px;
+    }
+    .scene-status strong {
+      display: block;
+      margin-top: 4px;
+      color: #fff;
+      font-family: DINPro, Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .glass {
+      background: rgba(7,8,10,.8);
+      border: 1px solid rgba(255,255,255,.26);
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.24);
+    }
+    .section {
+      background: rgba(86,86,88,.2);
+      border-radius: 4px;
+      padding: 10px 15px;
+      min-width: 0;
+    }
+    .section-title {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .title-icon { width: 24px; height: 24px; position: relative; flex: 0 0 auto; }
+    .title-icon img { position: absolute; object-fit: contain; }
+    .title-icon .base { left: 1px; top: 1px; width: 18.35px; height: 22px; }
+    .title-icon .vec { left: 8px; top: 8px; width: 15px; height: 8px; }
+    .today-panel { height: 316px; }
+    .trend-panel { height: 614px; }
+    .alert-panel { height: 470px; }
+    .aux-panel { height: 460px; }
+    .metric-grid {
+      height: 246px;
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .energy-card {
+      position: relative;
+      overflow: hidden;
+      background: rgba(109,130,158,.2);
+      border-radius: 4px;
+      padding: 16px 16px 14px 18px;
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 14px;
+      align-items: center;
+      min-width: 0;
+    }
+    .energy-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      width: 4px;
+      height: 42px;
+      border-radius: 0 2px 2px 0;
+      background: #12c0f0;
+    }
+    .energy-card:nth-child(2)::before, .energy-card:nth-child(4)::before { background: #12f0c3; }
+    .energy-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
+      display: grid;
+      place-items: center;
+      color: #67e4ff;
+    }
+    .energy-icon .icon { width: 34px; height: 34px; }
+    .energy-name { font-size: 16px; color: rgba(255,255,255,.82); margin-bottom: 8px; letter-spacing: .6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .energy-value { font-family: DINPro, Arial, sans-serif; font-size: 26px; color: #fff; letter-spacing: .4px; white-space: nowrap; }
+    .energy-value small { font-family: inherit; font-size: 15px; color: rgba(255,255,255,.72); margin-left: 4px; }
+    .controls {
+      height: 86px;
+      padding-top: 10px;
+      display: grid;
+      grid-template-rows: 34px 36px;
+      gap: 10px;
+    }
+    .tabs { display: flex; gap: 10px; }
+    .tab {
+      width: 92px;
+      height: 34px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: rgba(255,255,255,.78);
+      background: rgba(109,130,158,.2);
+      border: 1px solid rgba(255,255,255,.16);
+      font-size: 14px;
+    }
+    .tab .icon { width: 16px; height: 16px; }
+    .tab.active { color: #fff; border-color: #12c0f0; background: rgba(18,192,240,.22); }
+    .select-row { display: flex; align-items: center; gap: 18px; }
+    .select {
+      width: 230px;
+      height: 36px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,.2);
+      background: rgba(47,55,64,.6);
+      color: #fff;
+      padding: 0 12px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .legend-line { display: flex; align-items: center; gap: 16px; font-size: 12px; color: rgba(255,255,255,.72); }
+    .legend-line span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: currentColor; }
+    .legend-line .blue { color: #67a2ff; }
+    .legend-line .green { color: #45d68e; }
+    .chart-box {
+      height: 468px;
+      background: rgba(47,55,64,.6);
+      border-radius: 4px;
+      margin-top: 10px;
+      padding: 22px 28px 34px 42px;
+      position: relative;
+      overflow: hidden;
+    }
+    .chart-unit { position: absolute; left: 18px; top: 12px; font-size: 12px; color: rgba(255,255,255,.52); }
+    .chart-svg { width: 100%; height: 100%; overflow: visible; }
+    .axis-label { fill: rgba(255,255,255,.58); font-size: 12px; }
+    .point-label { fill: rgba(255,255,255,.82); font-size: 12px; font-family: DINPro, Arial, sans-serif; }
+    .alert-table {
+      margin-top: 10px;
+      height: 390px;
+      display: grid;
+      grid-template-rows: 34px repeat(5, 1fr);
+      gap: 5px;
+      font-size: 11px;
+      letter-spacing: .3px;
+    }
+    .alert-row {
+      display: grid;
+      grid-template-columns: 32px 58px 92px 1fr 76px 52px 54px;
+      gap: 6px;
+      align-items: center;
+      min-width: 0;
+      padding: 0 10px;
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.78);
+    }
+    .alert-row.header {
+      background: #384459;
+      color: #fff;
+      font-weight: 700;
+    }
+    .alert-row.header > div {
+      overflow: visible;
+      text-overflow: clip;
+    }
+    .alert-row:nth-child(odd):not(.header) { background: rgba(255,255,255,.1); }
+    .alert-row > div { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .level {
+      height: 22px;
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      color: #75f679;
+      background: rgba(10,132,108,.3);
+      font-weight: 700;
+    }
+    .level.severe { color: #ffd36e; background: rgba(151,104,14,.35); }
+    .aux-grid {
+      margin-top: 10px;
+      height: 390px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .aux-card {
+      background: rgba(109,130,158,.2);
+      border-radius: 4px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+    .aux-title {
+      height: 28px;
+      padding-left: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      color: rgba(255,255,255,.82);
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.15));
+      border-left: 4px solid #12c0f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .aux-title .icon { width: 18px; height: 18px; color: #67e4ff; flex: 0 0 auto; }
+    .aux-card:nth-child(even) .aux-title { border-left-color: #12f0c3; }
+    .aux-card:nth-child(even) .aux-title .icon { color: #12f0c3; }
+    .aux-lines { margin-top: 18px; display: grid; gap: 12px; font-family: DINPro, Arial, sans-serif; font-size: 20px; color: #fff; }
+    .aux-lines span { color: rgba(255,255,255,.68); font-size: 15px; margin-right: 8px; font-family: "Source Han Sans CN", sans-serif; }
+    .icon {
+      display: inline-block;
+      color: currentColor;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: 0 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true" focusable="false">
+    <symbol id="icon-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/></symbol>
+    <symbol id="icon-factory" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V9l5 3V9l5 3V5h4v16"/><path d="M8 17h1M12 17h1M16 17h1"/></symbol>
+    <symbol id="icon-quality" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.4-2.9 7.5-7 9-4.1-1.5-7-4.6-7-9V7l7-4z"/><path d="M9 12l2 2 4-5"/></symbol>
+    <symbol id="icon-performance" viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16l3-4 3 2 4-7"/></symbol>
+    <symbol id="icon-energy" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-13h-6l1-7z"/></symbol>
+    <symbol id="icon-equipment" viewBox="0 0 24 24"><path d="M6 7h12v10H6z"/><path d="M9 7V4h6v3"/><path d="M9 17v3M15 17v3"/><path d="M9 12h6"/></symbol>
+    <symbol id="icon-electric" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-13h-6l1-7z"/></symbol>
+    <symbol id="icon-gas" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-4-3-6-5-8 .2 2-.7 3.2-2 4-1.7-2-2-4.4-.9-7C7.4 6.4 5 10.2 5 15c0 4 3 7 7 7z"/></symbol>
+    <symbol id="icon-water" viewBox="0 0 24 24"><path d="M12 3s7 7.1 7 12a7 7 0 0 1-14 0c0-4.9 7-12 7-12z"/></symbol>
+    <symbol id="icon-air" viewBox="0 0 24 24"><path d="M4 8h10a3 3 0 1 0-3-3"/><path d="M4 13h15a3 3 0 1 1-3 3"/><path d="M4 18h7"/></symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L2.5 18a2 2 0 0 0 1.8 3h15.4a2 2 0 0 0 1.8-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+  </svg>
+  <main class="screen">
+    <div class="overlay-top"></div>
+    <div class="overlay-bottom"></div>
+    <div class="overlay-left"></div>
+    <div class="overlay-right"></div>
+    <header class="topbar">
+      <div class="nav-btn">综合看板</div>
+      <div class="nav-btn">生产管理</div>
+      <div class="nav-btn">质量管理</div>
+      <div class="title-slot">工业循环经济数字孪生</div>
+      <div class="nav-btn">实绩管理</div>
+      <div class="nav-btn active">能耗管理</div>
+      <div class="nav-btn">设备管理</div>
+      <div class="time-slot">
+        <img src="../../systems/ai-structure-dark-mining-control/assets/figma-mcp-assets/topbar-time-icon.svg" alt="" />
+        <span>2026/05/29<br>16:00:00</span>
+      </div>
+    </header>
+
+    <section class="page">
+      <div class="column">
+        <section class="glass today-panel">
+          <div class="section" style="height:100%">
+            <div class="section-title">
+              <span class="title-icon"><img class="base" src="../../systems/ai-structure-dark-mining-control/assets/figma-mcp-assets/ellipse-4696.svg" alt="" /><img class="vec" src="../../systems/ai-structure-dark-mining-control/assets/figma-mcp-assets/title-icon-vector.svg" alt="" /></span>
+              今日能耗指标情况
+            </div>
+            <div class="metric-grid">
+              <div class="energy-card"><div class="energy-icon">电</div><div><div class="energy-name">电力消耗量</div><div class="energy-value">59.500 <small>kwh</small></div></div></div>
+              <div class="energy-card"><div class="energy-icon">气</div><div><div class="energy-name">天然气消耗量</div><div class="energy-value">191.608 <small>m3</small></div></div></div>
+              <div class="energy-card"><div class="energy-icon">水</div><div><div class="energy-name">生产水消耗量</div><div class="energy-value">59.500 <small>m3</small></div></div></div>
+              <div class="energy-card"><div class="energy-icon">压</div><div><div class="energy-name">压缩空气消耗量</div><div class="energy-value">39.4979 <small>m3</small></div></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass trend-panel">
+          <div class="section" style="height:100%">
+            <div class="section-title">
+              <span class="title-icon"><img class="base" src="../../systems/ai-structure-dark-mining-control/assets/figma-mcp-assets/ellipse-4696.svg" alt="" /><img class="vec" src="../../systems/ai-structure-dark-mining-control/assets/figma-mcp-assets/title-icon-vector.svg" alt="" /></span>
+              月能耗统计情况
+            </div>
+            <div class="controls">
+              <div class="tabs">
+                <div class="tab active">电</div>
+                <div class="tab">天然气</div>
+                <div class="tab">水</div>
+                <div class="tab">压缩空气</div>
+              </div>
+              <div class="select-row">
+                <div class="select"><span>循环经济PS站1G仓库表</span><span>⌄</span></div>
+                <div class="legend-line"><span class="blue">2025年累计流量</span><span class="green">2026年累计流量</span></div>
+              </div>
+            </div>
+            <div class="chart-box">
+              <div class="chart-unit">单位：kwh</div>
+              <svg class="chart-svg" viewBox="0 0 660 360" aria-hidden="true">
+                <g stroke="rgba(255,255,255,.12)" stroke-width="1">
+                  <line x1="40" y1="300" x2="640" y2="300" />
+                  <line x1="40" y1="240" x2="640" y2="240" />
+                  <line x1="40" y1="180" x2="640" y2="180" />
+                  <line x1="40" y1="120" x2="640" y2="120" />
+                  <line x1="40" y1="60" x2="640" y2="60" />
+                </g>
+                <g>
+                  <text class="axis-label" x="4" y="304">0</text>
+                  <text class="axis-label" x="4" y="244">25000</text>
+                  <text class="axis-label" x="4" y="184">50000</text>
+                  <text class="axis-label" x="4" y="124">75000</text>
+                  <text class="axis-label" x="0" y="64">100000</text>
+                </g>
+                <polyline fill="none" stroke="#67a2ff" stroke-width="3" points="82,214 184,144 286,257 388,197 490,212 592,291" />
+                <polyline fill="none" stroke="#45d68e" stroke-width="3" points="82,292 184,248 286,204 388,85 490,122 592,226" />
+                <g fill="#67a2ff">
+                  <circle cx="82" cy="214" r="4" /><circle cx="184" cy="144" r="4" /><circle cx="286" cy="257" r="4" /><circle cx="388" cy="197" r="4" /><circle cx="490" cy="212" r="4" /><circle cx="592" cy="291" r="4" />
+                </g>
+                <g fill="#45d68e">
+                  <circle cx="82" cy="292" r="4" /><circle cx="184" cy="248" r="4" /><circle cx="286" cy="204" r="4" /><circle cx="388" cy="85" r="4" /><circle cx="490" cy="122" r="4" /><circle cx="592" cy="226" r="4" />
+                </g>
+                <g>
+                  <text class="point-label" x="68" y="204">389</text><text class="point-label" x="170" y="134">672</text><text class="point-label" x="272" y="277">166</text><text class="point-label" x="374" y="187">565</text><text class="point-label" x="476" y="202">481</text><text class="point-label" x="582" y="312">41</text>
+                  <text class="point-label" x="68" y="314">46</text><text class="point-label" x="170" y="238">272</text><text class="point-label" x="272" y="194">534</text><text class="point-label" x="374" y="75">907</text><text class="point-label" x="476" y="112">766</text><text class="point-label" x="582" y="216">422</text>
+                </g>
+                <g>
+                  <text class="axis-label" x="60" y="340">2026-01</text><text class="axis-label" x="162" y="340">2026-02</text><text class="axis-label" x="264" y="340">2026-03</text><text class="axis-label" x="366" y="340">2026-04</text><text class="axis-label" x="468" y="340">2026-05</text><text class="axis-label" x="570" y="340">2026-06</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="center-stage">
+        <img src="assets/center-industrial-scene.png" alt="" />
+        <div class="scene-label">循环经济生产区实时场景</div>
+        <div class="scene-status">
+          <div>能耗状态<strong>平稳</strong></div>
+          <div>告警数量<strong>5</strong></div>
+          <div>重点设备<strong>在线</strong></div>
+        </div>
+      </section>
+
+      <div class="column">
+        <section class="glass alert-panel">
+          <div class="section" style="height:100%">
+            <div class="section-title">
+              <span class="title-icon"><img class="base" src="../../systems/ai-structure-dark-mining-control/assets/figma-mcp-assets/ellipse-4696.svg" alt="" /><img class="vec" src="../../systems/ai-structure-dark-mining-control/assets/figma-mcp-assets/title-icon-vector.svg" alt="" /></span>
+              能耗异常告警信息
+            </div>
+            <div class="alert-table">
+              <div class="alert-row header"><div>编号</div><div>车间</div><div>告警时间</div><div>告警内容</div><div>监控类型</div><div>告警状态</div><div>告警等级</div></div>
+              <div class="alert-row"><div>1</div><div>SU3014</div><div>2026-5-1 12:30:00</div><div>定额用量超限...</div><div>定额用量告警</div><div>告警中</div><div class="level">警告</div></div>
+              <div class="alert-row"><div>2</div><div>SU3014</div><div>2026-5-1 12:30:00</div><div>定额用量超限...</div><div>定额用量告警</div><div>告警中</div><div class="level">警告</div></div>
+              <div class="alert-row"><div>3</div><div>SU3014</div><div>2026-5-1 12:30:00</div><div>定额用量超限...</div><div>定额用量告警</div><div>告警中</div><div class="level">警告</div></div>
+              <div class="alert-row"><div>4</div><div>SU3014</div><div>2026-5-1 12:30:00</div><div>定额用量超限...</div><div>定额用量告警</div><div>告警中</div><div class="level severe">严重</div></div>
+              <div class="alert-row"><div>5</div><div>SU3014</div><div>2026-5-1 12:30:00</div><div>定额用量超限...</div><div>定额用量告警</div><div>告警中</div><div class="level severe">严重</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="glass aux-panel">
+          <div class="section" style="height:100%">
+            <div class="section-title">
+              <span class="title-icon"><img class="base" src="../../systems/ai-structure-dark-mining-control/assets/figma-mcp-assets/ellipse-4696.svg" alt="" /><img class="vec" src="../../systems/ai-structure-dark-mining-control/assets/figma-mcp-assets/title-icon-vector.svg" alt="" /></span>
+              辅助耗能统计情况
+            </div>
+            <div class="aux-grid">
+              <div class="aux-card"><div class="aux-title">辅助电力消耗数量</div><div class="aux-lines"><div><span>日消耗</span>59.500 kwh</div><div><span>月消耗</span>65289.500 kwh</div></div></div>
+              <div class="aux-card"><div class="aux-title">辅助天然气消耗数量</div><div class="aux-lines"><div><span>日消耗</span>191.608 m3</div><div><span>月消耗</span>891.608 m3</div></div></div>
+              <div class="aux-card"><div class="aux-title">辅助生产水消耗数量</div><div class="aux-lines"><div><span>日消耗</span>59.500 m3</div><div><span>月消耗</span>569.500 m3</div></div></div>
+              <div class="aux-card"><div class="aux-title">辅助压缩空气消耗数量</div><div class="aux-lines"><div><span>日消耗</span>39.4979m3</div><div><span>月消耗</span>6229.4979m3</div></div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const svg = (id) => {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        el.setAttribute("class", "icon");
+        el.setAttribute("aria-hidden", "true");
+        const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+        use.setAttribute("href", `#${id}`);
+        el.appendChild(use);
+        return el;
+      };
+
+      [
+        "icon-dashboard",
+        "icon-factory",
+        "icon-quality",
+        "icon-performance",
+        "icon-energy",
+        "icon-equipment"
+      ].forEach((id, index) => {
+        const btn = document.querySelectorAll(".nav-btn")[index];
+        if (!btn || btn.querySelector(".icon")) return;
+        const text = document.createElement("span");
+        text.textContent = btn.textContent.trim();
+        btn.textContent = "";
+        btn.append(svg(id), text);
+      });
+
+      ["icon-electric", "icon-gas", "icon-water", "icon-air"].forEach((id, index) => {
+        const tileIcon = document.querySelectorAll(".energy-icon")[index];
+        if (tileIcon) tileIcon.replaceChildren(svg(id));
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "name": "ai-structure-dark-mining-control-scene",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "sceneViewport": {
+    "x": 94,
+    "y": 84,
+    "w": 1441,
+    "h": 740,
+    "currentSource": "background-gradient-only",
+    "restorationStatus": "missing"
+  },
+  "visualRules": [
+    "中心区域当前为空场景背景，只能作为 SceneViewport 骨架。",
+    "如果生成真实页面，需要补充矿厂、仓储、天车或设备场景图。",
+    "边缘蒙层可以叠加在场景之上，但不能遮住右侧面板和底部数据带。",
+    "左侧工具栏和右侧面板浮在场景上方。"
+  ],
+  "assetPolicy": {
+    "sceneBase": "missing",
+    "acceptedSources": ["user-provided", "figma-export", "ai-needed", "runtime-3d"],
+    "placeholderAllowed": true,
+    "placeholderRule": "可用于结构预览，但必须标记 Needs assets，不能当作最终场景。"
+  },
+  "promptDirection": {
+    "subject": "dark industrial mining or warehouse monitoring command center background",
+    "view": "wide 16:9 digital twin stage, subdued, no UI",
+    "lighting": "low contrast blue-gray ambient lighting",
+    "avoid": ["extra dashboard panels", "text", "company marks", "oversaturated neon"]
+  }
+}

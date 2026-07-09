@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "name": "industrial-circular-economy-blue-twin-layout",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "safeMargin": 16
+  },
+  "layoutPattern": {
+    "id": "center-scene-with-side-panels-and-bottom-dock",
+    "sourceFamily": "classic-two-side",
+    "reason": "参考图以中心厂区场景为主体，左右叠加内容面板，顶部和底部为系统级外壳。"
+  },
+  "regions": {
+    "topShell": {
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 92,
+      "role": "中性标识、主标题、全局导航、日期时间",
+      "roleType": "system-shell"
+    },
+    "leftPanelStack": {
+      "x": 16,
+      "y": 104,
+      "w": 386,
+      "h": 884,
+      "role": "年度目标、生产达标、产品分类等内容面板组",
+      "roleType": "content-panel",
+      "widthRange": [360, 400]
+    },
+    "rightPanelStack": {
+      "x": 1518,
+      "y": 104,
+      "w": 386,
+      "h": 884,
+      "role": "重点监控、能源消耗、仓储统计等内容面板组",
+      "roleType": "content-panel",
+      "widthRange": [360, 400]
+    },
+    "sceneViewport": {
+      "x": 384,
+      "y": 92,
+      "w": 1152,
+      "h": 916,
+      "role": "中心厂区鸟瞰数字孪生场景",
+      "roleType": "scene-viewport"
+    },
+    "bottomDock": {
+      "x": 0,
+      "y": 920,
+      "w": 1920,
+      "h": 140,
+      "role": "底部当前页入口和弧形发光底座",
+      "roleType": "bottom-strip"
+    }
+  },
+  "panelStackRules": {
+    "left": {
+      "maxModules": 3,
+      "moduleGap": 18,
+      "recommendedHeights": [170, 280, 250]
+    },
+    "right": {
+      "maxModules": 3,
+      "moduleGap": 18,
+      "recommendedHeights": [330, 170, 300]
+    }
+  },
+  "layering": {
+    "sceneBase": 0,
+    "sceneMask": 1,
+    "panels": 10,
+    "topShell": 20,
+    "bottomDock": 20,
+    "popups": 40
+  },
+  "rules": [
+    "中心厂区场景必须是视觉主体，左右面板不得遮挡主要建筑群。",
+    "左右内容面板宽度可参考 360 到 400px，但不是硬限制。",
+    "顶部导航和底部 Dock 属于系统外壳，优先作为可复用结构沉淀。",
+    "面板可以叠加在场景上，但必须保留半透明和暗色遮罩。",
+    "当前布局来源为参考图提取，不应自动套用到所有项目。"
+  ]
+}
+
+

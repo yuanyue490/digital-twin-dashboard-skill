@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "name": "industrial-circular-economy-blue-twin-assets",
+    "version": "0.1.0",
+    "status": "mapped",
+    "source": "user-provided-slices"
+  },
+  "assets": [
+    {
+      "assetId": "neutral-mark",
+      "file": "assets/neutral-mark.png",
+      "type": "neutralMark",
+      "belongsTo": "TopNavigationShell",
+      "placement": "topShell.leftBrand",
+      "purpose": "顶部左侧中性标识",
+      "required": true,
+      "received": true,
+      "expected": {
+        "format": "png",
+        "width": 51,
+        "height": 53,
+        "fit": "fixed-size",
+        "tolerancePx": 2
+      },
+      "actual": {
+        "width": 51,
+        "height": 53
+      },
+      "status": "accepted",
+      "notes": "局部中性标识图，允许 1-2px 轻微误差。"
+    },
+    {
+      "assetId": "top-navigation-shell",
+      "file": "assets/top-navigation-shell.svg",
+      "type": "svg",
+      "belongsTo": "TopNavigationShell",
+      "placement": "topShell.background",
+      "purpose": "顶部梯形导航和标题外壳",
+      "required": true,
+      "received": true,
+      "expected": {
+        "format": "svg",
+        "viewBox": "0 0 1920 84",
+        "fit": "exact-width",
+        "tolerancePx": {
+          "width": 0,
+          "height": 2
+        }
+      },
+      "actual": {
+        "viewBox": "0 0 1920 84"
+      },
+      "status": "accepted",
+      "notes": "顶部全宽外壳，宽度应严格匹配 1920。"
+    },
+    {
+      "assetId": "bottom-arc-dock",
+      "file": "assets/bottom-arc-dock.svg",
+      "type": "svg",
+      "belongsTo": "BottomArcDock",
+      "placement": "bottomDock.background",
+      "purpose": "底部弧形当前页 Dock",
+      "required": true,
+      "received": true,
+      "expected": {
+        "format": "svg",
+        "viewBox": "0 0 1920 123",
+        "fit": "exact-width",
+        "tolerancePx": {
+          "width": 0,
+          "height": 2
+        }
+      },
+      "actual": {
+        "viewBox": "0 0 1920 123"
+      },
+      "status": "accepted",
+      "notes": "底部全宽外壳，宽度应严格匹配 1920。"
+    },
+    {
+      "assetId": "panel-title-glyph",
+      "file": "assets/panel-title-glyph.svg",
+      "type": "svg",
+      "belongsTo": "AngledPanel",
+      "placement": "panel.title.leftGlyph",
+      "purpose": "面板标题左侧发光菱形装饰",
+      "required": false,
+      "received": true,
+      "expected": {
+        "format": "svg",
+        "viewBox": "0 0 27 42",
+        "fit": "fixed-size",
+        "tolerancePx": 2
+      },
+      "actual": {
+        "viewBox": "0 0 27 42"
+      },
+      "status": "accepted",
+      "notes": "局部装饰图，允许 1-2px 轻微误差。"
+    },
+    {
+      "assetId": "factory-scene",
+      "file": "assets/factory-scene.png",
+      "type": "image-scene",
+      "belongsTo": "SceneViewport",
+      "placement": "sceneViewport.sceneBase",
+      "purpose": "中心厂区鸟瞰场景",
+      "required": true,
+      "received": true,
+      "expected": {
+        "format": "png",
+        "width": 1920,
+        "height": 1080,
+        "fit": "scene-base",
+        "tolerancePx": 0
+      },
+      "actual": {
+        "width": 1920,
+        "height": 1080
+      },
+      "status": "accepted",
+      "notes": "中心场景底图应按 1920×1080 提供，便于完整还原。"
+    },
+    {
+      "assetId": "monitor-thumbnails",
+      "file": "assets/monitor-thumbnails.png",
+      "type": "image",
+      "belongsTo": "VideoGridPanel",
+      "placement": "videoGridPanel.thumbnail",
+      "purpose": "重点监控画面缩略图",
+      "required": false,
+      "received": true,
+      "expected": {
+        "format": "png",
+        "width": 165,
+        "height": 93,
+        "fit": "ratio-16-9",
+        "tolerancePx": 2
+      },
+      "actual": {
+        "width": 165,
+        "height": 93
+      },
+      "status": "accepted",
+      "notes": "监控缩略图重点保持 16:9 附近比例。"
+    }
+  ],
+  "rules": [
+    "Screen Builder 使用资产时，应优先读取本文件，而不是根据文字描述猜测文件。",
+    "assetId 必须与 EXTRACTION.md 中的 assetName 保持一致。",
+    "belongsTo 用于说明资产服务哪个组件。",
+    "placement 用于说明资产放到哪个页面区域或组件部位。",
+    "如果后续替换文件，应保持 assetId 不变，只更新 file、actual 和 status。",
+    "全宽外壳类资产优先保证宽度匹配，局部装饰类资产允许轻微像素误差。",
+    "required 资产如果 status 不是 accepted，Screen Builder 只能生成草稿或风险说明。"
+  ]
+}
+

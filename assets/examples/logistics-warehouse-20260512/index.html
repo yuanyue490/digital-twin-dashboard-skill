@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>智慧物流仓库可视化管控平台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="viewport-shell" aria-label="智慧物流仓库可视化管控平台">
+      <section class="dashboard" id="dashboard">
+        <section class="scene-viewport" aria-label="物流仓库数字孪生场景">
+          <img class="scene-base" src="./assets/logistics-warehouse-scene.png" alt="物流仓库数字孪生场景" />
+          <div class="scene-vignette"></div>
+          <div class="route-line route-primary"></div>
+          <div class="route-line route-secondary"></div>
+          <div class="scene-label label-slot">目标货位 <strong>A-08-17</strong></div>
+          <div class="scene-label label-agv">AGV-027 <strong>前往中</strong></div>
+          <div class="scene-label label-dock">3号月台 <strong>装车中</strong></div>
+          <div class="scene-label label-conveyor">主输送线 <strong>96%</strong></div>
+          <div class="anchor-dot dot-slot active"></div>
+          <div class="anchor-dot dot-agv"></div>
+          <div class="anchor-dot dot-dock busy"></div>
+          <div class="anchor-dot dot-conveyor"></div>
+          <div class="object-popup">
+            <div class="popup-title">物料定位详情</div>
+            <div class="popup-grid">
+              <span>物料编号</span><strong>MAT-240512-017</strong>
+              <span>批次</span><strong>B20260512-03</strong>
+              <span>目标货位</span><strong>A-08-17</strong>
+              <span>承运AGV</span><strong>AGV-027</strong>
+              <span>预计到达</span><strong class="safe">04:35</strong>
+            </div>
+          </div>
+        </section>
+
+        <header class="top-command-bar">
+          <div class="identity">
+            <div class="identity-prism"></div>
+            <div>
+              <h1>智慧物流仓库可视化管控平台</h1>
+              <p>LOGISTICS WAREHOUSE DIGITAL TWIN</p>
+            </div>
+          </div>
+          <nav class="command-tabs" aria-label="主导航">
+            <button class="active">仓储总览</button>
+            <button>入库监控</button>
+            <button>出库监控</button>
+            <button>设备调度</button>
+            <button>安全告警</button>
+          </nav>
+          <div class="system-status">
+            <time id="screenTime">2026-05-12 16:50:00</time>
+            <span>06°C</span>
+            <span>在线 126/132</span>
+            <span class="user-dot"></span>
+          </div>
+        </header>
+
+        <aside class="face-badge">
+          <div class="cube-mark"></div>
+          <div>
+            <strong>W-07 智能仓储区</strong>
+            <span>当前任务：物料拣选与路径调度</span>
+          </div>
+          <i></i>
+        </aside>
+
+        <aside class="left-tool-rail" aria-label="场景工具">
+          <button class="active" title="总览" aria-label="总览">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect width="7" height="9" x="3" y="3" rx="1"></rect>
+              <rect width="7" height="5" x="14" y="3" rx="1"></rect>
+              <rect width="7" height="9" x="14" y="12" rx="1"></rect>
+              <rect width="7" height="5" x="3" y="16" rx="1"></rect>
+            </svg>
+          </button>
+          <button title="货位" aria-label="货位">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 21h18"></path>
+              <path d="M5 21V7l7-4 7 4v14"></path>
+              <path d="M9 21v-6h6v6"></path>
+              <path d="M9 10h.01"></path>
+              <path d="M15 10h.01"></path>
+            </svg>
+          </button>
+          <button title="AGV" aria-label="AGV">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 8V4H8"></path>
+              <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+              <path d="M2 14h2"></path>
+              <path d="M20 14h2"></path>
+              <path d="M9 13v2"></path>
+              <path d="M15 13v2"></path>
+            </svg>
+          </button>
+          <button title="叉车" aria-label="叉车">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 17h4V5H8v12"></path>
+              <path d="M14 17h3l2-6h-5"></path>
+              <path d="M19 11V6"></path>
+              <path d="M19 6h2"></path>
+              <circle cx="7" cy="17" r="2"></circle>
+              <circle cx="17" cy="17" r="2"></circle>
+            </svg>
+          </button>
+          <button title="输送线" aria-label="输送线">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h10"></path>
+              <path d="M10 7l4 4-4 4"></path>
+              <path d="M4 17h16"></path>
+              <circle cx="7" cy="17" r="1"></circle>
+              <circle cx="13" cy="17" r="1"></circle>
+              <circle cx="19" cy="17" r="1"></circle>
+            </svg>
+          </button>
+          <button title="月台" aria-label="月台">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect width="18" height="14" x="3" y="5" rx="2"></rect>
+              <path d="M3 10h18"></path>
+              <path d="M8 15h8"></path>
+              <path d="M12 10v9"></path>
+            </svg>
+          </button>
+          <button title="告警" aria-label="告警">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path>
+              <path d="M12 9v4"></path>
+              <path d="M12 17h.01"></path>
+            </svg>
+          </button>
+          <button title="设置" aria-label="设置">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.2a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.3a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.3a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.2a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.2a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.3a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.3a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.2a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </aside>
+
+        <aside class="right-control-stack" aria-label="设备控制">
+          <section class="machine-dial">
+            <div class="dial-core">
+              <span>AGV</span>
+              <strong>42</strong>
+            </div>
+            <p>集群在线</p>
+          </section>
+          <section class="control-group">
+            <div>
+              <strong>输送线</strong>
+              <span>主线运行</span>
+            </div>
+            <button class="on">ON</button>
+            <button>OFF</button>
+          </section>
+          <section class="control-group">
+            <div>
+              <strong>月台门</strong>
+              <span>6/10 占用</span>
+            </div>
+            <button class="on">ON</button>
+            <button>OFF</button>
+          </section>
+          <section class="control-group">
+            <div>
+              <strong>充电区</strong>
+              <span>8/12 使用</span>
+            </div>
+            <button class="on">ON</button>
+            <button>OFF</button>
+          </section>
+          <section class="subsystem-row">
+            <span class="safe"></span><b>AGV</b>
+            <span class="safe"></span><b>输送线</b>
+            <span class="warn"></span><b>复核区</b>
+          </section>
+        </aside>
+
+        <section class="bottom-info-belt">
+          <article class="info-panel camera-panel">
+            <div class="panel-title">库区视频</div>
+            <div class="camera-frame">
+              <div class="camera-scan"></div>
+              <span>CAM-A08 货架通道</span>
+            </div>
+          </article>
+          <article class="info-panel inventory-panel">
+            <div class="panel-title">库存定位</div>
+            <div class="inventory-kpis">
+              <div><span>总库存</span><strong>128,640</strong></div>
+              <div><span>货位占用</span><strong>82%</strong></div>
+              <div><span>异常货位</span><strong class="warn-text">7</strong></div>
+            </div>
+            <div class="mini-map">
+              <i style="--x: 44%; --y: 40%"></i>
+              <i style="--x: 58%; --y: 50%"></i>
+              <i class="active" style="--x: 70%; --y: 36%"></i>
+            </div>
+          </article>
+          <article class="info-panel progress-panel">
+            <div class="panel-title">出入库进度</div>
+            <label><span>入库任务</span><i style="--w: 68%"></i><b>146</b></label>
+            <label><span>出库任务</span><i style="--w: 76%"></i><b>213</b></label>
+            <label><span>拣选完成</span><i style="--w: 84%"></i><b>84%</b></label>
+          </article>
+          <article class="info-panel safety-panel">
+            <div class="panel-title">设备监控</div>
+            <div class="metric-row"><i class="safe"></i><span>AGV在线</span><strong>42/45</strong></div>
+            <div class="metric-row"><i class="safe"></i><span>输送线运行</span><strong>96%</strong></div>
+            <div class="metric-row"><i class="warn"></i><span>低电量车辆</span><strong>4</strong></div>
+            <div class="metric-row"><i class="safe"></i><span>月台占用</span><strong>6/10</strong></div>
+          </article>
+          <article class="info-panel task-panel">
+            <div class="panel-title">任务明细</div>
+            <table>
+              <thead>
+                <tr><th>时间</th><th>任务</th><th>目标</th><th>状态</th></tr>
+              </thead>
+              <tbody>
+                <tr class="selected"><td>16:42</td><td>出库拣选</td><td>A-08-17</td><td>执行中</td></tr>
+                <tr><td>16:38</td><td>入库上架</td><td>C-02-09</td><td>已完成</td></tr>
+                <tr><td>16:31</td><td>月台装车</td><td>D-03</td><td>等待复核</td></tr>
+                <tr><td>16:25</td><td>异常复核</td><td>B-11-04</td><td>处理中</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </section>
+      </section>
+    </main>
+    <script>
+      const dashboard = document.getElementById("dashboard");
+      const timeNode = document.getElementById("screenTime");
+
+      function resizeDashboard() {
+        dashboard.style.setProperty("--scale-x", window.innerWidth / 1920);
+        dashboard.style.setProperty("--scale-y", window.innerHeight / 1080);
+      }
+
+      function updateTime() {
+        const now = new Date();
+        const pad = (value) => String(value).padStart(2, "0");
+        timeNode.textContent = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      }
+
+      resizeDashboard();
+      updateTime();
+      window.addEventListener("resize", resizeDashboard);
+      setInterval(updateTime, 1000);
+    </script>
+  </body>
+</html>

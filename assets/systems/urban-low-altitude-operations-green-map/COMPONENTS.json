@@ -1,0 +1,206 @@
+{
+  "meta": {
+    "name": "urban-low-altitude-operations-green-map-components",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "components": {
+    "WideTopHeaderShell": {
+      "classification": "asset-dependent",
+      "usage": "顶部系统外壳，包含左侧中性标识占位、平台标题、右侧时间天气地点状态。",
+      "fields": ["neutralMark", "title", "time", "date", "weather", "temperature", "location"],
+      "rules": [
+        "标题靠左偏中，不做普通居中导航。",
+        "左侧绿色弧形装饰属于系统外壳资产。",
+        "右上角状态信息用小字号白色文本和细分隔线组织。",
+        "真实城市名、真实日期默认脱敏。"
+      ]
+    },
+    "MapSceneViewport": {
+      "classification": "core-component",
+      "usage": "中心城市地图或三维场景主视觉区域。",
+      "fields": ["mapImage", "regionLabels", "markers", "layerControls", "selectedPopup"],
+      "rules": [
+        "地图底图必须占据画面主体。",
+        "地图使用青绿发光边界和暗色背景形成对比。",
+        "区域名称使用浅色小字，不抢业务标注。",
+        "地图可叠加环形轨道、粒子、网格或暗纹，但不能压过行政区轮廓。"
+      ]
+    },
+    "DecoratedLinePanel": {
+      "classification": "core-component",
+      "usage": "左右侧主要数据面板外壳。",
+      "fields": ["title", "titleIcon", "sectionCode", "contentLayout", "contentUnits"],
+      "shellVariant": "decorated-line-title",
+      "rules": [
+        "标题左侧使用绿色发光图标。",
+        "标题右侧延伸细长绿色水平线。",
+        "右上可放英文或拼音装饰字，但不能依赖真实业务名。",
+        "内容区通常开放排布，不使用厚重完整卡片边框。",
+        "同一侧面板之间保持充足垂直留白。"
+      ]
+    },
+    "MetricRibbonRow": {
+      "classification": "core-component",
+      "usage": "业务总览中的横向指标条，左侧有业务图标，中间为指标名称，右侧为高亮数值和趋势。",
+      "fields": ["icon", "label", "value", "unit", "ratio", "trend"],
+      "rules": [
+        "指标条使用深色横向渐变背板。",
+        "左侧图标可以有绿色发光底座。",
+        "主数值使用荧光绿，比例和趋势靠右。",
+        "红色只用于异常或风险提示。"
+      ]
+    },
+    "SquareMetricTile": {
+      "classification": "core-component",
+      "usage": "小型图标指标块，用于对象数量、设备数量、订单数量等密集指标。",
+      "fields": ["icon", "label", "value", "unit"],
+      "rules": [
+        "图标位于左侧或上方的小方形发光框内。",
+        "指标文字和数字紧凑排列。",
+        "不把每个小指标升级为完整面板。"
+      ]
+    },
+    "RadialUserAnalysis": {
+      "classification": "composed-component",
+      "usage": "用户分析类圆环比例图，周围连接多个用户类型和数值。",
+      "fields": ["centerValue", "segments", "sideLabels", "bottomDistribution"],
+      "rules": [
+        "中心圆环使用绿色发光。",
+        "侧边标签通过细线连接到圆环。",
+        "底部可补充分布条或百分比说明。",
+        "用户类型是业务内容，不沉淀为组件名。"
+      ]
+    },
+    "MapLayerToggle": {
+      "classification": "core-component",
+      "usage": "地图右上角图层切换控件。",
+      "fields": ["items", "activeItem"],
+      "rules": [
+        "控件属于地图操作层，不属于右侧业务面板。",
+        "当前项使用绿色边框和更高亮度。",
+        "非当前项保持低对比度，避免抢占地图主体。"
+      ]
+    },
+    "MapMarkerPillar": {
+      "classification": "asset-dependent",
+      "usage": "地图上的区域标注和垂直绿色柱体。",
+      "fields": ["region", "value", "unit", "position", "status", "popup"],
+      "rules": [
+        "标注由区域名、数值标签、绿色垂直柱和底座组成。",
+        "数值标签使用暗色小浮层和亮色数字。",
+        "选中状态可展示深绿色弹窗。",
+        "柱体透视和 3D 底座建议由资产或 3D 场景实现。"
+      ]
+    },
+    "GreenLineChartPanel": {
+      "classification": "core-component",
+      "usage": "右侧面板中的绿色折线或多线趋势图。",
+      "fields": ["title", "series", "xAxis", "yAxis", "legend", "tooltip"],
+      "rules": [
+        "必须先判断标题外壳、图表承载区、单位、图例、坐标网格、数据线或图形主体、提示框。",
+        "标题外壳继承 DecoratedLinePanel，不重新发明普通卡片标题。",
+        "网格线低对比度。",
+        "主线使用亮绿，辅助线使用暗绿或青绿。",
+        "图表 tooltip 使用深色半透明背板。",
+        "图表点可使用发光圆点。"
+      ]
+    },
+    "ChartPanelShell": {
+      "classification": "candidate-component",
+      "usage": "图表面板外壳，用于承载折线图、柱状图、面积图等趋势类可视化。",
+      "fields": ["title", "titleIcon", "sectionCode", "unit", "legend", "chartSlot", "tooltip"],
+      "rules": [
+        "结构由标题外壳、图表承载区、单位、图例、网格、图形主体和提示框组成。",
+        "标题区域使用绿色图标、中文标题、右侧英文装饰字和细线延展。",
+        "图表区保持透明或半透明，不套厚重白底卡片。",
+        "网格、坐标轴和图例保持低噪声，主数据线或主图形使用绿色高亮。",
+        "tooltip 使用深色半透明浮层，不能遮挡主要趋势判断。"
+      ],
+      "validation": {
+        "source": "outputs/component-chart-panel-shell-20260525/",
+        "status": "validated-once",
+        "notes": "结构可复用；渐变角度、透明度和发光半径仍作为风格特征，不作为精确硬规则。"
+      }
+    },
+    "ServiceMetricStrip": {
+      "classification": "core-component",
+      "usage": "三列或多列服务指标摘要，例如巡检次数、配送次数、报修次数。",
+      "fields": ["items"],
+      "rules": [
+        "每项包含小图标、说明、主数字和单位。",
+        "可横向三列排布。",
+        "图标可使用开源图标库替代，特殊发光底座作为视觉样式处理。"
+      ]
+    },
+    "SafetyStatusRow": {
+      "classification": "core-component",
+      "usage": "安全管理中的图标指标行。",
+      "fields": ["groupTitle", "items"],
+      "rules": [
+        "一行通常包含三个状态项。",
+        "每项由圆形图标、指标名、数字和单位组成。",
+        "分组标题可使用绿色小箭头或分隔装饰。"
+      ]
+    },
+    "SectionedIconMetricGrid": {
+      "classification": "candidate-component",
+      "usage": "上下分组的图标指标网格，用于安全检查、任务统计、设备状态等分组指标。",
+      "fields": ["title", "groups"],
+      "rules": [
+        "整体继承 decorated-line-title 面板外壳。",
+        "每个分组包含分组标题、左右绿色箭头或细线装饰、三列图标指标。",
+        "每个指标项由圆形发光图标底座、指标名、主数字和单位组成。",
+        "业务名只作为标题或字段内容，不沉淀为组件名。"
+      ],
+      "validation": {
+        "source": "outputs/component-sectioned-metric-grid-20260522/",
+        "status": "validated-once",
+        "notes": "结构可复用；圆形发光底座可稳定近似，精确渐变仍不写死。"
+      }
+    },
+    "AlertListPanel": {
+      "classification": "candidate-component",
+      "usage": "异常、告警、任务提醒等列表面板。",
+      "fields": ["title", "items"],
+      "rules": [
+        "每条告警必须包含等级标识、语义图标、主文本、时间或位置、状态等级。",
+        "等级色条可使用绿色、黄色、红色表达低、中、高，不作为普通装饰色滥用。",
+        "列表项保持深色半透明横向条，不退化为普通后台表格。",
+        "长文本应截断或换行，不能挤压状态等级。"
+      ],
+      "validation": {
+        "source": "outputs/component-probe-self-iteration-20260525/",
+        "status": "validated-once",
+        "notes": "告警列表结构可稳定表达，适合进入检查项和候选组件。"
+      }
+    },
+    "SceneLabelPopup": {
+      "classification": "candidate-component",
+      "usage": "主场景中的悬浮标签和选中弹窗。",
+      "fields": ["anchor", "label", "value", "popupFields", "status"],
+      "rules": [
+        "标签和弹窗必须被约束在 SceneViewport 内，不得漂到侧边面板或其它区域。",
+        "标签应跟随地图、区域、点位或柱体，不作为普通面板摆放。",
+        "弹窗字段必须匹配被选中对象，例如区域、设备、航线或任务。",
+        "弹窗使用深绿色半透明背板和弱发光边框，不能遮挡核心地图主体。"
+      ],
+      "validation": {
+        "source": "outputs/component-probe-self-iteration-20260525/",
+        "status": "validated-once",
+        "notes": "第一轮验证出现标签漂移问题，第二轮通过定位约束修正。"
+      }
+    }
+  },
+  "candidateComponents": {
+    "LeafTitleGlyph": {
+      "reason": "标题左侧绿色叶片/火焰形图标具有强风格特征，建议用户提供 SVG 或后续统一绘制。"
+    },
+    "CityMapTexture": {
+      "reason": "中心地图底图是系统还原的关键资产，无法只靠组件规则生成。"
+    },
+    "TopLeftArcBrandShell": {
+      "reason": "顶部左侧弧形装饰和中性标识占位有异形结构，建议作为 SVG 资产。"
+    }
+  }
+}

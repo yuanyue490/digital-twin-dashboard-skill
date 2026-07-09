@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "name": "tunnel-boring-dark-command-components",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "components": {
+    "TopCommandBar": {
+      "usage": "Main platform title, navigation tabs, time, weather, network, and user status",
+      "fields": ["title", "tabs", "activeTab", "time", "date", "temperature", "network", "user"],
+      "sizing": {
+        "height": [52, 64],
+        "titleWidth": [300, 380],
+        "tabHeight": [36, 44]
+      },
+      "rules": [
+        "Use angled blue tabs.",
+        "Keep navigation compact.",
+        "Do not make the top bar visually heavier than the scene."
+      ]
+    },
+    "FaceBadge": {
+      "usage": "Working face or tunnel section identifier",
+      "fields": ["icon", "name", "status"],
+      "sizing": {
+        "height": [44, 58],
+        "width": [260, 360]
+      },
+      "rules": [
+        "Place near the top-left scene area.",
+        "Use green only for online or active status."
+      ]
+    },
+    "ProgressRuler": {
+      "usage": "Shows boring progress, detected distance, allowed distance, over-distance, and unexplored distance",
+      "fields": ["updatedAt", "excavatedDistance", "allowedDistance", "overDistance", "unexploredDistance", "ticks"],
+      "sizing": {
+        "height": [48, 80],
+        "tickLabelSize": [9, 12]
+      },
+      "rules": [
+        "Align the ruler with tunnel direction when possible.",
+        "Use dense ticks but sparse text labels.",
+        "Use cyan or blue for regular progress and amber/red only for warning states."
+      ]
+    },
+    "LeftToolRail": {
+      "usage": "Vertical tool menu for scene actions",
+      "fields": ["tools", "activeTool", "icon"],
+      "iconLibrary": "Lucide",
+      "sizing": {
+        "width": [44, 64],
+        "itemSize": [34, 42],
+        "itemGap": [8, 12]
+      },
+      "rules": [
+        "Use Lucide icon-first controls.",
+        "Do not use plain text placeholder characters as icons.",
+        "Icons should be inline SVG or bundled locally, not loaded from external CDN.",
+        "Avoid text labels except tooltip or selected state.",
+        "Rail should stay narrow and low visual weight."
+      ]
+    },
+    "BottomInfoPanel": {
+      "usage": "Transparent panel inside the bottom information belt",
+      "fields": ["title", "subtitle", "content"],
+      "sizing": {
+        "height": [190, 222],
+        "minWidth": 260,
+        "padding": [14, 18]
+      },
+      "rules": [
+        "Panels should share a common top label strip.",
+        "Use translucent fill so the scene continues behind the belt.",
+        "Avoid nested card-inside-card structures."
+      ]
+    },
+    "CameraPreviewPanel": {
+      "usage": "Inspection or ventilation camera preview",
+      "fields": ["title", "cameraName", "image", "caption", "direction"],
+      "sizing": {
+        "previewAspectRatio": "16:9",
+        "captionHeight": [28, 36]
+      },
+      "rules": [
+        "Image should look like monitoring footage.",
+        "Caption should identify camera position or equipment side."
+      ]
+    },
+    "PersonnelLocationPanel": {
+      "usage": "Personnel count, worker silhouette, and personnel list",
+      "fields": ["insideCount", "limitCount", "personnelRows", "bodyStatus"],
+      "sizing": {
+        "maxRows": 4,
+        "rowHeight": [24, 30]
+      },
+      "rules": [
+        "Use cyan silhouette or location graphic.",
+        "Keep table rows compact and readable."
+      ]
+    },
+    "ProductionProgressPanel": {
+      "usage": "Daily/monthly progress bars and plan completion",
+      "fields": ["dailyProgress", "monthlyProgress", "plan", "completionRate"],
+      "sizing": {
+        "barHeight": [7, 10],
+        "rowGap": [14, 20]
+      },
+      "rules": [
+        "Use blue/cyan segmented progress bars.",
+        "Display actual value and plan value together."
+      ]
+    },
+    "SafetyMetricPanel": {
+      "usage": "Safety values such as gas, dust, temperature, and ventilation",
+      "fields": ["metrics"],
+      "sizing": {
+        "maxRows": 4,
+        "rowHeight": [32, 42],
+        "iconSize": [28, 36]
+      },
+      "rules": [
+        "Use green for safe state.",
+        "Use amber for attention and red for fault.",
+        "Do not crowd more than four rows in one panel."
+      ]
+    },
+    "EquipmentControlStack": {
+      "usage": "Right-side floating equipment status and on/off controls",
+      "fields": ["machineDial", "controlGroups", "subsystemStatus"],
+      "sizing": {
+        "width": [180, 230],
+        "groupGap": [20, 30],
+        "buttonSize": [42, 54]
+      },
+      "rules": [
+        "Controls float directly over scene.",
+        "ON/OFF buttons use circular blue-violet controls.",
+        "Green dots represent active subsystem states."
+      ]
+    },
+    "EquipmentDetectionTable": {
+      "usage": "Compact equipment, sensor, layer, stress, or linkage table",
+      "fields": ["columns", "rows", "activeTab"],
+      "sizing": {
+        "maxRows": 4,
+        "rowHeight": [24, 30],
+        "tabHeight": [26, 34]
+      },
+      "rules": [
+        "Use compact rows with weak separators.",
+        "Tabs can be used to switch detection categories.",
+        "Highlight active rows with blue-violet or cyan."
+      ]
+    }
+  }
+}

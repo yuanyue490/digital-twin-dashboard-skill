@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 18 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 1321315064">
+<path id="Vector 964" opacity="0.6" d="M9 19V128" stroke="var(--stroke-0, white)" stroke-dasharray="2 2"/>
+<g id="Group 1321316633">
+<path id="Polygon 4" opacity="0.3" d="M9 11L4.66987 5L13.3301 5L9 11Z" fill="var(--fill-0, white)"/>
+<path id="Polygon 5" d="M2.19922 4L15.8008 4L9 13.1621L2.19922 4Z" stroke="url(#paint0_linear_0_67)"/>
+</g>
+<g id="Group 1321316634">
+<path id="Polygon 4_2" opacity="0.3" d="M9 134L4.66987 140L13.3301 140L9 134Z" fill="var(--fill-0, white)"/>
+<path id="Polygon 5_2" d="M2.19922 141L15.8008 141L9 131.838L2.19922 141Z" stroke="url(#paint1_linear_0_67)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_67" x1="9" y1="4.08333" x2="9" y2="14" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_67" x1="9" y1="140.917" x2="9" y2="131" gradientUnits="userSpaceOnUse">
+<stop stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "name": "ai-structure-dark-mining-control-charts",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "chartStyle": {
+    "background": "transparent",
+    "containerFill": "rgba(47, 55, 64, 0.60)",
+    "gridLine": "rgba(255, 255, 255, 0.16)",
+    "axisLine": "rgba(255, 255, 255, 0.35)",
+    "axisText": "rgba(255, 255, 255, 0.80)",
+    "barPrimary": "#12C0F0",
+    "barSecondary": "#12F0C3",
+    "donutColors": ["#DBF4FF", "#67E4FF", "#C9FFAE", "#868C96"],
+    "legendText": "#FFFFFF"
+  },
+  "supportedCharts": {
+    "donutWithLegend": {
+      "usage": "分类占比、状态构成、资源占比。",
+      "structure": ["donut", "centerIcon", "legendItems", "valueColumn"],
+      "maxSegments": 4,
+      "rules": [
+        "环图在左，图例在右。",
+        "图例每行由 12px 圆点、文字和右侧数值组成。",
+        "当前环图装饰建议从 Figma 导出，不强行拆解。"
+      ]
+    },
+    "dualBarSevenDays": {
+      "usage": "7 天对比、双指标日趋势。",
+      "structure": ["grid", "axis", "bars", "labels"],
+      "maxXAxisLabels": 7,
+      "seriesCount": 2,
+      "rules": [
+        "柱体使用青蓝与青绿色。",
+        "柱宽约 11 到 12px。",
+        "横轴标签为 10px，保持低对比。",
+        "网格线弱化，避免抢过柱体。"
+      ]
+    },
+    "emptyChartSlot": {
+      "usage": "设计稿预留的图表或内容区域。",
+      "rules": [
+        "只作为槽位记录。",
+        "生成页面时必须由 Screen Plan 决定真实图表类型。",
+        "不能用无意义随机图表填充。"
+      ]
+    }
+  },
+  "densityRules": {
+    "maxVisibleXAxisLabels": 7,
+    "maxLegendItems": 4,
+    "avoidDenseLabels": true,
+    "reserveBottomPadding": true
+  }
+}

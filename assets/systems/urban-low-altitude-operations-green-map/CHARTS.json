@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "name": "urban-low-altitude-operations-green-map-charts",
+    "version": "0.1.0",
+    "status": "draft"
+  },
+  "chartStyle": {
+    "background": "transparent",
+    "gridLine": "rgba(151, 191, 181, 0.14)",
+    "axisText": "rgba(200, 216, 210, 0.62)",
+    "primaryLine": "#19F18A",
+    "secondaryLine": "#20C98C",
+    "tertiaryLine": "#43F6E8",
+    "pointGlow": "0 0 10px rgba(25, 241, 138, 0.5)",
+    "tooltipBackground": "rgba(7, 18, 21, 0.88)"
+  },
+  "panelShell": {
+    "requiredParts": ["title", "unit", "legend", "grid", "chartBody", "tooltip"],
+    "rules": [
+      "图表面板必须先判断标题外壳、图表承载区、单位、图例、坐标网格、图形主体和提示框。",
+      "标题外壳继承绿色图标、中文标题、英文装饰字和细线延展。",
+      "图表背景保持透明或半透明，不使用普通后台白底图表样式。",
+      "tooltip 使用深色半透明浮层，只在选中或高亮状态出现。"
+    ],
+    "validation": "outputs/component-chart-panel-shell-20260525/"
+  },
+  "chartTypes": {
+    "monthlyLineChart": {
+      "usage": "月度架次、业务量、配送量等趋势。",
+      "rules": [
+        "使用 1 到 3 条绿色系折线。",
+        "数据点可高亮，但标签不应全量显示。",
+        "tooltip 只在选中点显示。"
+      ]
+    },
+    "radialRatio": {
+      "usage": "用户占比、业务比例、类型构成。",
+      "rules": [
+        "圆环中心显示核心百分比。",
+        "周围标签通过细线连接。",
+        "底部可配合横向比例条。"
+      ]
+    },
+    "metricStrip": {
+      "usage": "三列服务指标摘要。",
+      "rules": [
+        "每列以数字为主，图标为辅。",
+        "三列之间用弱分隔，不用重卡片。"
+      ]
+    }
+  }
+}

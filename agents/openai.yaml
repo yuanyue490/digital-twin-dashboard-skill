@@ -1,0 +1,7 @@
+interface:
+  display_name: "数字孪生大屏"
+  short_description: "生成数字孪生大屏"
+  default_prompt: "使用 $digital-twin-dashboard 根据我的场景、参考图或页面需求生成数字孪生大屏。"
+
+policy:
+  allow_implicit_invocation: true

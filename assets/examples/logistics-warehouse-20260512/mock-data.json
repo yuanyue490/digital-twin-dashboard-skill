@@ -1,0 +1,38 @@
+{
+  "overview": {
+    "totalInventory": 128640,
+    "slotUsageRate": 82,
+    "inboundTasks": 146,
+    "outboundTasks": 213,
+    "exceptions": 7
+  },
+  "equipment": {
+    "agvOnline": "42/45",
+    "forkliftOnline": "16/18",
+    "conveyorRunningRate": 96,
+    "chargingOccupied": "8/12",
+    "dockBusy": "6/10"
+  },
+  "selectedMaterial": {
+    "materialCode": "MAT-240512-017",
+    "batch": "B20260512-03",
+    "slot": "A-08-17",
+    "quantity": 320,
+    "carrier": "AGV-027",
+    "eta": "04:35",
+    "routeStatus": "normal"
+  },
+  "tasks": [
+    {"time": "16:42", "task": "出库拣选", "target": "A-08-17", "status": "执行中"},
+    {"time": "16:38", "task": "入库上架", "target": "C-02-09", "status": "已完成"},
+    {"time": "16:31", "task": "月台装车", "target": "D-03", "status": "等待复核"},
+    {"time": "16:25", "task": "异常复核", "target": "B-11-04", "status": "处理中"}
+  ],
+  "safety": {
+    "blockedAisles": 2,
+    "offlineDevices": 3,
+    "lowBatteryVehicles": 4,
+    "timeoutTasks": 5
+  }
+}
+
