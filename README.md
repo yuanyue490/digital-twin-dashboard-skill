@@ -4,14 +4,32 @@
 
 - **4 套内置设计系统**：覆盖深色指挥管控、蓝色数据中枢、沉浸式作业态势、地图运营分析等常见大屏风格
 - **标准 1920×1080 大屏示例**：内置上海浦东智慧城市数字孪生标准示例，包含菜单切页、楼宇能耗、告警事件和动态数据
-- **生成前后都有检查**：先产出 `screen-plan.json`，再生成页面，并用脚本检查溢出、文字裁切、SVG 图标和关键字段
+- **生成前后都有检查**：先按统一模板产出 `screen-plan.json`，再生成页面，并用脚本检查必填内容、资源加载、运行错误、溢出、文字和图标
 - **不是一次性贴图**：产物是 HTML、JSON、Markdown 等可继续修改的文件，适合 Agent 二次迭代
 
 ![标准示例截图](assets/examples/standard-shanghai-pudong-smart-city/page-screenshot.png)
 
 ## 30 秒开始
 
-在当前目录运行标准示例检查：
+先安装浏览器检查依赖：
+
+```bash
+npm install
+```
+
+运行全包基础检查：
+
+```bash
+npm run verify
+```
+
+运行包含真实浏览器的完整检查：
+
+```bash
+npm run verify:browser
+```
+
+也可以只检查标准示例：
 
 ```bash
 npm run check:screen -- --plan assets/examples/standard-shanghai-pudong-smart-city/screen-plan.json --html assets/examples/standard-shanghai-pudong-smart-city/index.html
@@ -59,10 +77,10 @@ npm.cmd run check:screen -- --plan assets\examples\standard-shanghai-pudong-smar
 
 | 示例 | 说明 |
 |---|---|
-| `standard-shanghai-pudong-smart-city` | 新版标准示例，1920×1080，菜单切页，楼宇能耗、告警事件和动态数据，检查 0 错误 0 警告 |
-| `industrial-energy-management-20260529` | 工业能源管理展示案例，已脱敏 |
-| `logistics-warehouse-20260512` | 物流仓储数字孪生展示案例，已脱敏 |
-| `urban-low-altitude-green-map-page-test-20260526` | 绿色地图运营风格页面级测试案例，已脱敏 |
+| `standard-shanghai-pudong-smart-city` | `needs-assets`：规划检查通过，正式项目仍需真实城市场景 |
+| `industrial-energy-management-20260529` | `validated`：工业能源管理静态展示案例，已脱敏 |
+| `logistics-warehouse-20260512` | `validated`：物流仓储沉浸式展示案例，已脱敏 |
+| `urban-low-altitude-green-map-page-test-20260526` | `needs-assets`：组件组合已验证，正式项目仍需真实地图 |
 
 ## 适合 / 不适合
 
@@ -134,7 +152,7 @@ Copy-Item -Recurse digital-twin-dashboard-skill $env:USERPROFILE\.codex\skills\d
 ## 使用流程
 
 1. **描述需求**：说明行业场景、页面标题、核心模块和是否有参考图。
-2. **选择设计系统**：没有指定时，Agent 从内置系统中选择最接近的一套。
+2. **选择设计系统**：没有指定时，Agent 推荐最匹配的系统；用户授权 Agent 决定时直接采用首选方案。
 3. **生成 Screen Plan**：先产出页面规划，明确布局、模块、组件、资产和质量重点。
 4. **生成静态页面**：输出 1920×1080 HTML 大屏和模拟数据。
 5. **运行检查**：用内置脚本检查字段完整性、页面溢出、文字裁切和图标问题。
@@ -153,12 +171,14 @@ digital-twin-dashboard-skill/
 │   ├── system-builder.md
 │   ├── screen-builder.md
 │   ├── quality-gates.md
-│   └── request-format.md
+│   ├── request-format.md
+│   └── screen-plan.schema.json
 ├── assets/
 │   ├── systems/
 │   └── examples/
 ├── scripts/
 │   ├── check-screen-output.mjs
+│   ├── verify-skill.mjs
 │   └── static-server.mjs
 └── package.json
 ```
@@ -168,7 +188,7 @@ digital-twin-dashboard-skill/
 | 平台 | 状态 | 说明 |
 |---|---|---|
 | Codex | 支持 | 内置 `agents/openai.yaml`，可读写文件并执行检查脚本 |
-| Claude Code | 兼容 | 拷贝到 Skill 目录后可作为本地 Skill 使用 |
+| Claude Code | 结构兼容 | 可作为本地 Skill 使用；当前自动回归以 Codex 工作流为准 |
 | Cursor / 其他本地 Agent | 可用 | 需要能读写文件并运行 Node.js |
 | 普通网页 Chatbot | 不推荐 | 无法稳定读写文件、生成多文件产物和运行检查脚本 |
 
@@ -179,8 +199,9 @@ MIT License. See [LICENSE](LICENSE).
 ## 当前状态
 
 - 中文主文档：已完成
-- 示例：测试阶段
-- 标准示例检查：0 错误，0 警告
+- 页面规划模板：`1.0`
+- 四个示例：基础规划检查全部通过
+- 浏览器完整检查：安装依赖后运行 `npm run verify:browser`
 - 标准画布：1920×1080
 
 注意：标准示例中的城市主场景为代码绘制的中性示例，不包含真实 GIS、BIM 或三维城市资产。正式项目应替换为已授权的真实资产。

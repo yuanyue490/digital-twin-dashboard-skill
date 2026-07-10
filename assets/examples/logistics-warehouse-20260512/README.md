@@ -3,8 +3,8 @@
 Manual Screen Builder output using:
 
 ```txt
-systems/tunnel-boring-dark-command/
-requests/logistics-warehouse-operations.json
+assets/systems/tunnel-boring-dark-command/
+screen-plan.json
 ```
 
 ## Files
@@ -25,7 +25,7 @@ The first generated warehouse scene included baked-in UI icons on the left edge.
 The left tool rail now uses local inline SVG icons following the `Lucide` icon strategy from:
 
 ```txt
-systems/tunnel-boring-dark-command/ICONS.md
+assets/systems/tunnel-boring-dark-command/ICONS.md
 ```
 
 No external icon CDN is required.

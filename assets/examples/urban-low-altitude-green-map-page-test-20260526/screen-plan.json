@@ -1,60 +1,139 @@
 {
+  "schemaVersion": "1.0",
   "meta": {
     "name": "urban-low-altitude-green-map-page-test",
     "date": "2026-05-26",
     "status": "needs-revision",
     "reason": "当前缺少真实城市地图或三维 SceneBase，本测试仅验证设计系统组件组合。"
   },
-  "designSystem": "systems/urban-low-altitude-operations-green-map",
-  "canvas": {
-    "width": 1920,
-    "height": 1080
+  "designSystem": {
+    "name": "urban-low-altitude-operations-green-map",
+    "source": "assets/systems/urban-low-altitude-operations-green-map",
+    "version": "0.1.0"
+  },
+  "page": {
+    "title": "城市低空经济运营平台",
+    "scenario": "urban-low-altitude-operations",
+    "canvas": {
+      "width": 1920,
+      "height": 1080
+    }
   },
   "layout": {
-    "type": "wide-map-command-center-with-side-panels",
-    "regions": [
-      {
-        "id": "top",
-        "role": "wide-top-header",
-        "height": 78
-      },
-      {
-        "id": "left",
-        "role": "content-panel-stack",
-        "width": 430
-      },
-      {
-        "id": "center",
-        "role": "scene-viewport",
-        "status": "placeholder-scenebase"
-      },
-      {
-        "id": "right",
-        "role": "content-panel-stack",
-        "width": 430
-      }
-    ]
+    "family": "classic-two-side",
+    "pattern": "wide-map-command-center-with-side-panels",
+    "reason": "低空运营需要以区域地图和航线状态为主体，两侧承载趋势、告警、任务和机巢统计。"
   },
+  "regions": {
+    "topBar": {
+      "role": "页面标题、时间和城市状态",
+      "components": ["WideTopHeaderShell"]
+    },
+    "leftPanel": {
+      "role": "飞行趋势和异常告警",
+      "components": ["ChartPanelShell", "AlertListPanel"]
+    },
+    "centerScene": {
+      "role": "低空运营地图主场景",
+      "sceneSource": "placeholder map requiring final asset",
+      "components": ["MapSceneViewport", "SceneLabelPopup"]
+    },
+    "rightPanel": {
+      "role": "低空任务和机巢趋势",
+      "components": ["SectionedIconMetricGrid", "ChartPanelShell"]
+    }
+  },
+  "modules": [
+    {
+      "id": "flight-volume-trend",
+      "name": "飞行流量趋势",
+      "region": "leftPanel",
+      "type": "trend"
+    },
+    {
+      "id": "abnormal-alerts",
+      "name": "异常告警信息",
+      "region": "leftPanel",
+      "type": "list"
+    },
+    {
+      "id": "low-altitude-map",
+      "name": "低空运营地图",
+      "region": "centerScene",
+      "type": "media"
+    },
+    {
+      "id": "mission-statistics",
+      "name": "低空任务统计",
+      "region": "rightPanel",
+      "type": "metric"
+    },
+    {
+      "id": "nest-trend",
+      "name": "机巢运行趋势",
+      "region": "rightPanel",
+      "type": "trend"
+    }
+  ],
+  "requiredDesignFingerprints": [
+    "wide-top-header",
+    "decorated-line-panel-title",
+    "green-map-boundary-glow",
+    "alert-level-marker",
+    "sectioned-icon-metric-grid",
+    "scene-label-popup"
+  ],
+  "componentMatches": [
+    {
+      "module": "飞行流量趋势",
+      "match": "ChartPanelShell"
+    },
+    {
+      "module": "异常告警信息",
+      "match": "AlertListPanel"
+    },
+    {
+      "module": "低空任务统计",
+      "match": "SectionedIconMetricGrid"
+    }
+  ],
+  "componentGaps": [],
   "generationGate": {
     "status": "Needs revision",
+    "notes": [
+      "当前只验证组件组合和场景覆盖层。",
+      "正式交付前必须替换真实地图或授权 SceneBase。"
+    ],
     "blockingReason": "缺少真实地图或三维 SceneBase 资产。",
     "allowedOutput": "静态页面验证组件组合，不作为最终页面。"
   },
-  "componentsUsed": [
-    "WideTopHeaderShell",
-    "MapSceneViewport",
-    "DecoratedLinePanel",
-    "ChartPanelShell",
-    "AlertListPanel",
-    "SectionedIconMetricGrid",
-    "SceneLabelPopup"
-  ],
   "assetGaps": [
     {
+      "id": "city-map-base",
       "asset": "city-map-base",
       "required": true,
       "currentHandling": "placeholder",
-      "note": "正式页面需要用户提供地图、Figma 导出或允许生成干净 SceneBase。"
+      "note": "正式页面需要用户提供地图、Figma 导出或允许生成干净 SceneBase。",
+      "reason": "当前中心地图只是代码占位，不能代表真实区域边界和低空航线。",
+      "neededForFinal": true,
+      "currentTreatment": "使用明确标注的结构预览地图"
+    }
+  ],
+  "qualityFocus": [
+    "地图标签和弹窗留在中央场景区域",
+    "左右面板不遮挡航线主体",
+    "告警等级和图标语义明确",
+    "图表标题、单位和图例完整",
+    "占位地图不能被描述为最终资产"
+  ],
+  "confirmationLog": [
+    {
+      "decision": "采用绿色地图运营设计系统和左右面板布局。",
+      "source": "legacy-example-migration"
+    },
+    {
+      "decision": "缺少真实地图时只生成结构预览。",
+      "source": "asset-policy"
     }
   ]
 }

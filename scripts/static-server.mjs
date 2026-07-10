@@ -20,10 +20,18 @@ const mime = {
 
 const server = http.createServer((req, res) => {
   const requestUrl = new URL(req.url || "/", "http://127.0.0.1");
-  const relativePath = decodeURIComponent(requestUrl.pathname === "/" ? "/index.html" : requestUrl.pathname);
+  let relativePath;
+  try {
+    relativePath = decodeURIComponent(requestUrl.pathname === "/" ? "/index.html" : requestUrl.pathname);
+  } catch {
+    res.writeHead(400);
+    res.end("Bad request");
+    return;
+  }
   const filePath = path.resolve(root, `.${relativePath}`);
+  const pathFromRoot = path.relative(root, filePath);
 
-  if (!filePath.startsWith(root)) {
+  if (pathFromRoot.startsWith("..") || path.isAbsolute(pathFromRoot)) {
     res.writeHead(403);
     res.end("Forbidden");
     return;
@@ -47,4 +55,3 @@ server.listen(port, "127.0.0.1", () => {
   const scriptName = path.basename(fileURLToPath(import.meta.url));
   console.log(`${scriptName} serving ${root} at http://127.0.0.1:${port}/`);
 });
-

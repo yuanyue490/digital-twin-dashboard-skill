@@ -4,9 +4,15 @@
   "type": "module",
   "scripts": {
     "check:screen": "node scripts/check-screen-output.mjs",
+    "check:skill": "node scripts/verify-skill.mjs",
+    "verify": "node scripts/verify-skill.mjs",
+    "verify:browser": "node scripts/verify-skill.mjs --browser",
     "serve": "node scripts/static-server.mjs"
   },
+  "engines": {
+    "node": ">=18"
+  },
   "devDependencies": {
-    "playwright": "^1.60.0"
+    "playwright": "1.60.0"
   }
 }

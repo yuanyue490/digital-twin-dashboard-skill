@@ -8,10 +8,9 @@ Pass
 
 ## 已检查
 
-- 已读取 `docs/BUILDER_CONTRACT.md`。
-- 已读取 `docs/builders/SCREEN_BUILDER.md`。
-- 已读取 `docs/quality/SCREEN_GENERATION_GATE.md`。
-- 已选择设计系统 `systems/ai-structure-dark-mining-control/`。
+- 已读取 `SKILL.md`、`references/screen-builder.md` 和 `references/quality-gates.md`。
+- `screen-plan.json` 已升级到统一模板 `1.0`。
+- 已选择设计系统 `assets/systems/ai-structure-dark-mining-control/`。
 - 原型只作为结构、功能和信息层级参考，没有照搬白底视觉。
 - 已生成 `screen-plan.json`，后续产物均从 Screen Plan 派生。
 - 已按原型恢复左信息区、中间场景区、右信息区排版。
@@ -24,7 +23,7 @@ Pass
 - 顶部导航和能耗管理选中态已保留。
 - 使用了设计系统中的黑玻璃面板、标题图标、边缘蒙层和深灰蓝背景。
 - 固定高度面板已预留标题、控件、图表、表格和底部空间。
-- 没有添加原型未表达的场景图、额外统计面板或额外业务模块。
+- 没有添加原型未表达的额外统计面板或额外业务模块。
 
 ## 设计指纹应用
 

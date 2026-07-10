@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "name": "tunnel-boring-dark-command",
+  "displayName": "深色沉浸式作业指挥",
+  "version": "0.1.0",
+  "maturity": "validated-prototype",
+  "recommendedFor": ["隧道施工", "仓储物流", "设备控制", "作业进度"],
+  "entrypoints": {
+    "design": "DESIGN.md",
+    "tokens": "TOKENS.json",
+    "components": "COMPONENTS.json",
+    "charts": "CHARTS.json",
+    "scene": "SCENE.json",
+    "layout": "LAYOUT.json",
+    "assets": "ASSET_MAP.json",
+    "showcase": "COMPONENT_SHOWCASE.html"
+  },
+  "optionalReferences": ["ICONS.md", "CODE_GUIDE.md", "PROMPT_GUIDE.md", "EXTRACTION.md", "RHYTHM.md"],
+  "knownGaps": ["每个项目需要单独提供或生成干净的作业主场景"],
+  "lastValidated": "2026-07-10"
+}
+

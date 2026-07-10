@@ -3,7 +3,7 @@
 ## 输入
 
 - 用户提供的低保真原型截图。
-- 设计系统：`systems/ai-structure-dark-mining-control/`
+- 设计系统：`assets/systems/ai-structure-dark-mining-control/`
 
 ## 输出
 

@@ -1,19 +1,31 @@
 {
+  "schemaVersion": "1.0",
   "meta": {
     "name": "southwest-aluminum-energy-management",
     "date": "2026-05-29",
-    "status": "needs-assets",
-    "designSystem": "systems/ai-structure-dark-mining-control",
+    "status": "validated-static",
     "prototypeSource": "user-provided-image"
   },
-  "pageGoal": "将原型中的能耗管理页面转化为深色矿厂监控风格大屏，表达今日能耗、月度趋势、能耗异常告警和辅助能耗统计。",
-  "canvas": {
-    "width": 1920,
-    "height": 1080
+  "designSystem": {
+    "name": "ai-structure-dark-mining-control",
+    "source": "assets/systems/ai-structure-dark-mining-control",
+    "version": "0.1.0"
   },
+  "page": {
+    "title": "工业循环经济数字孪生",
+    "scenario": "industrial-energy-management",
+    "canvas": {
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "layout": {
+    "family": "classic-two-side",
+    "pattern": "left-center-right-energy-dashboard-with-top-nav",
+    "reason": "原型是顶部导航、左侧能耗分析、右侧告警统计，并在中间保留大面积工业场景区。"
+  },
+  "pageGoal": "将原型中的能耗管理页面转化为深色矿厂监控风格大屏，表达今日能耗、月度趋势、能耗异常告警和辅助能耗统计。",
   "prototypeRole": "structure-only",
-  "layoutType": "left-center-right-energy-dashboard-with-top-nav",
-  "layoutReason": "原型是顶部导航、左侧能耗分析、右侧告警统计，并在中间保留大面积空白场景区。页面采用左信息栏 + 中心工业场景 + 右信息栏三段式结构。",
   "regions": {
     "edgeOverlay": {
       "role": "深色边缘蒙层",
@@ -47,6 +59,9 @@
   "modules": [
     {
       "id": "today-energy",
+      "name": "今日能耗指标情况",
+      "region": "leftColumn",
+      "type": "metric",
       "title": "今日能耗指标情况",
       "sourceFromPrototype": "左上四个指标：电力、天然气、生产水、压缩空气",
       "componentMatch": "InputSection + four energy metric tiles",
@@ -54,6 +69,9 @@
     },
     {
       "id": "monthly-energy-trend",
+      "name": "月能耗统计情况",
+      "region": "leftColumn",
+      "type": "trend",
       "title": "月能耗统计情况",
       "sourceFromPrototype": "左下筛选按钮、下拉选择、双折线趋势图",
       "componentMatch": "InputSection + control row + line chart",
@@ -61,6 +79,9 @@
     },
     {
       "id": "energy-alerts",
+      "name": "能耗异常告警信息",
+      "region": "rightColumn",
+      "type": "table",
       "title": "能耗异常告警信息",
       "sourceFromPrototype": "右上告警表格",
       "componentMatch": "InputSection + StatusTable",
@@ -68,10 +89,39 @@
     },
     {
       "id": "auxiliary-energy",
+      "name": "辅助耗能统计情况",
+      "region": "rightColumn",
+      "type": "metric",
       "title": "辅助耗能统计情况",
       "sourceFromPrototype": "右下四个辅助耗能统计框",
       "componentMatch": "InputSection + 2×2 summary grid",
       "contentFit": "模块高 428px，2×2 网格每格 140px，文字两行，底部留白 20px。"
+    }
+  ],
+  "requiredDesignFingerprints": [
+    "EdgeOverlay",
+    "TopBar",
+    "GlassPanelContainer",
+    "InputSection title icon",
+    "MetricTileGrid divider",
+    "StatusTable compact rows"
+  ],
+  "componentMatches": [
+    {
+      "module": "今日能耗指标情况",
+      "match": "InputSection + MetricTileGrid"
+    },
+    {
+      "module": "月能耗统计情况",
+      "match": "InputSection + LineChartPanel"
+    },
+    {
+      "module": "能耗异常告警信息",
+      "match": "InputSection + StatusTable"
+    },
+    {
+      "module": "辅助耗能统计情况",
+      "match": "InputSection + MetricTileGrid"
     }
   ],
   "controls": [
@@ -85,14 +135,6 @@
       "source": "原型中的下拉选择",
       "visualTreatment": "深色选择器，保留文本，不新增额外选项。"
     }
-  ],
-  "fingerprintsToKeep": [
-    "EdgeOverlay",
-    "TopBar",
-    "GlassPanelContainer",
-    "InputSection title icon",
-    "MetricTileGrid divider",
-    "StatusTable compact rows"
   ],
   "notApplicableFingerprints": [
     {
@@ -116,26 +158,42 @@
   ],
   "assetGaps": [
     {
+      "id": "real-production-scene",
       "name": "真实生产场景图",
       "status": "ai-generated",
       "path": "assets/center-industrial-scene.png",
-      "reason": "当前使用 AI 生成图作为可用场景底图；如需真实项目精确还原，后续可替换为用户资产。"
+      "reason": "当前使用 AI 生成图作为可用场景底图；如需真实项目精确还原，后续可替换为用户资产。",
+      "neededForFinal": false,
+      "currentTreatment": "使用无文字、无界面的 AI 工业场景图"
     }
+  ],
+  "qualityFocus": [
+    "固定高度面板不裁切",
+    "告警表格五行完整显示",
+    "图表坐标轴和图例保留底部留白",
+    "场景图不包含烘焙界面元素",
+    "标题图标和导航控件保持对齐"
   ],
   "desensitization": {
     "title": "工业循环经济数字孪生",
     "status": "kept-from-user-prototype",
     "note": "用户原型明确给出标题，本次作为页面业务标题使用。告警编号和车间号沿用模拟数据。"
   },
-  "screenGenerationGate": {
-    "result": "Pass",
+  "generationGate": {
+    "status": "Pass",
     "notes": [
-      "已读取 Builder Contract 和 Screen Builder。",
-      "已选择明确设计系统。",
-      "原型只作为结构和业务信息参考。",
-      "主场景不适用，未添加额外场景。",
-      "关键组件均完成匹配或临时组合说明。",
-      "固定高度面板已规划内容适配。"
+      "当前交付目标为静态演示页，AI 场景图可满足该目标。",
+      "如升级为真实项目，应替换为授权生产场景资产。"
     ]
-  }
+  },
+  "confirmationLog": [
+    {
+      "decision": "严格沿用原型的信息结构，视觉切换为深色矿厂监控风格。",
+      "source": "legacy-example-migration"
+    },
+    {
+      "decision": "当前静态演示允许使用无界面的 AI 工业场景图。",
+      "source": "asset-policy"
+    }
+  ]
 }

@@ -1,4 +1,10 @@
 {
+  "schemaVersion": "1.0",
+  "meta": {
+    "name": "standard-shanghai-pudong-smart-city",
+    "date": "2026-07-10",
+    "exampleTier": "needs-assets"
+  },
   "designSystem": {
     "name": "urban-low-altitude-operations-green-map",
     "source": "assets/systems/urban-low-altitude-operations-green-map"
@@ -39,36 +45,43 @@
   },
   "modules": [
     {
+      "id": "top-menu",
       "region": "topBar",
       "name": "菜单切页",
       "type": "control"
     },
     {
+      "id": "building-energy-overview",
       "region": "leftPanel",
       "name": "楼宇能耗总览",
       "type": "metric"
     },
     {
+      "id": "building-energy-trend",
       "region": "leftPanel",
       "name": "重点楼宇能耗趋势",
       "type": "trend"
     },
     {
+      "id": "low-carbon-index",
       "region": "leftPanel",
       "name": "低碳运行指数",
       "type": "progress"
     },
     {
+      "id": "alert-events",
       "region": "rightPanel",
       "name": "告警事件",
       "type": "list"
     },
     {
+      "id": "dynamic-operation-data",
       "region": "rightPanel",
       "name": "动态运行数据",
       "type": "status"
     },
     {
+      "id": "realtime-summary",
       "region": "bottomStrip",
       "name": "实时态势摘要",
       "type": "metric"
@@ -124,5 +137,15 @@
       "示例用于验证新版检查脚本和生成流程。",
       "正式项目需要替换为真实授权的城市地图、BIM/GIS 或三维场景资产。"
     ]
-  }
+  },
+  "confirmationLog": [
+    {
+      "decision": "沿用绿色地图运营设计系统，并保留中央场景加两侧面板结构。",
+      "source": "standard-example-migration"
+    },
+    {
+      "decision": "缺少真实城市资产时仅作为结构预览。",
+      "source": "asset-policy"
+    }
+  ]
 }

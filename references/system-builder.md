@@ -22,12 +22,14 @@
 5. 对复杂主场景、地图纹理、标题皮肤、面板外壳、类似企业标识的图形和高精度装饰，优先记录为资产需求。
 6. 对真实主体名称、企业标识、水印、项目编号和可识别标签先做脱敏，除非用户明确要求保留。
 7. 对高风险组件先做组件展示页或局部样张验证，再把它当成稳定能力。
+8. 创建 `SYSTEM.json`，记录成熟度、入口文件、适用场景、已知缺口和最近验证日期。
 
 ## 设计系统文件
 
 尽量创建或更新这些文件：
 
 ```txt
+SYSTEM.json
 DESIGN.md
 TOKENS.json
 COMPONENTS.json
@@ -38,6 +40,8 @@ ASSET_MAP.json
 COMPONENT_SHOWCASE.html
 assets/
 ```
+
+`SYSTEM.json` 是设计系统入口。使用统一字段：`schemaVersion`、`name`、`displayName`、`version`、`maturity`、`recommendedFor`、`entrypoints`、`optionalReferences`、`knownGaps` 和 `lastValidated`。
 
 ## DESIGN.md 应包含
 
@@ -82,5 +86,7 @@ restored | approximate | extract-needed | ask-user
 ```txt
 exported | extract-needed | code-renderable | ask-user | blocked
 ```
+
+新建或更新资产映射时使用上面的统一状态。读取旧系统时，把 `accepted`、`provided`、`downloaded` 视为 `exported`，把 `missing` 视为 `ask-user`，并在下一次维护时完成迁移。
 
 不要把缺失资产或占位资产说成最终资产。页面可以继续作为结构预览，但缺口必须保留在 `ASSET_MAP.json`、`asset-list.md` 或 `quality-check.md` 中。

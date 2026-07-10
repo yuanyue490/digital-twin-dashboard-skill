@@ -1,6 +1,6 @@
 # 城市低空经济绿色地图页面测试
 
-这是使用 `systems/urban-low-altitude-operations-green-map/` 的页面级测试。
+这是使用 `assets/systems/urban-low-altitude-operations-green-map/` 的页面级测试。
 
 本测试用于验证更新后的候选组件是否能组合成一致的大屏页面。
 

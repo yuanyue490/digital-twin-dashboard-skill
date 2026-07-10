@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "name": "industrial-circular-economy-blue-twin",
+  "displayName": "工业循环经济蓝色数字孪生",
+  "version": "0.1.0",
+  "maturity": "validated-prototype",
+  "recommendedFor": ["运营总览", "资源调度", "能耗管理", "园区态势"],
+  "entrypoints": {
+    "design": "DESIGN.md",
+    "tokens": "TOKENS.json",
+    "components": "COMPONENTS.json",
+    "charts": "CHARTS.json",
+    "scene": "SCENE.json",
+    "layout": "LAYOUT.json",
+    "assets": "ASSET_MAP.json",
+    "showcase": "COMPONENT_SHOWCASE.html"
+  },
+  "optionalReferences": ["ICONS.md", "CODE_GUIDE.md", "PROMPT_GUIDE.md", "EXTRACTION.md", "PANEL_LAYOUTS.md"],
+  "knownGaps": ["正式项目仍需替换客户标识和真实工厂场景"],
+  "lastValidated": "2026-07-10"
+}
+

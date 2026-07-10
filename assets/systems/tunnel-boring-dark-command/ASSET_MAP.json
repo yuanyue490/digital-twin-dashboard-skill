@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "name": "tunnel-boring-dark-command-assets",
+    "version": "0.1.0",
+    "status": "mapped"
+  },
+  "assets": [
+    {
+      "id": "scene-base",
+      "type": "project-specific-scene",
+      "status": "ask-user",
+      "usage": "隧道、管廊、矿井、仓储或其他作业主场景",
+      "requirements": ["不包含烘焙文字", "不包含按钮或面板", "保留覆盖层空间"]
+    },
+    {
+      "id": "top-command-bar",
+      "type": "ui-shell",
+      "status": "code-renderable",
+      "usage": "顶部标题、导航和全局状态"
+    },
+    {
+      "id": "left-tool-rail",
+      "type": "ui-control",
+      "status": "code-renderable",
+      "usage": "左侧垂直工具入口；使用本地 SVG 语义图标"
+    },
+    {
+      "id": "bottom-information-belt",
+      "type": "ui-shell",
+      "status": "code-renderable",
+      "usage": "底部视频、进度、监测和表格区域"
+    }
+  ],
+  "rules": [
+    "主场景必须逐项目确认来源。",
+    "缺少场景时只生成结构预览并标记 Needs revision。",
+    "常规面板、工具栏、进度尺和状态点优先由代码实现。"
+  ]
+}
+

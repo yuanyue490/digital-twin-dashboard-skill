@@ -35,6 +35,8 @@
 - 文字没有溢出、异常换行或裁切。
 - 场景标签和弹窗留在场景区域内。
 - 没有把占位资产当最终资产。
+- 图片、字体和本地资源全部成功加载。
+- 浏览器控制台、页面脚本和资源请求没有错误。
 
 ## 内置检查脚本
 
@@ -44,9 +46,18 @@ Node 可用时运行：
 node scripts/check-screen-output.mjs --plan outputs/example/screen-plan.json --html outputs/example/index.html
 ```
 
-这个脚本会检查 Screen Plan 必需字段，并在安装 Playwright 时做基础浏览器检查。
+这个脚本会按 `screen-plan.schema.json` 检查全部必需字段，并在安装 Playwright 时检查浏览器运行错误、资源加载、溢出、文字裁切、SVG 和图标对齐。正式验收增加 `--require-browser`，避免浏览器检查被跳过。
 
 脚本警告不是自动失败，但必须作为人工检查提示。最终判断仍要看截图。
+
+维护 Skill 时运行：
+
+```bash
+npm run verify
+npm run verify:browser
+```
+
+`Pass` 表示当前约定交付范围可用；`Needs revision` 表示可作为结构预览但仍缺最终资产或修订；`Fail` 表示不得继续作为交付物。
 
 ## 质量报告模板
 

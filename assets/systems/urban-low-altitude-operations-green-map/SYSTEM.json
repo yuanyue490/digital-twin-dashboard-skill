@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "name": "urban-low-altitude-operations-green-map",
+  "displayName": "城市低空绿色地图运营",
+  "version": "0.1.0",
+  "maturity": "needs-assets",
+  "recommendedFor": ["低空运营", "城市地图", "区域态势", "事件分布"],
+  "entrypoints": {
+    "design": "DESIGN.md",
+    "tokens": "TOKENS.json",
+    "components": "COMPONENTS.json",
+    "charts": "CHARTS.json",
+    "scene": "SCENE.json",
+    "layout": "LAYOUT.json",
+    "assets": "ASSET_MAP.json",
+    "showcase": "COMPONENT_SHOWCASE.html"
+  },
+  "optionalReferences": ["ICONS.md", "CODE_GUIDE.md", "PROMPT_GUIDE.md", "EXTRACTION.md", "PANEL_LAYOUTS.md"],
+  "knownGaps": ["正式项目需要真实地图、区域边界或授权三维场景"],
+  "lastValidated": "2026-07-10"
+}
+

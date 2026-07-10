@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "digital-twin-dashboard/screen-plan.schema.json",
+  "title": "Digital Twin Dashboard Screen Plan",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "designSystem",
+    "page",
+    "layout",
+    "regions",
+    "modules",
+    "requiredDesignFingerprints",
+    "componentMatches",
+    "componentGaps",
+    "assetGaps",
+    "qualityFocus",
+    "generationGate",
+    "confirmationLog"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "designSystem": {
+      "type": "object",
+      "required": ["name", "source"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "source": { "type": "string", "minLength": 1 },
+        "version": { "type": "string" }
+      }
+    },
+    "page": {
+      "type": "object",
+      "required": ["title", "canvas"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "scenario": { "type": "string" },
+        "canvas": {
+          "type": "object",
+          "required": ["width", "height"],
+          "properties": {
+            "width": { "type": "integer", "minimum": 320 },
+            "height": { "type": "integer", "minimum": 240 }
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": ["pattern", "reason"],
+      "properties": {
+        "family": { "type": "string" },
+        "pattern": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "regions": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "region", "type"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "region": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "requiredDesignFingerprints": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "componentMatches": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "componentGaps": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "assetGaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "reason", "neededForFinal", "currentTreatment"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 },
+          "neededForFinal": { "type": "boolean" },
+          "currentTreatment": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "qualityFocus": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "generationGate": {
+      "type": "object",
+      "required": ["status", "notes"],
+      "properties": {
+        "status": {
+          "enum": ["Pass", "Needs revision", "Fail"]
+        },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "confirmationLog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["decision", "source"],
+        "properties": {
+          "decision": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
+

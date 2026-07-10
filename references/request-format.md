@@ -6,10 +6,11 @@
 
 ```json
 {
+  "schemaVersion": "1.0",
   "designSystem": "pending-confirmation",
   "scenario": "smart-park",
   "pageTitle": "园区综合运行态势",
-  "outputModes": ["code-plan", "asset-list", "mock-data", "quality-check"],
+  "outputModes": ["screen-plan", "html", "mock-data", "asset-list", "quality-check", "screenshot"],
   "prototypePolicy": "pending-confirmation",
   "assetPolicy": "pending-confirmation",
   "layoutPattern": "auto",
@@ -27,7 +28,7 @@
 - `designSystem`：已有设计系统目录；如果用户未指定，先记为 `pending-confirmation`，只能用于推荐候选风格，不能直接生成最终页面。
 - `scenario`：行业或业务场景。
 - `pageTitle`：大屏标题。
-- `outputModes`：`prompt`、`code-plan`、`asset-list`、`mock-data`、`quality-check`。
+- `outputModes`：`prompt`、`screen-plan`、`html`、`asset-list`、`mock-data`、`quality-check`、`screenshot` 或 `design-system`。
 - `prototypePolicy`：用户提供原型、截图或参考页面时使用；`strict-structure` 表示严格保留结构只换视觉，`allow-restructure` 表示允许重新组织布局，未确认时写 `pending-confirmation`。
 - `assetPolicy`：关键资产缺失时使用；`structure-preview` 表示先做结构预览，`wait-for-assets` 表示等待用户补充资产，未确认时写 `pending-confirmation`。
 - `layoutPattern`：`center-dominant-with-side-panels`、`full-map-overlay`、`top-bottom-analysis`、`three-column-command`、`dashboard-grid`、`split-scene-data` 或 `auto`。
@@ -43,6 +44,7 @@
 
 ```json
 {
+  "schemaVersion": "1.0",
   "designSystem": {
     "name": "",
     "source": ""
@@ -73,4 +75,4 @@
 }
 ```
 
-这是和内置检查脚本兼容的最小结构。
+这是和内置检查脚本兼容的最小结构。完整约束见 `references/screen-plan.schema.json`。

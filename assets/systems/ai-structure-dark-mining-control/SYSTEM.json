@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "name": "ai-structure-dark-mining-control",
+  "displayName": "深色矿厂监控",
+  "version": "0.1.0",
+  "maturity": "needs-assets",
+  "recommendedFor": ["安全监测", "设备态势", "风险告警", "工业能源"],
+  "entrypoints": {
+    "design": "DESIGN.md",
+    "tokens": "TOKENS.json",
+    "components": "COMPONENTS.json",
+    "charts": "CHARTS.json",
+    "scene": "SCENE.json",
+    "layout": "LAYOUT.json",
+    "assets": "ASSET_MAP.json",
+    "showcase": "COMPONENT_SHOWCASE.html"
+  },
+  "optionalReferences": ["ICONS.md", "CODE_GUIDE.md", "PROMPT_GUIDE.md", "EXTRACTION.md", "FINGERPRINT_SAMPLES.md"],
+  "knownGaps": ["正式项目需要授权的矿厂、工业园区或设备主场景"],
+  "lastValidated": "2026-07-10"
+}
+

@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "1.0",
   "meta": {
     "name": "logistics-warehouse-operations-screen-plan",
     "date": "2026-05-12",
@@ -6,6 +7,7 @@
   },
   "designSystem": {
     "name": "tunnel-boring-dark-command",
+    "source": "assets/systems/tunnel-boring-dark-command",
     "version": "0.1.0"
   },
   "page": {
@@ -23,24 +25,110 @@
   },
   "regions": {
     "topCommandBar": {
+      "role": "顶部导航和全局状态",
       "modules": ["仓储总览", "入库监控", "出库监控", "设备调度", "安全告警"]
     },
     "sceneViewport": {
+      "role": "沉浸式仓储主场景",
+      "sceneSource": "AI-generated clean SceneBase",
       "mode": "image-scene",
       "sceneBase": "./assets/logistics-warehouse-scene.png",
       "objects": ["货架", "AGV小车", "叉车", "输送线", "装卸月台", "托盘", "目标货位"],
       "highlight": "当前拣选任务所在货位与AGV行驶路径"
     },
     "leftToolRail": {
+      "role": "场景工具导航",
       "modules": ["总览", "货位", "AGV", "叉车", "输送线", "月台", "告警", "设置"]
     },
     "rightControlStack": {
+      "role": "设备和区域控制",
       "modules": ["AGV集群", "输送线启停", "月台门状态", "充电区状态", "异常处理"]
     },
     "bottomInfoBelt": {
+      "role": "仓储运行信息带",
       "modules": ["库区视频", "库存定位", "出入库进度", "设备监控", "任务明细"]
     }
   },
+  "modules": [
+    {
+      "id": "warehouse-navigation",
+      "name": "仓储导航",
+      "region": "topCommandBar",
+      "type": "control"
+    },
+    {
+      "id": "warehouse-scene",
+      "name": "仓储作业主场景",
+      "region": "sceneViewport",
+      "type": "media"
+    },
+    {
+      "id": "equipment-controls",
+      "name": "设备控制组",
+      "region": "rightControlStack",
+      "type": "control"
+    },
+    {
+      "id": "operation-summary",
+      "name": "仓储运行摘要",
+      "region": "bottomInfoBelt",
+      "type": "status"
+    },
+    {
+      "id": "task-details",
+      "name": "任务明细",
+      "region": "bottomInfoBelt",
+      "type": "table"
+    }
+  ],
+  "requiredDesignFingerprints": [
+    "immersive-scene-viewport",
+    "top-command-bar",
+    "left-tool-rail",
+    "right-control-stack",
+    "bottom-information-belt",
+    "scene-label-popup"
+  ],
+  "componentMatches": [
+    {
+      "module": "仓储作业主场景",
+      "match": "SceneViewport + SceneLabelPopup"
+    },
+    {
+      "module": "设备控制组",
+      "match": "RightControlStack"
+    },
+    {
+      "module": "仓储运行摘要",
+      "match": "BottomInformationBelt"
+    }
+  ],
+  "componentGaps": [],
+  "assetGaps": [],
+  "qualityFocus": [
+    "仓储主场景保持最大视觉权重",
+    "场景图不包含烘焙文字、按钮或面板",
+    "左侧工具图标使用本地 SVG",
+    "右侧控制组和底部信息带不遮挡关键目标",
+    "1920x1080 画布没有溢出"
+  ],
+  "generationGate": {
+    "status": "Pass",
+    "notes": [
+      "静态验证页所需场景和界面资产均已提供。",
+      "真实仓储数据接入不在本示例范围内。"
+    ]
+  },
+  "confirmationLog": [
+    {
+      "decision": "采用单边沉浸式布局，并把仓储场景作为视觉主体。",
+      "source": "legacy-example-migration"
+    },
+    {
+      "decision": "使用干净 AI SceneBase，所有界面覆盖层由代码生成。",
+      "source": "asset-policy"
+    }
+  ],
   "overlayAnchors": [
     {
       "id": "target-slot",
@@ -89,4 +177,3 @@
     "沿用新设计系统的单边沉浸式布局语言。"
   ]
 }
-

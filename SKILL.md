@@ -1,72 +1,77 @@
 ---
 name: digital-twin-dashboard
-description: 生成、检查或改进数字孪生大屏设计系统、页面规划、静态 HTML 大屏、场景图提示词、资产清单、模拟数据和质量检查。Use for digital twin dashboard, command center, industrial dashboard, smart park, smart city, warehouse, energy, IoT, low-altitude operations, mining, tunnel, equipment monitoring, Figma/Paper/reference-image extraction, screen plan, and dashboard QA tasks.
+description: 创建、更新、生成、检查或改进数字孪生大屏的设计系统、页面规划、静态 HTML、场景提示词、资产清单、模拟数据和质量报告。Use when the goal is a digital-twin dashboard, command center, industrial dashboard, smart city or park, warehouse, energy, IoT, low-altitude operations, mining, tunnel, equipment monitoring, Figma/Paper/reference-image design extraction, screen planning, or dashboard QA.
 ---
 
 # 数字孪生大屏 Skill
 
-这个 Skill 用来把场景描述、参考图、原型或页面需求，转成一套 Agent 可以稳定执行的数字孪生大屏生成流程。
+把场景描述、参考图、原型或页面需求转成可复用设计系统、页面规划和经过检查的静态大屏。不要把本 Skill 描述成实时 3D 引擎、数据接入平台或完整自动化数字孪生产品。
 
-不要把它包装成“完整自动化数字孪生引擎”。它当前是一套可复用的生成方法：设计系统、页面规划、静态页面、提示词、资产清单、模拟数据和质量检查。
+## 任务路由
 
-## 先判断任务类型
+先把请求归到一种主任务：
 
-先把用户请求归到下面一种：
+- **建立设计系统**：从参考图、Figma、Paper、截图或视觉方向沉淀可复用规则。
+- **生成具体页面**：选择设计系统，先写 Screen Plan，再生成 HTML 和派生产物。
+- **检查已有页面**：检查 HTML、截图、Screen Plan、资产缺口和设计一致性。
+- **整理交付物**：补齐页面规划、场景提示词、资产清单、模拟数据、截图和质量报告。
 
-- **创建或更新设计系统**：用户给参考图、Figma、Paper、截图、视觉方向，或者要求沉淀一套可复用的大屏风格规则。
-- **生成具体大屏页面**：进入 Screen Builder 阶段时，必须先确认用户要用哪种风格；如果用户没有明确指定，先给出推荐风格和理由，并询问用户选择，不能直接替用户决定。
-- **检查已有大屏**：用户提供 HTML、截图、`screen-plan.json`，或问页面是否可用。
-- **整理交付物**：按用户要求输出 `screen-plan.json`、`index.html`、场景提示词、资产清单、模拟数据和质量报告。
+需求不完整时使用最小合理假设继续。只有缺失信息会改变整体方向，且用户没有授权 Agent 决定时才暂停。
 
-如果需求不完整，先做最小合理假设并继续。只有缺失信息会改变整个方向时才追问，例如没有场景、没有目标页面、也没有任何视觉来源。例外：Screen Builder 阶段的风格选择必须询问用户；可以推荐，但不能跳过确认。
+## 路径和写入边界
 
-## 用户确认边界
+- 把本 Skill 安装目录视为只读资源库；相对路径均以 `SKILL.md` 所在目录为基准解析。
+- 把用户产物写入用户当前项目或用户指定目录，不要写进 `assets/examples/` 或 `assets/systems/`。
+- 只有用户明确要求维护本 Skill 时，才更新随包案例和设计系统。
 
-下面情况必须先询问用户，不能直接替用户决定：
+## 决策边界
 
-- Screen Builder 阶段未指定视觉风格或设计系统时，必须推荐候选并询问用户选择。
-- 主场景或关键资产缺失时，必须询问是先做结构预览，还是等待用户补充资产。
-- 用户提供原型、截图或参考页面时，必须确认是严格保留结构只换视觉，还是允许重新组织布局。
-- 用户要求最终可交付页面，但输出范围不清楚时，必须确认交付物范围，至少区分只要规划、只要 HTML，还是全套交付。
-
-下面情况可以使用默认值继续，但要在输出中说明：
-
-- 未指定画布尺寸时，默认 1920x1080。
-- 未指定运行方式时，默认本地静态 HTML。
-- 未指定模拟数据精度时，默认使用脱敏示例数据。
+- 用户已指定风格、设计系统或参考图时直接沿用，并在结果中说明。
+- 用户说“你推荐”“你决定”“直接做”时，采用最匹配且成熟度足够的设计系统继续，不再追问风格。
+- 用户未指定风格且未授权 Agent 决定时，推荐 1-2 个候选并一次性询问。
+- 用户只说“做一个大屏”时，默认交付 Screen Plan、静态 HTML、模拟数据、资产清单、质量报告和截图，并说明默认范围。
+- 用户提供原型但未声明严格复刻时，默认保留信息结构和优先级，允许为目标画布做必要排布调整；只有严格复刻与重组会明显改变结果时才询问。
+- 缺少主场景或关键资产，但用户要求继续时，生成明确标注的结构预览并设为 `Needs revision`；不要把占位资产当最终稿。
+- 未指定画布时默认 1920x1080；未指定数据精度时使用脱敏示例数据。
 
 ## 核心规则
 
-- 把“视觉语言”和“页面结构”分开处理。
-- 设计系统只定义风格、组件、图表、场景、图标、资产和视觉节奏，不能强行固定某一种页面布局。
-- 页面规划负责定义具体页面的布局、区域、模块、主场景来源、资产和检查重点。
-- 原型默认只提供结构和信息优先级，不直接提供最终视觉风格。
-- 不添加用户没要求、原型没表达、业务也不需要的按钮、筛选器、图表、控制区或装饰模块。
-- 保留决定风格辨识度的结构，例如顶部横梁、标题框、菜单按钮、面板标题外壳、斜切指标条、地图边界光、场景标签、底部 Dock 和工具栏。
-- 不把有辨识度的大屏结构简化成普通卡片、普通按钮或普通矩形。
-- 如果主场景或关键皮肤资产缺失，把页面标成结构预览或 `Needs revision`，不能把占位图当最终稿。
-- 生成页面后，只要条件允许，就用浏览器或内置检查脚本验证。
+- 分开处理视觉语言和页面结构。
+- 设计系统定义风格、组件、图表、场景、图标、资产和视觉节奏，不固定单一页面布局。
+- 页面规划定义当前页面的布局、区域、模块、组件匹配、场景来源、资产缺口和质量重点。
+- 不添加用户没要求、原型没表达、业务也不需要的按钮、筛选器、图表或装饰模块。
+- 保留决定风格辨识度的结构，不把它们简化成普通卡片或矩形。
+- 对真实名称、企业标识、水印、编号和业务数据默认脱敏，除非用户明确允许保留。
+- 生成页面后运行检查脚本，并在条件允许时进行浏览器检查和截图复核。
 
 ## 执行流程
 
 1. 先读 `references/workflow.md`。
-2. 如果要建立设计系统，读 `references/system-builder.md`。
-3. 如果要生成页面，读 `references/screen-builder.md`。若用户尚未明确指定设计系统或视觉风格，先根据需求推荐 1-2 个候选风格并询问用户选择；用户确认后再读取对应设计系统。
-4. 如果要检查结果，读 `references/quality-gates.md`。
-5. 如果需要结构化输入，读 `references/request-format.md`。
-6. `assets/examples/` 只能当校准参考，不能当固定布局照抄。
-7. 如果同时有页面规划和 HTML，运行：
+2. 建立设计系统时读 `references/system-builder.md`。
+3. 生成页面时读 `references/screen-builder.md`。
+4. 检查结果时读 `references/quality-gates.md`。
+5. 需要结构化输入或 Screen Plan 时读 `references/request-format.md` 和 `references/screen-plan.schema.json`。
+6. 选定随包设计系统后，先读该目录的 `SYSTEM.json`，再按其中 `entrypoints` 和 `optionalReferences` 读取所需文件。
+7. `assets/examples/` 只用于质量校准和回归测试，不作为固定布局照抄。
+8. 同时有 Screen Plan 和 HTML 时运行：
 
 ```bash
-node scripts/check-screen-output.mjs --plan <screen-plan.json> --html <index.html>
+node <skill-root>/scripts/check-screen-output.mjs --plan <screen-plan.json> --html <index.html>
+```
+
+要求浏览器检查必须执行时，安装依赖后增加 `--require-browser`。维护本 Skill 时运行：
+
+```bash
+npm run verify
+npm run verify:browser
 ```
 
 ## 输出形态
 
-生成具体大屏时，建议输出到：
+把具体页面写到用户工作区，例如：
 
 ```txt
-outputs/{场景或页面名}/
+digital-twin-outputs/{场景或页面名}/
 ├── index.html
 ├── screen-plan.json
 ├── mock-data.json
@@ -75,10 +80,11 @@ outputs/{场景或页面名}/
 └── page-screenshot.png
 ```
 
-建立设计系统时，建议输出到：
+把新设计系统写到用户工作区，例如：
 
 ```txt
-systems/{设计系统名}/
+digital-twin-systems/{设计系统名}/
+├── SYSTEM.json
 ├── DESIGN.md
 ├── TOKENS.json
 ├── COMPONENTS.json
@@ -90,10 +96,4 @@ systems/{设计系统名}/
 └── assets/
 ```
 
-## 随包资源
-
-- `assets/systems/`：可复用的大屏设计系统。
-- `assets/examples/`：参考案例、截图、页面规划和质量说明。
-- `scripts/check-screen-output.mjs`：轻量页面规划和 HTML 检查工具。
-- `scripts/static-server.mjs`：本地静态预览工具。
-- `references/`：按需读取的详细流程说明。
+随包资源位于 `assets/systems/`、`assets/examples/`、`scripts/` 和 `references/`。
