@@ -108,13 +108,14 @@ npm.cmd run check:screen -- --plan assets\examples\standard-shanghai-pudong-smar
 
 ## 安装
 
-如需上传压缩包，运行 `python scripts/package-skill.py`。文件会生成在 `dist/`：
-`digital-twin-dashboard.zip` 用于接受 ZIP 上传的平台，
-`digital-twin-dashboard.skill` 是同一内容的 `.skill` 文件。
+如需生成完整备份，运行 `python scripts/package-skill.py`。文件会生成在 `dist/`：
+`digital-twin-dashboard.zip` 是完整 ZIP，
+`digital-twin-dashboard.skill` 是同一内容的 `.skill` 文件。完整包超过部分平台的 100 项上传限制。
 Codex 本地安装直接复制下述文件夹即可。
 
-只需日常使用文件时，运行 `python scripts/package-skill.py --slim`，
-生成 `dist/digital-twin-dashboard-slim.zip`。精简包保留全部设计系统、检查脚本和一套完整示例，省去其余回归示例。
+上传有 100 项限制的平台时，运行 `python scripts/package-skill.py --slim`，
+生成 `dist/digital-twin-dashboard-upload.zip`。上传包保留全部设计系统、检查脚本和一套示例页面，
+省去回归示例及不影响使用的附属文件；打包时会检查 ZIP 内的文件和目录总数不超过 100。
 
 ### 方式一：拷贝到 Codex Skill 目录
 

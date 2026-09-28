@@ -15,7 +15,6 @@ SLIM_FILES = {
     "README.md",
     "LICENSE",
     "package.json",
-    "package-lock.json",
 }
 SLIM_PREFIXES = (
     "agents/",
@@ -26,10 +25,19 @@ SLIM_PREFIXES = (
     "assets/systems/",
     "assets/examples/standard-shanghai-pudong-smart-city/",
 )
+SLIM_OMIT = {
+    "assets/examples/standard-shanghai-pudong-smart-city/asset-list.md",
+    "assets/examples/standard-shanghai-pudong-smart-city/mock-data.json",
+    "assets/examples/standard-shanghai-pudong-smart-city/quality-check.md",
+    "assets/systems/ai-structure-dark-mining-control/assets/figma-mcp-assets/manifest.json",
+}
+MAX_SLIM_ENTRIES = 100
 
 
 def slim_file(relative: Path) -> bool:
     value = relative.as_posix()
+    if value in SLIM_OMIT or value.endswith("/assets/README.md"):
+        return False
     return value in SLIM_FILES or any(value.startswith(prefix) for prefix in SLIM_PREFIXES)
 
 
@@ -62,8 +70,9 @@ def main() -> None:
         paths = {path for path in paths if slim_file(path)}
 
     DIST.mkdir(exist_ok=True)
-    zip_path = DIST / f"{name}{'-slim' if args.slim else ''}.zip"
-    with ZipFile(zip_path, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
+    zip_path = DIST / f"{name}{'-upload' if args.slim else ''}.zip"
+    pending_path = zip_path.with_suffix(".zip.tmp")
+    with ZipFile(pending_path, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
         for relative in sorted(paths):
             source = ROOT / relative
             if not source.is_file() or source.is_symlink():
@@ -71,18 +80,25 @@ def main() -> None:
             archive.write(source, f"{name}/{relative.as_posix()}")
         for system in sorted((ROOT / "assets" / "systems").iterdir()):
             if system.is_dir() and (system / "assets").is_dir():
-                archive.writestr(f"{name}/assets/systems/{system.name}/assets/", b"")
+                prefix = f"assets/systems/{system.name}/assets/"
+                if not any(path.as_posix().startswith(prefix) for path in paths):
+                    archive.writestr(f"{name}/{prefix}", b"")
 
-    with ZipFile(zip_path) as archive:
+    with ZipFile(pending_path) as archive:
         bad_file = archive.testzip()
         if bad_file:
             raise SystemExit(f"Archive check failed: {bad_file}")
         for required in ("SKILL.md", "agents/openai.yaml"):
             if f"{name}/{required}" not in archive.namelist():
                 raise SystemExit(f"Archive is missing {required}")
+        entries = len(archive.infolist())
+        if args.slim and entries > MAX_SLIM_ENTRIES:
+            raise SystemExit(f"Slim archive has {entries} entries; limit is {MAX_SLIM_ENTRIES}")
+
+    pending_path.replace(zip_path)
 
     if args.slim:
-        print(f"Created {zip_path} ({len(paths)} files)")
+        print(f"Created {zip_path} ({entries} total entries)")
     else:
         skill_path = DIST / f"{name}.skill"
         shutil.copyfile(zip_path, skill_path)
