@@ -113,6 +113,9 @@ npm.cmd run check:screen -- --plan assets\examples\standard-shanghai-pudong-smar
 `digital-twin-dashboard.skill` 是同一内容的 `.skill` 文件。
 Codex 本地安装直接复制下述文件夹即可。
 
+只需日常使用文件时，运行 `python scripts/package-skill.py --slim`，
+生成 `dist/digital-twin-dashboard-slim.zip`。精简包保留全部设计系统、检查脚本和一套完整示例，省去其余回归示例。
+
 ### 方式一：拷贝到 Codex Skill 目录
 
 把整个文件夹复制到：

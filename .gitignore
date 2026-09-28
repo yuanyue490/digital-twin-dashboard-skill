@@ -2,6 +2,7 @@ node_modules/
 outputs/
 dist/*
 !dist/*.skill
+!dist/*-slim.zip
 playwright-report/
 test-results/
 .DS_Store
