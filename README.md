@@ -108,6 +108,11 @@ npm.cmd run check:screen -- --plan assets\examples\standard-shanghai-pudong-smar
 
 ## 安装
 
+如需上传压缩包，运行 `python scripts/package-skill.py`。文件会生成在 `dist/`：
+`digital-twin-dashboard.zip` 用于接受 ZIP 上传的平台，
+`digital-twin-dashboard.skill` 是同一内容的 `.skill` 文件。
+Codex 本地安装直接复制下述文件夹即可。
+
 ### 方式一：拷贝到 Codex Skill 目录
 
 把整个文件夹复制到：
